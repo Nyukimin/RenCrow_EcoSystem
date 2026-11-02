@@ -95,7 +95,7 @@
     "portal": {
       "repository": "Nyukimin/RenCrow_PORTAL",
       "workspace_path": "./RenCrow_PORTAL",
-      "version": "3bde947713a74581214a7b8a72f0d32a3d4ae589",
+      "version": "02dca20da06920fadbd6e7f3f6ed98f4d354ac84",
       "required": false,
       "distribution": "binary",
       "role": "Web interaction profile for Chat and IdleChat through the allowlisted CORE Public API",
@@ -105,7 +105,7 @@
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
             "installed_path": "%h/.local/bin/rencrow-portal",
-            "version": "3bde947713a74581214a7b8a72f0d32a3d4ae589"
+            "version": "02dca20da06920fadbd6e7f3f6ed98f4d354ac84"
           },
           {
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
@@ -181,17 +181,17 @@
     "cmd": {
       "repository": "Nyukimin/RenCrow_CMD",
       "workspace_path": "./RenCrow_CMD",
-      "version": "fe195cc3ae46f75998795a2d9c1dea90f8bacd6d",
+      "version": "52d68ea9832606f6e860eae1427b071669208261",
       "required": false,
       "distribution": "binary",
-      "role": "Terminal client and rencrowctl command facade for the CORE Public API, with process entrypoints for CORE and PORTAL",
+      "role": "Terminal client and rencrowctl command facade for the CORE Public API, with process entrypoints for CORE, PORTAL, and the local BOARD MVP",
       "deployment": {
         "go_binaries": [
           {
             "module": "github.com/Nyukimin/RenCrow_CMD",
             "main_package": "github.com/Nyukimin/RenCrow_CMD/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrowctl",
-            "version": "7d3a73894a8358a2afc85fb4b30c610866ab88c2"
+            "version": "52d68ea9832606f6e860eae1427b071669208261"
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CMD",
@@ -224,6 +224,46 @@
             "role": "CORE Public API through the existing module contract"
           }
         ]
+      }
+    },
+    "board": {
+      "repository": "Nyukimin/RenCrow_BOARD",
+      "workspace_path": "./RenCrow_BOARD",
+      "version": "503e8589074050ec3576b24d3439306e57a81057",
+      "required": false,
+      "distribution": "binary",
+      "role": "Local-only independent BOARD UI and MCP server for channels, threads, messages, and durable local state; CORE, OAuth, and hosted-agent integration are not implemented",
+      "deployment": {
+        "go_binaries": [
+          {
+            "module": "github.com/Nyukimin/RenCrow_BOARD",
+            "main_package": "github.com/Nyukimin/RenCrow_BOARD",
+            "installed_path": "%workspace%/RenCrow_BOARD/build/rencrow-board",
+            "version": "503e8589074050ec3576b24d3439306e57a81057"
+          },
+          {
+            "module": "github.com/Nyukimin/RenCrow_BOARD",
+            "main_package": "github.com/Nyukimin/RenCrow_BOARD/cmd/rencrow-board-verify",
+            "installed_path": "%h/.local/bin/rencrow-board-verify",
+            "version": "503e8589074050ec3576b24d3439306e57a81057"
+          }
+        ],
+        "files": [
+          {
+            "source_path": "config/checks/runtime.json",
+            "installed_path": "%h/.local/share/rencrow/checks/board.json",
+            "sha256": "e2ae9c3d4ed8336e95d72c47dc8413f5c10522d346f6c2ec9c706def0a6e0a5f",
+            "mode": "0644"
+          }
+        ]
+      },
+      "runtime": {
+        "primary": {
+          "implementation": "go",
+          "artifact": "rencrow-board",
+          "status": "development"
+        },
+        "companions": []
       }
     },
     "llm": {
