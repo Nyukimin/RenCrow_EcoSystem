@@ -229,7 +229,7 @@
     "board": {
       "repository": "Nyukimin/RenCrow_BOARD",
       "workspace_path": "./RenCrow_BOARD",
-      "version": "8f3bb4fa3d5565e10c0b42787b9a74ebb5f2ba76",
+      "version": "2a6b5ee7404ddbb758be59876b4f49a9431f9381",
       "required": false,
       "distribution": "binary",
       "role": "BOARD-owned independent UI and MCP server for channels, threads, messages, and durable local state; Tailnet browser access uses tailnet-only Tailscale Serve with the backend kept on loopback; CORE, OAuth, and hosted-agent integration are not implemented",
@@ -239,7 +239,7 @@
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
             "installed_path": "%workspace%/RenCrow_BOARD/build/rencrow-board",
-            "version": "8f3bb4fa3d5565e10c0b42787b9a74ebb5f2ba76"
+            "version": "2a6b5ee7404ddbb758be59876b4f49a9431f9381"
           },
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
