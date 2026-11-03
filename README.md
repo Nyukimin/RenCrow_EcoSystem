@@ -94,8 +94,7 @@ Task移譲を所有する段階実装中のGo componentです。現在は手動�
 
 PORTALはCOREのChat、IdleChat、Gamesを提供するWeb clientです。CMDはCORE Public APIを利用する
 terminal client兼command facadeで、CORE、PORTAL、local RenCrow_BOARD MVPのprocess entrypointも提供します。
-BOARDは独立したlocal UIと状態・管理認証を所有し、`rencrowctl board`から起動します。local PORTALはbrowserのhostnameが
-`localhost`、`127.0.0.1`、`[::1]`のときだけ `http://127.0.0.1:18792/` を開く導線を表示します。
+BOARDは独立したUIと状態・管理認証を所有し、`rencrowctl board`から起動します。別PCからはPORTALを既存のTailscale接続経路で開き、BOARDにはBOARD専用のTailnet限定Tailscale Serve HTTPS入口からアクセスします。BOARDは`127.0.0.1:18792`で待ち受けたままにし、BOARD側のServeはHTTPS `:8443`のrootをそのloopbackへ転送します。PORTALの`board_url`にはBOARDのTailnet内HTTPS URL（例: `https://<BOARDのTailnet内ホスト名>:8443/`）を設定します。PORTALは開いた端末にかかわらずそのURLへのlinkを表示し、BOARDの管理認証はPORTALと独立しています。実際のhostnameは共有catalogへ固定せず、runtime configと受入記録で管理します。
 BOARDはlocal workspace source pinとして登録します。manifestのrepositoryとcheckoutのoriginは将来の公開先metadataであり、remoteの実在や取得可能性を示しません。remoteは未作成／未公開のため、BOARDを含むfresh workspaceのdefault cloneはまだ利用できません。
 CORE／OAuth／Hosted Agentとの統合、PORTAL API中継・埋込表示も未対応です。
 ASSISTANTはproactive triggerとDevice deliveryを担うcomponentであり、現在の手動通知CLIも将来の常駐serviceも
