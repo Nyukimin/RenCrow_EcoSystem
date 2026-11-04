@@ -269,7 +269,7 @@
     "llm": {
       "repository": "Nyukimin/RenCrow_LLM",
       "workspace_path": "./RenCrow_LLM",
-      "version": "7ce8ca15b22d5337ce8a526ac7f8a06be740f77f",
+      "version": "1e67d4e9f327c2d8bf6addd56f4803cec36383d3",
       "required": false,
       "distribution": "binary",
       "role": "RenCrow LLM Gateway for Execution Role to Runtime routing; RenCrow LLM Runtime owns Backend and Model adaptation, readiness, lifecycle, and response normalization",
@@ -974,7 +974,27 @@
       "required": false,
       "kind": "external-compute",
       "status": "development",
-      "role": "Host-specific Strata Qwen3.8-Flash-Next-Uncensored IQ4_XS Backend launch and health profile used behind RenCrow LLM Runtime"
+      "role": "Host-specific Strata recovery profile for Qwen3.8-Flash-Next-Uncensored IQ4_XS; retained for rollback and disabled after the Basalt cutover, not the active Backend"
+    },
+    "kat-coder25-35b-a3b": {
+      "owner_component": "llm",
+      "repository": "Nyukimin/RenCrow_KATCoder25_35B_A3B",
+      "workspace_path": "./RenCrow_KATCoder25_35B_A3B",
+      "version": "b57f01c5b85072dfc66a47dd9ea7cdb6a092f208",
+      "required": false,
+      "kind": "external-compute",
+      "status": "development",
+      "role": "Host-specific KAT-Coder V2.5 Dev 35B A3B Philadelphia Backend launch and health profile used behind RenCrow LLM Runtime"
+    },
+    "qwen35-35b-a3b": {
+      "owner_component": "llm",
+      "repository": "Nyukimin/RenCrow_Qwen35_35B_A3B",
+      "workspace_path": "./RenCrow_Qwen35_35B_A3B",
+      "version": "0a4b4ccaab9318b662558227ec1e1207d4e32b6e",
+      "required": false,
+      "kind": "external-compute",
+      "status": "development",
+      "role": "Host-specific Qwen 3.5 35B A3B uncensored Backend launch and health profile used behind RenCrow LLM Runtime"
     }
   },
   "runtime_policy": {

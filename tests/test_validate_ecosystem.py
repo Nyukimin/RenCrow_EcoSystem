@@ -351,7 +351,7 @@ class EcosystemManifestTest(unittest.TestCase):
     def test_source_pinned_manifest_uses_full_commit_shas(self) -> None:
         for component_id, component in self.manifest["components"].items():
             if component["version"] == "planned":
-                self.assertIn(component_id, {"assistant", "harness", "world", "storyplayer"})
+                self.assertIn(component_id, {"assistant", "board", "harness", "world", "storyplayer"})
                 continue
             self.assertRegex(
                 component["version"],
@@ -631,6 +631,8 @@ class EcosystemManifestTest(unittest.TestCase):
                 "qwen35-9b",
                 "k2-horizon-7b",
                 "granite42-8b",
+                "kat-coder25-35b-a3b",
+                "qwen35-35b-a3b",
             },
         )
         self.assertNotIn("rx6800-coder-trio", profiles)
