@@ -24,6 +24,14 @@
 | `RenCrow_StoryPlayer` | 物語のAuthoring、Narrative Manager、Producer/Validator、Presentation Package、Renderer/Playbackのowner。WORLDの事実、COREのActor/Memoryを複製しない | planned runtime（仕様のみ、source pin／binary配備は未設定） | [StoryPlayer実装仕様](https://github.com/Nyukimin/RenCrow_StoryPlayer/blob/main/docs/implementation-spec-v1.4.md)を正本とし、将来WORLDの確定参照からPackageを制作・再生する |
 | `RenCrow_Workspace` | `~/.rencrow/workspace`のportableな非secret snapshot | snapshot | backup／復旧用。`~/.rencrow/workspace`自体が実行時の正本であり、runtime serviceではない |
 
+## Music
+
+| Repository | Product role | Distribution | Runtime relationship |
+| --- | --- | --- | --- |
+| [RenCrow_Music](music-integration.md) | Project、制作計画、生成ジョブ、不変音源、編集版、測定と権利根拠のowner | optional Go binary `rencrow-music`、development | CORE Worker → 認証済みMusic API → 外部YuE2。COREが会話・Actor・親Taskを所有。既定無効、本番配備未受入 |
+
+Musicの永続データはMusicが所有し、Workspaceのportable Git snapshotへ音源・DB・secretを入れません。生成・区間ゲイン編集の限定CPU試験と製品全体の受入は分けます。契約と検証範囲は[Music登録記録](music-integration.md)からowner正本を参照します。
+
 ## Ownership rule
 
 各 repository は自分の source、詳細仕様、build、test、CI、tag、Release を

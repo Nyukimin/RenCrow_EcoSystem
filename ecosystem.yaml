@@ -9,7 +9,7 @@
     "core": {
       "repository": "Nyukimin/RenCrow_CORE",
       "workspace_path": "./RenCrow_CORE",
-      "version": "60e13b2ddc8459ae4b42f5abf51bb33a661a219b",
+      "version": "2add4beac208c454a4c8625e1c7da1d0b61134d1",
       "required": true,
       "distribution": "binary",
       "role": "Runtime and source of truth for shared Viewer, Agent, Chat, IdleChat, Task, Persona, Memory, synchronous policy decisions, route, adapter, and user-facing behavior",
@@ -197,7 +197,7 @@
     "cmd": {
       "repository": "Nyukimin/RenCrow_CMD",
       "workspace_path": "./RenCrow_CMD",
-      "version": "1ef6ad88a6997f897009feb03dade6ce4f37fbb2",
+      "version": "be2881c922e5871a45de58ee30d3f7289d684a34",
       "required": false,
       "distribution": "binary",
       "role": "Terminal client and rencrowctl command facade for the CORE Public API, with process entrypoints for CORE and PORTAL",
@@ -766,6 +766,30 @@
             "required": true,
             "bundled": false,
             "role": "ForgeNeo, ComfyUI, Z-Image, Model, weights, GPU runtime, and generated image storage"
+          }
+        ]
+      }
+    },
+    "music": {
+      "repository": "Nyukimin/RenCrow_Music",
+      "workspace_path": "./RenCrow_Music",
+      "version": "df8a133317ae9814a6af214e23713df620dc5d45",
+      "required": false,
+      "distribution": "binary",
+      "role": "Optional Music production owner for projects, plans, generation jobs, and audio artifacts; CORE owns Actor authorization and Task identity; activation is explicitly disabled unless configured",
+      "runtime": {
+        "primary": {
+          "implementation": "go",
+          "artifact": "rencrow-music",
+          "status": "development"
+        },
+        "companions": [
+          {
+            "id": "yue2",
+            "kind": "external-compute",
+            "required": false,
+            "bundled": false,
+            "role": "Separately installed YuE2-Studio generation engine and model/runtime resources; not bundled with the Music binary; required only for configured generation profiles, not metadata-only Gateway use"
           }
         ]
       }

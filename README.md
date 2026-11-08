@@ -31,6 +31,7 @@ RenCrow (EcoSystem workspace root) -- release/catalog reference --> module relea
           Manual PUSH CLI / future Routine / Device delivery
 
 RenCrow_CORE ---- contracts ----> LLM / STT / TTS / Vision / Image
+RenCrow_CORE -- optional, explicit activation --> RenCrow_Music --> YuE2-Studio (external compute)
 RenCrow_CORE ---- private API ---> TRADE
 RenCrow_CORE -- launch ---------> RenCrow_GAMES
 RenCrow_GAMES -- result / ObserverFrame --> RenCrow_CORE
@@ -59,6 +60,10 @@ Games / Tools / Bench / Workspace -------- ecosystem support
   `.gitignore` で除外します。Git submodule や親 repository の管理対象にはしません。
 - source checkoutの一括準備は、RenCrow_Toolsの`rencrow-bootstrap`が
   `ecosystem.yaml`を読み、root直下の独立した repository としてcloneします。
+
+## Music登録
+
+`RenCrow_Music`はoptionalなGo Gatewayとしてsource登録しています。COREが会話・Actor・親Taskを、Musicが制作計画・ジョブ・不変音源を所有し、生成はMusic経由で外部YuE2へ依頼します。既定では無効で、本番配備やGPU運用の受入を意味しません。[登録修正・受入範囲・確定SHA](docs/music-integration.md)を参照してください。
 
 ## 現在の状態
 

@@ -38,6 +38,7 @@ ASSISTANT --public API/task escalation--> CORE  (planned route; manual LINE cont
 CORE      --launch------> GAMES
 GAMES     --result / ObserverFrame----> CORE
 CORE      --contracts---> LLM / STT / TTS / Vision / Image
+CORE      --optional, explicit activation--> RenCrow_Music --external compute--> YuE2-Studio
 User      --PORTAL Games / CORE observer proxy--> GAMES Observer
 CORE/Worker --invokes--> Tools
 ~/.rencrow/workspace --portable non-secret snapshot--> Workspace repository
