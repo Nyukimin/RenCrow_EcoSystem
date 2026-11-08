@@ -1,0 +1,234 @@
+[
+  {
+    "section": "components",
+    "id": "core",
+    "repository": "Nyukimin/RenCrow_CORE",
+    "observed_at_utc": "2026-11-08T09:48:32.1446862Z",
+    "sha": "60e13b2ddc8459ae4b42f5abf51bb33a661a219b",
+    "old_pin": "f5373182e692abbf7be3fb872d1f5dadce4ec1bd"
+  },
+  {
+    "section": "components",
+    "id": "portal",
+    "repository": "Nyukimin/RenCrow_PORTAL",
+    "observed_at_utc": "2026-11-08T09:48:55.8843730Z",
+    "sha": "3bde947713a74581214a7b8a72f0d32a3d4ae589",
+    "old_pin": "3bde947713a74581214a7b8a72f0d32a3d4ae589"
+  },
+  {
+    "section": "components",
+    "id": "board",
+    "repository": "Nyukimin/RenCrow_BOARD",
+    "observed_at_utc": "2026-11-08T09:49:07.9321631Z",
+    "sha": "d5d2fd94a6d242039905779f3fe155153e5915fc",
+    "old_pin": "9b874e0e4cbe69cb101cd72ece8bf25ddf3cee60"
+  },
+  {
+    "section": "components",
+    "id": "assistant",
+    "repository": "Nyukimin/RenCrow_ASSISTANT",
+    "observed_at_utc": "2026-11-08T09:49:12.6806433Z",
+    "sha": "fd1d08582b8dd41c3f9c7915b1e8c914e125bb7d",
+    "old_pin": "fd1d08582b8dd41c3f9c7915b1e8c914e125bb7d"
+  },
+  {
+    "section": "components",
+    "id": "cmd",
+    "repository": "Nyukimin/RenCrow_CMD",
+    "observed_at_utc": "2026-11-08T09:49:17.1182287Z",
+    "sha": "1ef6ad88a6997f897009feb03dade6ce4f37fbb2",
+    "old_pin": "fe195cc3ae46f75998795a2d9c1dea90f8bacd6d"
+  },
+  {
+    "section": "components",
+    "id": "llm",
+    "repository": "Nyukimin/RenCrow_LLM",
+    "observed_at_utc": "2026-11-08T09:49:21.8680428Z",
+    "sha": "3e3e92396cac3caef2d31b65eb3f0f0a3c707432",
+    "old_pin": "1e67d4e9f327c2d8bf6addd56f4803cec36383d3"
+  },
+  {
+    "section": "components",
+    "id": "stt",
+    "repository": "Nyukimin/RenCrow_STT",
+    "observed_at_utc": "2026-11-08T09:49:27.2848960Z",
+    "sha": "82a91bea4113324e92402b17294a56b44582e235",
+    "old_pin": "82a91bea4113324e92402b17294a56b44582e235"
+  },
+  {
+    "section": "components",
+    "id": "tts",
+    "repository": "Nyukimin/RenCrow_TTS",
+    "observed_at_utc": "2026-11-08T09:49:32.0394261Z",
+    "sha": "0703ec2f1eac1d4f21cc69d7ea3e2251432b169b",
+    "old_pin": "7da210c034f37e47e4435985fa8910d26ace87db"
+  },
+  {
+    "section": "components",
+    "id": "vision",
+    "repository": "Nyukimin/RenCrow_Vision",
+    "observed_at_utc": "2026-11-08T09:49:36.6867710Z",
+    "sha": "11ffcab4d965106440ecfe0e0c07a61ed074385e",
+    "old_pin": "11ffcab4d965106440ecfe0e0c07a61ed074385e"
+  },
+  {
+    "section": "components",
+    "id": "games",
+    "repository": "Nyukimin/RenCrow_GAMES",
+    "observed_at_utc": "2026-11-08T09:49:41.7233282Z",
+    "sha": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67",
+    "old_pin": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67"
+  },
+  {
+    "section": "components",
+    "id": "trade",
+    "repository": "Nyukimin/RenCrow_TRADE",
+    "observed_at_utc": "2026-11-08T09:49:47.4658301Z",
+    "sha": "ed1ca58d183423545ffdf78a2641e41ee0e0b519",
+    "old_pin": "ed1ca58d183423545ffdf78a2641e41ee0e0b519"
+  },
+  {
+    "section": "components",
+    "id": "tools",
+    "repository": "Nyukimin/RenCrow_Tools",
+    "observed_at_utc": "2026-11-08T09:49:52.4198571Z",
+    "sha": "1d73c9cbc3c28f79425073866bf1f3caa1d10b48",
+    "old_pin": "1d73c9cbc3c28f79425073866bf1f3caa1d10b48"
+  },
+  {
+    "section": "components",
+    "id": "bench",
+    "repository": "Nyukimin/RenCrow_Bench",
+    "observed_at_utc": "2026-11-08T09:49:58.2341975Z",
+    "sha": "299399b775526a44d22ea12d0a4c7d65a8fe0f26",
+    "old_pin": "299399b775526a44d22ea12d0a4c7d65a8fe0f26"
+  },
+  {
+    "section": "components",
+    "id": "roblox",
+    "repository": "Nyukimin/RenCrow_Roblox",
+    "observed_at_utc": "2026-11-08T09:50:03.5272698Z",
+    "sha": "f212ac6f45632c86e519765a4b1ec7a189a1e482",
+    "old_pin": "073a0003acb1212e3768b9ed146c9d88484665a9"
+  },
+  {
+    "section": "components",
+    "id": "switch_core",
+    "repository": "Nyukimin/RenCrow_Switch_Core",
+    "observed_at_utc": "2026-11-08T09:50:26.6048952Z",
+    "sha": "e8417aaea4352e3e77f529adaa13a41c7a653afb",
+    "old_pin": "9331c99b1f6b33a3b6287253c89feb382e9d745e"
+  },
+  {
+    "section": "components",
+    "id": "image",
+    "repository": "Nyukimin/RenCrow_Image",
+    "observed_at_utc": "2026-11-08T09:50:38.1827141Z",
+    "sha": "b17bce97c1a1774016c0b0ed4b452c7db1301e73",
+    "old_pin": "b17bce97c1a1774016c0b0ed4b452c7db1301e73"
+  },
+  {
+    "section": "components",
+    "id": "workspace",
+    "repository": "Nyukimin/RenCrow_Workspace",
+    "observed_at_utc": "2026-11-08T09:50:42.8963370Z",
+    "sha": "7cafa7f83101948b153d251b796ba27ac064a99f",
+    "old_pin": "7cafa7f83101948b153d251b796ba27ac064a99f"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "gpt120b",
+    "repository": "Nyukimin/RenCrow_GPT120B",
+    "observed_at_utc": "2026-11-08T09:50:47.3839309Z",
+    "sha": "0543ef61862fe00e144270c0f02e3e90ab46eea3",
+    "old_pin": "0543ef61862fe00e144270c0f02e3e90ab46eea3"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "qwen36-27b",
+    "repository": "Nyukimin/RenCrow_Qwen36_35B_A3B_M5Mac",
+    "observed_at_utc": "2026-11-08T09:50:51.6786749Z",
+    "sha": "6db1b22fa5a1ef668be956837a959f7fcbe78741",
+    "old_pin": "6db1b22fa5a1ef668be956837a959f7fcbe78741"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "mellum21-12b",
+    "repository": "Nyukimin/RenCrow_Mellum21_12B",
+    "observed_at_utc": "2026-11-08T09:50:56.0546420Z",
+    "sha": "9d63b470e7292e6355a004d38a898b213bcccaa7",
+    "old_pin": "9d63b470e7292e6355a004d38a898b213bcccaa7"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "qwen35-9b",
+    "repository": "Nyukimin/RenCrow_Qwen35_9B",
+    "observed_at_utc": "2026-11-08T09:51:00.4204971Z",
+    "sha": "7ab8589aa85509528191d1d5cd630217097e8e48",
+    "old_pin": "7ab8589aa85509528191d1d5cd630217097e8e48"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "k2-horizon-7b",
+    "repository": "Nyukimin/RenCrow_K2_Horizon_7B",
+    "observed_at_utc": "2026-11-08T09:51:04.7403392Z",
+    "sha": "67791c4b92d23dff3614d696f2db7d124e38edf9",
+    "old_pin": "67791c4b92d23dff3614d696f2db7d124e38edf9"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "granite42-8b",
+    "repository": "Nyukimin/RenCrow_Granite42_8B",
+    "observed_at_utc": "2026-11-08T09:51:09.2208314Z",
+    "sha": "36a1592a7d5cbe83accaef23eb6899b6247ca838",
+    "old_pin": "36a1592a7d5cbe83accaef23eb6899b6247ca838"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "gemma4",
+    "repository": "Nyukimin/RenCrow_Gemma4_26B_A4B_M5Mac",
+    "observed_at_utc": "2026-11-08T09:51:13.7656726Z",
+    "sha": "10e943c403a60714d87170fd10eec884f87bc929",
+    "old_pin": "10e943c403a60714d87170fd10eec884f87bc929"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "whisper",
+    "repository": "Nyukimin/RenCrow_Whisper",
+    "observed_at_utc": "2026-11-08T09:51:18.5977720Z",
+    "sha": "c0862c1f286b20d53567a87a0cc1d5cde2c2553d",
+    "old_pin": "c0862c1f286b20d53567a87a0cc1d5cde2c2553d"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "irodori",
+    "repository": "Nyukimin/RenCrow_Irodori_TTS",
+    "observed_at_utc": "2026-11-08T09:51:23.4848599Z",
+    "sha": "296c5ebae743603db3a750a55e87297f1536d82e",
+    "old_pin": "296c5ebae743603db3a750a55e87297f1536d82e"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "qwen38-flash-strata",
+    "repository": "Nyukimin/RenCrow_Qwen38_Strata",
+    "observed_at_utc": "2026-11-08T09:51:30.3987599Z",
+    "sha": "b1bc4a76249c898ee9a1d33afcc06e72f9ef4209",
+    "old_pin": "b1bc4a76249c898ee9a1d33afcc06e72f9ef4209"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "kat-coder25-35b-a3b",
+    "repository": "Nyukimin/RenCrow_KATCoder25_35B_A3B",
+    "observed_at_utc": "2026-11-08T09:51:34.9105192Z",
+    "sha": "b57f01c5b85072dfc66a47dd9ea7cdb6a092f208",
+    "old_pin": "b57f01c5b85072dfc66a47dd9ea7cdb6a092f208"
+  },
+  {
+    "section": "runtime_profiles",
+    "id": "qwen35-35b-a3b",
+    "repository": "Nyukimin/RenCrow_Qwen35_35B_A3B",
+    "observed_at_utc": "2026-11-08T09:51:39.3322678Z",
+    "sha": "0a4b4ccaab9318b662558227ec1e1207d4e32b6e",
+    "old_pin": "0a4b4ccaab9318b662558227ec1e1207d4e32b6e"
+  }
+]

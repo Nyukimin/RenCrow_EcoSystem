@@ -9,7 +9,7 @@
     "core": {
       "repository": "Nyukimin/RenCrow_CORE",
       "workspace_path": "./RenCrow_CORE",
-      "version": "f5373182e692abbf7be3fb872d1f5dadce4ec1bd",
+      "version": "60e13b2ddc8459ae4b42f5abf51bb33a661a219b",
       "required": true,
       "distribution": "binary",
       "role": "Runtime and source of truth for shared Viewer, Agent, Chat, IdleChat, Task, Persona, Memory, synchronous policy decisions, route, adapter, and user-facing behavior",
@@ -155,7 +155,7 @@
     "board": {
       "repository": "Nyukimin/RenCrow_BOARD",
       "workspace_path": "./RenCrow_BOARD",
-      "version": "9b874e0e4cbe69cb101cd72ece8bf25ddf3cee60",
+      "version": "d5d2fd94a6d242039905779f3fe155153e5915fc",
       "required": false,
       "distribution": "binary",
       "role": "Independent BOARD conversation and delivery owner (channels/topics/threads/messages/mentions/inbox, HTTP/SSE/MCP). Go/MCP/HTML MVP v0.2 is source-pinned; hosted agent E2E, PORTAL integration, HTTPS/OAuth and runtime deployment remain unverified",
@@ -197,7 +197,7 @@
     "cmd": {
       "repository": "Nyukimin/RenCrow_CMD",
       "workspace_path": "./RenCrow_CMD",
-      "version": "fe195cc3ae46f75998795a2d9c1dea90f8bacd6d",
+      "version": "1ef6ad88a6997f897009feb03dade6ce4f37fbb2",
       "required": false,
       "distribution": "binary",
       "role": "Terminal client and rencrowctl command facade for the CORE Public API, with process entrypoints for CORE and PORTAL",
@@ -245,7 +245,7 @@
     "llm": {
       "repository": "Nyukimin/RenCrow_LLM",
       "workspace_path": "./RenCrow_LLM",
-      "version": "1e67d4e9f327c2d8bf6addd56f4803cec36383d3",
+      "version": "3e3e92396cac3caef2d31b65eb3f0f0a3c707432",
       "required": false,
       "distribution": "binary",
       "role": "RenCrow LLM Gateway for Execution Role to Runtime routing; RenCrow LLM Runtime owns Backend and Model adaptation, readiness, lifecycle, and response normalization",
@@ -368,7 +368,7 @@
     "tts": {
       "repository": "Nyukimin/RenCrow_TTS",
       "workspace_path": "./RenCrow_TTS",
-      "version": "7da210c034f37e47e4435985fa8910d26ace87db",
+      "version": "0703ec2f1eac1d4f21cc69d7ea3e2251432b169b",
       "required": false,
       "distribution": "binary",
       "role": "Go TTS gateway for character, style, voice routing, and synthesis target adaptation",
@@ -697,7 +697,7 @@
     "roblox": {
       "repository": "Nyukimin/RenCrow_Roblox",
       "workspace_path": "./RenCrow_Roblox",
-      "version": "073a0003acb1212e3768b9ed146c9d88484665a9",
+      "version": "f212ac6f45632c86e519765a4b1ec7a189a1e482",
       "required": false,
       "distribution": "tooling",
       "role": "Standalone Go development CLI for local Roblox game generation and Studio playtesting through the official Windows Studio MCP over SSH; CORE Agent integration, autonomous publishing, ads, monetization, and production deployment are not implemented"
@@ -705,7 +705,7 @@
     "switch_core": {
       "repository": "Nyukimin/RenCrow_Switch_Core",
       "workspace_path": "./RenCrow_Switch_Core",
-      "version": "9331c99b1f6b33a3b6287253c89feb382e9d745e",
+      "version": "e8417aaea4352e3e77f529adaa13a41c7a653afb",
       "required": false,
       "distribution": "tooling",
       "role": "Unofficial OpenAI Codex fork for RenCrow development clients and separate compaction candidate tooling; launcher and Gateway remain owned by RenCrow_LLM"
