@@ -995,6 +995,16 @@
       "kind": "external-compute",
       "status": "development",
       "role": "Host-specific Qwen 3.5 35B A3B uncensored Backend launch and health profile used behind RenCrow LLM Runtime"
+    },
+    "muse-glimmer-30b": {
+      "owner_component": "llm",
+      "repository": "Nyukimin/RenCrow_MuseGlimmer_30B",
+      "workspace_path": "./RenCrow_MuseGlimmer_30B",
+      "version": "c9c6a58043d97b528b7bcd8ccb99c9a1d1af0ff0",
+      "required": false,
+      "kind": "external-compute",
+      "status": "development",
+      "role": "Host-specific Muse Glimmer 30B Backend launch and health profile used behind RenCrow LLM Runtime"
     }
   },
   "runtime_policy": {

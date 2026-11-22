@@ -633,6 +633,7 @@ class EcosystemManifestTest(unittest.TestCase):
                 "granite42-8b",
                 "kat-coder25-35b-a3b",
                 "qwen35-35b-a3b",
+                "muse-glimmer-30b",
             },
         )
         self.assertNotIn("rx6800-coder-trio", profiles)
