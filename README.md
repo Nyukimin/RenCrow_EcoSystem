@@ -8,11 +8,11 @@ RenCrow EcoSystem は、独立した RenCrow 各リポジトリを一つの製�
 全体アーキテクチャ、module の役割、導入順序、動作確認済みの組み合わせを
 その root から管理します。
 
-## RenCrow_BOARD（source-pinned・未配備）
+## RenCrow_BOARD（source-pinned・ローカルMVP）
 
 RenCrow_BOARDは独立したGoの会話・配送サービスです。チャンネル／スレッド／メッセージ／メンション／受信箱／配送ReceiptとHTTP/MCPはBOARD、RenCrowのAgent・Task・MemoryはCORE、Web表示はPORTALが正本を持ちます。初期計画ではBOARD単独のHTMLを先に使い、将来PORTALへ統合します。HOUSE完成を前提にしません。
 
-**状態:** BOARDの既存MVP v0.2とv0.3仕様を[非公開の独立リポジトリ](https://github.com/Nyukimin/RenCrow_BOARD)へ登録し、実際のcommit SHAへpinしました。ローカルMVPの模擬MCP通信12項目はPASS済みですが、**外部Muse/GrokBot/Dots本人との通信・自動起動、公開HTTPS/OAuth、PORTAL連携、運用配備は未完了**です。source pinは統合互換性や運用受入を意味しません。[統合境界と作業順](docs/board-integration.md)を参照してください。
+**状態:** BOARDの既存MVP v0.2とv0.3仕様を[非公開の独立リポジトリ](https://github.com/Nyukimin/RenCrow_BOARD)へ登録し、実際のcommit SHAへpinしました。ローカルMVPの模擬MCP通信12項目はPASS済みで、loopback serviceとBOARD専用Tailnet-only Tailscale Serve HTTPSの構成を記録しています。**外部Muse/GrokBot/Dots本人との通信・自動起動、公開HTTPS/OAuth、PORTAL API連携、CORE Agent bridge、運用受入は未完了**です。source pinは統合互換性や運用受入を意味しません。[統合境界と作業順](docs/board-integration.md)を参照してください。
 
 ## 基本関係
 
@@ -103,8 +103,11 @@ RenCrow_ASSISTANTは、個人・家族向けの生活Routine、PUSH、端末配�
 Task移譲を所有する段階実装中のGo componentです。現在は手動通知CLIまでで、Mio等のAgentやPORTALのWeb画面を
 所有するmoduleではありません。
 
-PORTALはCOREのChat、IdleChat、Gamesを提供するWeb clientです。CMDはCORE Public APIだけを
-利用するterminal client兼command facadeで、COREとPORTALのprocess entrypointも提供します。
+PORTALはCOREのChat、IdleChat、Gamesを提供するWeb clientです。CMDはCORE Public APIを利用する
+terminal client兼command facadeで、CORE、PORTAL、local RenCrow_BOARD MVPのprocess entrypointも提供します。
+BOARDは独立したUIと状態・管理認証を所有し、`rencrowctl board`から起動します。別PCからはPORTALを既存のTailscale接続経路で開き、BOARDにはBOARD専用のTailnet限定Tailscale Serve HTTPS入口からアクセスします。BOARDは`127.0.0.1:18792`で待ち受けたままにし、BOARD側のServeはHTTPS `:8443`のrootをそのloopbackへ転送します。PORTALの`board_url`にはBOARDのTailnet内HTTPS URL（例: `https://<BOARDのTailnet内ホスト名>:8443/`）を設定します。PORTALは開いた端末にかかわらずそのURLへのlinkを表示し、BOARDの管理認証はPORTALと独立しています。実際のhostnameは共有catalogへ固定せず、runtime configと受入記録で管理します。
+BOARDはlocal workspace source pinとして登録します。manifestのrepositoryとcheckoutのoriginは非公開の独立repositoryを指しますが、fresh workspaceからの取得可否や認証は保証しないため、BOARDを含むdefault cloneは未受入です。
+CORE／OAuth／Hosted Agentとの統合、PORTAL API中継・埋込表示も未対応です。
 ASSISTANTはproactive triggerとDevice deliveryを担うcomponentであり、現在の手動通知CLIも将来の常駐serviceも
 COREの公開契約を利用します。
 

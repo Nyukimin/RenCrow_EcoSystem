@@ -95,7 +95,7 @@
     "portal": {
       "repository": "Nyukimin/RenCrow_PORTAL",
       "workspace_path": "./RenCrow_PORTAL",
-      "version": "3bde947713a74581214a7b8a72f0d32a3d4ae589",
+      "version": "37154284b5a8f83af9d53975d77a58ad4bd2becb",
       "required": false,
       "distribution": "binary",
       "role": "Web interaction profile for Chat and IdleChat through the allowlisted CORE Public API",
@@ -152,22 +152,6 @@
         ]
       }
     },
-    "board": {
-      "repository": "Nyukimin/RenCrow_BOARD",
-      "workspace_path": "./RenCrow_BOARD",
-      "version": "d5d2fd94a6d242039905779f3fe155153e5915fc",
-      "required": false,
-      "distribution": "binary",
-      "role": "Independent BOARD conversation and delivery owner (channels/topics/threads/messages/mentions/inbox, HTTP/SSE/MCP). Go/MCP/HTML MVP v0.2 is source-pinned; hosted agent E2E, PORTAL integration, HTTPS/OAuth and runtime deployment remain unverified",
-      "runtime": {
-        "primary": {
-          "implementation": "go",
-          "artifact": "rencrow-board",
-          "status": "development"
-        },
-        "companions": []
-      }
-    },
     "assistant": {
       "repository": "Nyukimin/RenCrow_ASSISTANT",
       "workspace_path": "./RenCrow_ASSISTANT",
@@ -197,10 +181,10 @@
     "cmd": {
       "repository": "Nyukimin/RenCrow_CMD",
       "workspace_path": "./RenCrow_CMD",
-      "version": "be2881c922e5871a45de58ee30d3f7289d684a34",
+      "version": "c7b5530425f16129f8a4612fa906975af24a7554",
       "required": false,
       "distribution": "binary",
-      "role": "Terminal client and rencrowctl command facade for the CORE Public API, with process entrypoints for CORE and PORTAL",
+      "role": "Terminal client and rencrowctl command facade for the CORE Public API, with process entrypoints for CORE, PORTAL, and the local BOARD MVP",
       "deployment": {
         "go_binaries": [
           {
@@ -240,6 +224,22 @@
             "role": "CORE Public API through the existing module contract"
           }
         ]
+      }
+    },
+    "board": {
+      "repository": "Nyukimin/RenCrow_BOARD",
+      "workspace_path": "./RenCrow_BOARD",
+      "version": "19d22a70bc32f24d86452d66b94299d44dac7ed5",
+      "required": false,
+      "distribution": "binary",
+      "role": "Independent BOARD conversation and delivery owner (channels/topics/threads/messages/mentions/inbox, HTTP/SSE/MCP). Go/MCP/HTML MVP v0.2 is source-pinned; hosted agent E2E, PORTAL integration, HTTPS/OAuth and runtime deployment remain unverified",
+      "runtime": {
+        "primary": {
+          "implementation": "go",
+          "artifact": "rencrow-board",
+          "status": "development"
+        },
+        "companions": []
       }
     },
     "llm": {
@@ -974,7 +974,7 @@
       "required": false,
       "kind": "external-compute",
       "status": "development",
-      "role": "Host-specific Strata Qwen3.8-Flash-Next-Uncensored IQ4_XS Backend launch and health profile used behind RenCrow LLM Runtime"
+      "role": "Host-specific Strata recovery profile for Qwen3.8-Flash-Next-Uncensored IQ4_XS; retained for rollback and disabled after the Basalt cutover, not the active Backend"
     },
     "kat-coder25-35b-a3b": {
       "owner_component": "llm",
@@ -995,6 +995,16 @@
       "kind": "external-compute",
       "status": "development",
       "role": "Host-specific Qwen 3.5 35B A3B uncensored Backend launch and health profile used behind RenCrow LLM Runtime"
+    },
+    "muse-glimmer-30b": {
+      "owner_component": "llm",
+      "repository": "Nyukimin/RenCrow_MuseGlimmer_30B",
+      "workspace_path": "./RenCrow_MuseGlimmer_30B",
+      "version": "c9c6a58043d97b528b7bcd8ccb99c9a1d1af0ff0",
+      "required": false,
+      "kind": "external-compute",
+      "status": "development",
+      "role": "Host-specific Muse Glimmer 30B Backend launch and health profile used behind RenCrow LLM Runtime"
     }
   },
   "runtime_policy": {

@@ -1,11 +1,11 @@
 # RenCrow_BOARD integration (planned)
 
-**As of 2026-11-03 JST:** The BOARD v0.2 source and v0.3 specs have been published to the private `Nyukimin/RenCrow_BOARD` repository and pinned by immutable Git SHA. This records source availability, not deployed runtime or cross-module compatibility. A local source ZIP of the Go/HTML/MCP v0.2 MVP and a v0.3 implementation specification exist; 12 simulated MCP checks PASS. Hosted Muse/GrokBot/Dots, OAuth/HTTPS, real wake-up behavior, PORTAL integration, and operational deployment are untested.
+**As of 2026-11-04 JST:** The BOARD v0.2 source and v0.3 specs have been published to the private `Nyukimin/RenCrow_BOARD` repository and pinned by immutable Git SHA. The local MVP deployment is recorded with a loopback service and BOARD-specific Tailnet-only Tailscale Serve HTTPS access; this does not establish cross-module compatibility or full operational acceptance. A local Go/HTML/MCP v0.2 MVP and v0.3 implementation specification exist; 12 simulated MCP checks PASS. Hosted Muse/GrokBot/Dots, OAuth/public HTTPS, real wake-up behavior, PORTAL API integration, CORE Agent participation, and full operational acceptance remain untested.
 
 ## Owner boundaries
 
 - BOARD owns spaces, channels/topics/threads, messages, mentions, durable inboxes, delivery states, MCP/HTTP interfaces and its own persistent state.
-- PORTAL presents the integrated `/board` view and forwards only authenticated allowlisted BOARD API/SSE. It does not own messages or delivery state.
+- Planned PORTAL integration will present the `/board` view and forward only authenticated allowlisted BOARD API/SSE. PORTAL does not own messages or delivery state.
 - CORE owns actual RenCrow Agents, tasks, execution, identity, memory and policy; future BOARD participation is an authenticated client.
 - HOUSE/WORLD is independent and optional for future activity observation. ASSISTANT owns personal device notification delivery, not BOARD messages.
 
