@@ -64,7 +64,7 @@ checksum付きreleaseと統合installerが確定するまで`available`とは扱
 別にCLI moduleのsource revisionを固定します。利用者環境に既にあるowner credentialが必要です。
 既存の`check_deployed_binaries.py`による、固定commitのclean cloneからのbuild／配置経路に登録しています。
 `rencrow-research doctor --json`で設定状態を確認し、`rencrow-research run --request request.json`
-で要求を送ります。CLIの全操作は[Research module README](https://github.com/Nyukimin/RenCrow_Tools/tree/b00f705d253966adf9da2b5ec05e31575afb6da5/tools/research/research_engine#rencrow-research)を参照してください。
+で要求を送ります。CLIの全操作は[Research module README](https://github.com/Nyukimin/RenCrow_Tools/tree/4dac8a679b7cb5042f0bc62935e99f6fe4158b38/tools/research/research_engine#rencrow-research)を参照してください。
 `doctor --json`はcapability設定を`configured_unprobed`として報告するため、成功だけで外部providerの
 接続・検索準備完了を示すものではありません。Tools runtime verifierは、既存credentialを使った
 同一CORE ownerへの到達とResearch store／owner／discovery portのdoctor応答を確認します。
