@@ -15,7 +15,7 @@ extension、tooling、設定 snapshot からなる複数 repository の product 
         |                   |                   |                   |
   required runtime   interaction layer   optional capability       extension/support
         |                   |                   |                   |
-  RenCrow_CORE       PORTAL/CMD             LLM/STT/TTS/Vision/Image  GAMES/Tools/Bench + Workspace(snapshot)
+  RenCrow_CORE       PORTAL/CMD             LLM/STT/TTS/Vision/Image/Music/Movie  GAMES/Tools/Bench + Workspace(snapshot)
                       ASSISTANT (development)
   Planned runtime: BOARD / WORLD / StoryPlayer
 ```
@@ -38,7 +38,8 @@ ASSISTANT --public API/task escalation--> CORE  (planned route; manual LINE cont
 CORE      --launch------> GAMES
 GAMES     --result / ObserverFrame----> CORE
 CORE      --contracts---> LLM / STT / TTS / Vision / Image
-CORE      --optional, explicit activation--> RenCrow_Music --external compute--> YuE2-Studio
+CORE      --optional, explicit activation--> RenCrow_Music --optional external compute--> YuE2-Studio
+CORE      --optional, explicit activation--> RenCrow_Movie --optional external Node renderer--> rendering
 User      --PORTAL Games / CORE observer proxy--> GAMES Observer
 CORE/Worker --invokes--> Tools
 ~/.rencrow/workspace --portable non-secret snapshot--> Workspace repository

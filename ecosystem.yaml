@@ -779,10 +779,20 @@
     "music": {
       "repository": "Nyukimin/RenCrow_Music",
       "workspace_path": "./RenCrow_Music",
-      "version": "df8a133317ae9814a6af214e23713df620dc5d45",
+      "version": "fbc7d8bd9de6da126de942560e6130d9e35f6a88",
       "required": false,
       "distribution": "binary",
       "role": "Optional Music production owner for projects, plans, generation jobs, and audio artifacts; CORE owns Actor authorization and Task identity; activation is explicitly disabled unless configured",
+      "deployment": {
+        "go_binaries": [
+          {
+            "module": "github.com/Nyukimin/RenCrow_Music",
+            "main_package": "github.com/Nyukimin/RenCrow_Music/cmd/rencrow-music",
+            "installed_path": "%h/.local/bin/rencrow-music",
+            "version": "8a94622834aabf817716d46ce63593b4ee61dade"
+          }
+        ]
+      },
       "runtime": {
         "primary": {
           "implementation": "go",
@@ -791,11 +801,52 @@
         },
         "companions": [
           {
+            "id": "audio-analysis",
+            "kind": "external-compute",
+            "required": false,
+            "bundled": false,
+            "role": "Optional Python 3.12 audio-analysis worker for the selected audio-studio profile; analysis availability does not imply product acceptance or YuE2 generation readiness"
+          },
+          {
             "id": "yue2",
             "kind": "external-compute",
             "required": false,
             "bundled": false,
             "role": "Separately installed YuE2-Studio generation engine and model/runtime resources; not bundled with the Music binary; required only for configured generation profiles, not metadata-only Gateway use"
+          }
+        ]
+      }
+    },
+    "movie": {
+      "repository": "Nyukimin/RenCrow_Movie",
+      "workspace_path": "./RenCrow_Movie",
+      "version": "92d3d0fbd51005d81538a71d0c19def48430fe5c",
+      "required": false,
+      "distribution": "binary",
+      "role": "Optional Movie production owner for immutable assets, rendering, and timing; CORE owns Actor authorization and Task identity",
+      "deployment": {
+        "go_binaries": [
+          {
+            "module": "github.com/Nyukimin/RenCrow_Movie",
+            "main_package": "github.com/Nyukimin/RenCrow_Movie/cmd/rencrow-movie",
+            "installed_path": "%h/.local/bin/rencrow-movie",
+            "version": "e6576a6b87d257dd05b019def4388f99665cd85f"
+          }
+        ]
+      },
+      "runtime": {
+        "primary": {
+          "implementation": "go",
+          "artifact": "rencrow-movie",
+          "status": "development"
+        },
+        "companions": [
+          {
+            "id": "node-renderer",
+            "kind": "external-compute",
+            "required": false,
+            "bundled": false,
+            "role": "Optional separately installed Node/Remotion renderer used only when configured and probed; the Go Gateway can start without it"
           }
         ]
       }
