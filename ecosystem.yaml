@@ -9,7 +9,7 @@
     "core": {
       "repository": "Nyukimin/RenCrow_CORE",
       "workspace_path": "./RenCrow_CORE",
-      "version": "09e23e2e3724ed7e337cf97d44d75eb6e11e075b",
+      "version": "8e988f1103c9cf469652069b4ab60b94f362a07a",
       "required": true,
       "distribution": "binary",
       "role": "Runtime and source of truth for shared Viewer, Agent, Chat, IdleChat, Task, Persona, Memory, synchronous policy decisions, route, adapter, and user-facing behavior",
@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "09e23e2e3724ed7e337cf97d44d75eb6e11e075b"
+            "version": "e3c2454cbb56832ed148559f9853b59e73516254"
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CORE",
