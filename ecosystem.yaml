@@ -9,7 +9,7 @@
     "core": {
       "repository": "Nyukimin/RenCrow_CORE",
       "workspace_path": "./RenCrow_CORE",
-      "version": "2add4beac208c454a4c8625e1c7da1d0b61134d1",
+      "version": "285a49600549de1c06769c17d72c8e11885a1c45",
       "required": true,
       "distribution": "binary",
       "role": "Runtime and source of truth for shared Viewer, Agent, Chat, IdleChat, Task, Persona, Memory, synchronous policy decisions, route, adapter, and user-facing behavior",
@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "f5373182e692abbf7be3fb872d1f5dadce4ec1bd"
+            "version": "285a49600549de1c06769c17d72c8e11885a1c45"
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CORE",
@@ -245,7 +245,7 @@
     "llm": {
       "repository": "Nyukimin/RenCrow_LLM",
       "workspace_path": "./RenCrow_LLM",
-      "version": "3e3e92396cac3caef2d31b65eb3f0f0a3c707432",
+      "version": "1dcf9f1961deed39a945ac415fd2e47dd0bc4ebe",
       "required": false,
       "distribution": "binary",
       "role": "RenCrow LLM Gateway for Execution Role to Runtime routing; RenCrow LLM Runtime owns Backend and Model adaptation, readiness, lifecycle, and response normalization",
@@ -255,7 +255,7 @@
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm",
             "installed_path": "%h/.local/bin/rencrow-llm",
-            "version": "2d03248617251b281f9e6ad7d25e0b7b22fc1f1f"
+            "version": "1dcf9f1961deed39a945ac415fd2e47dd0bc4ebe"
           },
           {
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
@@ -267,7 +267,7 @@
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-node",
             "installed_path": "%h/.local/bin/rencrow-llm-node",
-            "version": "d7bd5530fb8c2369a639dfecb9f1924af36aa106"
+            "version": "1dcf9f1961deed39a945ac415fd2e47dd0bc4ebe"
           }
         ],
         "files": [
