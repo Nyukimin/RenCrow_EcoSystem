@@ -28,9 +28,15 @@
 
 | Repository | Product role | Distribution | Runtime relationship |
 | --- | --- | --- | --- |
-| [RenCrow_Music](music-integration.md) | Project、制作計画、生成ジョブ、不変音源、編集版、測定と権利根拠のowner | optional Go binary `rencrow-music`、development | CORE Worker → 認証済みMusic API → 外部YuE2。COREが会話・Actor・親Taskを所有。既定無効、本番配備未受入 |
+| [RenCrow_Music](music-integration.md) | Project、制作計画、生成ジョブ、不変音源、編集版、測定と権利根拠のowner | optional Go binary `rencrow-music`、development | CORE Worker → 認証済みMusic API（canonical統合E2E未受入）。`audio-studio`の任意音源解析とYuE2は別companionで、解析profileはYuE2生成readyを意味しない |
 
 Musicの永続データはMusicが所有し、Workspaceのportable Git snapshotへ音源・DB・secretを入れません。生成・区間ゲイン編集の限定CPU試験と製品全体の受入は分けます。契約と検証範囲は[Music登録記録](music-integration.md)からowner正本を参照します。
+
+## Movie
+
+| Repository | Product role | Distribution | Runtime relationship |
+| --- | --- | --- | --- |
+| [RenCrow_Movie](https://github.com/Nyukimin/RenCrow_Movie/blob/92d3d0fbd51005d81538a71d0c19def48430fe5c/README.md) | 映像制作asset、render、timingのowner | optional Go binary `rencrow-movie`、development; optional external Node/Remotion renderer | COREがActor authorizationとTask identityを持ち、Movieが素材・render・timingを扱う。rendererは明示設定時だけ利用。CORE canonical integrationとproduction deploymentは未受入 |
 
 ## Ownership rule
 

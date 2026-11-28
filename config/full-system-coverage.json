@@ -200,6 +200,19 @@
       "lifecycle",
       "publication"
     ],
+    "movie": [
+      "source_identity",
+      "artifact_identity",
+      "runtime_identity",
+      "readiness",
+      "canonical_e2e",
+      "actor_result",
+      "receipt_trace",
+      "security_exposure",
+      "durability",
+      "lifecycle",
+      "publication"
+    ],
     "workspace": [
       "source_identity",
       "artifact_identity",
