@@ -9,7 +9,7 @@
     "core": {
       "repository": "Nyukimin/RenCrow_CORE",
       "workspace_path": "./RenCrow_CORE",
-      "version": "285a49600549de1c06769c17d72c8e11885a1c45",
+      "version": "c315173bc821fdde48b4e26c1ef6e91fccdb7fa3",
       "required": true,
       "distribution": "binary",
       "role": "Runtime and source of truth for shared Viewer, Agent, Chat, IdleChat, Task, Persona, Memory, synchronous policy decisions, route, adapter, and user-facing behavior",
@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "285a49600549de1c06769c17d72c8e11885a1c45"
+            "version": "9fb65782946be9b528c96e414454b77e1c8a2639"
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CORE",
@@ -779,7 +779,7 @@
     "music": {
       "repository": "Nyukimin/RenCrow_Music",
       "workspace_path": "./RenCrow_Music",
-      "version": "fbc7d8bd9de6da126de942560e6130d9e35f6a88",
+      "version": "7c9306f58e8ed2758144232b9774a58662bf55d8",
       "required": false,
       "distribution": "binary",
       "role": "Optional Music production owner for projects, plans, generation jobs, and audio artifacts; CORE owns Actor authorization and Task identity; activation is explicitly disabled unless configured",
@@ -789,7 +789,7 @@
             "module": "github.com/Nyukimin/RenCrow_Music",
             "main_package": "github.com/Nyukimin/RenCrow_Music/cmd/rencrow-music",
             "installed_path": "%h/.local/bin/rencrow-music",
-            "version": "8a94622834aabf817716d46ce63593b4ee61dade"
+            "version": "7c9306f58e8ed2758144232b9774a58662bf55d8"
           }
         ]
       },

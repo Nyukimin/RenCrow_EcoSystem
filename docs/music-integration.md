@@ -34,3 +34,56 @@ passed. Governance validation still fails first at BOARD's missing
 [source snapshot](source-snapshot-2026-11-08.md) remain. Music's missing owner
 runner/check manifest is an additional outstanding governance/orchestration
 requirement. No check was suppressed and compatibility remains `source-pinned`.
+
+## Local audio-studio and Movie conversation acceptance — 2026-11-28
+
+The local production `audio-studio` profile is now explicitly enabled through
+CORE for the authenticated CMD chat and native Viewer Private Mio conversation.
+Use `/ops` to request execution. CORE continues to own actor authorization,
+attachment references, task identity, and protected media delivery; Music owns
+imported audio and analysis, and Movie owns rendering. The retired Muse gateway
+configuration was removed without moving KAT or Laguna roles.
+
+The catalog pins CORE source `c315173bc821fdde48b4e26c1ef6e91fccdb7fa3`
+and its deployed binary revision `9fb65782946be9b528c96e414454b77e1c8a2639`;
+the source difference is documentation only. Music source and binary are
+`7c9306f58e8ed2758144232b9774a58662bf55d8`. Movie source remains
+`92d3d0fbd51005d81538a71d0c19def48430fe5c` and the binary/renderer revision
+remains `e6576a6b87d257dd05b019def4388f99665cd85f`.
+
+Both production conversation paths imported the owned eight-second FLAC,
+produced beat and Japanese caption analyses, and rendered an H.264/AAC MP4 at
+640×360, 30 fps, 240 frames. CMD completed job
+`job_5OclIhvm56XgEGlaZcCTXR0E51vgQ7K2` (SHA-256
+`16110c278c9fd1ebb33983b2ae020f2c5cc7fb762559a018a93d8c4192ee94e8`);
+Viewer completed job `job_EO8FACWm9uqz4WnxWUsmRLJXeusKvexK` (SHA-256
+`08d125fd181172fdfdee1e0c6579b85458488543d23c0273e13ba36ff0677461`).
+Protected CORE downloads returned 200 and byte ranges returned 206. The Viewer
+loaded the eight-second video as a private Blob and logout removed its private
+UI and revoked that Blob URL. A separate read-only Viewer check played the saved
+video past 0.25 seconds with readyState 4 and 640×360 decoded dimensions.
+After clean Movie and Music service restarts,
+both jobs and all four successful analyses remained available; downloaded hashes
+were identical and both complete MP4 files decoded without errors.
+
+This was a recoverable, multi-request acceptance run. The first CMD caption
+analysis exposed a nullable-BPM result parser bug, fixed in the pinned Music
+revision; its failed analysis was retained. The first Viewer task reached the
+existing five-minute execution deadline after analysis/import; a new authenticated
+request reused those saved IDs and completed rendering. This does not establish
+that a cold, combined analysis/render request always finishes within that deadline.
+
+Music CI run `46120322410` passed its three-OS checks and Ubuntu FFmpeg behavior
+check. CORE build run `46117479118` supplied the verified native artifact. CORE's
+full test run `46117479113` still has a pre-existing macOS concurrent AgentOps
+terminal-write/fence failure; no check was suppressed and full CI is not claimed
+green. Viewer acceptance also counted console errors without page exceptions.
+The read-only playback check observed existing resource failures on Image options
+(502/404), IdleChat endpoints (404), and evidence summary (503); these separate
+surfaces remain unresolved and a clean browser console is not claimed.
+
+YuE2 generation and GPU acceptance are not part of this deployment. The broader
+product acceptance/governance gaps above remain open; this bounded conversation
+bridge does not promote the whole ecosystem to verified status. Owner contracts
+and usage are maintained in [CORE configuration documentation](https://github.com/Nyukimin/RenCrow_CORE/blob/c315173bc821fdde48b4e26c1ef6e91fccdb7fa3/docs/05_%E8%A8%AD%E5%AE%9A%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9.md)
+and [Music's integration contract](https://github.com/Nyukimin/RenCrow_Music/blob/7c9306f58e8ed2758144232b9774a58662bf55d8/docs/core-integration.md).
