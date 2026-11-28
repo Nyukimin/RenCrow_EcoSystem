@@ -607,7 +607,7 @@
     "tools": {
       "repository": "Nyukimin/RenCrow_Tools",
       "workspace_path": "./RenCrow_Tools",
-      "version": "1d73c9cbc3c28f79425073866bf1f3caa1d10b48",
+      "version": "85a124d6136f191503ec712922ba6fc3af99f0a7",
       "required": false,
       "distribution": "tooling",
       "role": "Reusable development, conversion, validation, and browser tools",
@@ -635,7 +635,13 @@
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/quality/full_system_verification",
             "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/quality/full_system_verification/cmd/rencrow-tools-verify",
             "installed_path": "%h/.local/bin/rencrow-tools-verify",
-            "version": "a7cf4ec39d4b5e0d50f30a15a1fa058075b22187"
+            "version": "85a124d6136f191503ec712922ba6fc3af99f0a7"
+          },
+          {
+            "module": "github.com/Nyukimin/RenCrow_Tools/tools/research/research_engine",
+            "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/research/research_engine/cmd/rencrow-research",
+            "installed_path": "%h/.local/bin/rencrow-research",
+            "version": "b00f705d253966adf9da2b5ec05e31575afb6da5"
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/storage/durable_snapshot",
@@ -654,7 +660,7 @@
           {
             "source_path": "config/checks/runtime.json",
             "installed_path": "%h/.local/share/rencrow/checks/tools.json",
-            "sha256": "bd6183be6bddcc0035f7ecf350b8c5112d29be7b02083027c07cf66b55696d3c",
+            "sha256": "f2304b6253d39740934195f6532231a6365d351d3e0b12d97eacd21198d2d27b",
             "mode": "0644"
           }
         ],

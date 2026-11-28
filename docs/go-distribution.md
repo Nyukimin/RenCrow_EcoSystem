@@ -26,6 +26,7 @@ Python／Node.jsは標準インストールへ持ち込まず、必要な機能�
 | `RenCrow_TTS` | Go Gateway binary | 現行Go。TTS targetは外部compute |
 | `RenCrow_Vision` | `rencrow-vision` Go Gateway binary | 実装済み。manifest statusは`development` |
 | `RenCrow_Image` | `rencrow-image` Go Gateway binary | 実装済み。manifest statusは`development` |
+| `RenCrow_Tools` Research CLI | `rencrow-research` Go CLI | CORE Research ownerの既存認証済routeへ接続。CLI module revisionをartifact pinとして登録。runtime verifierはdoctor wiringと同一owner到達のみ確認し、provider readinessは未確認。checksum付きrelease／統合installerは未完了 |
 
 `RenCrow_Vision`はWild backend、`RenCrow_Image`はForgeNeo／ComfyUI／Z-Imageへ接続する
 interfaceであり、modelやGPU計算をGo binaryへ同梱する方針ではない。
