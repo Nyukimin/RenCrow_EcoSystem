@@ -9,7 +9,7 @@
     "core": {
       "repository": "Nyukimin/RenCrow_CORE",
       "workspace_path": "./RenCrow_CORE",
-      "version": "c315173bc821fdde48b4e26c1ef6e91fccdb7fa3",
+      "version": "09e23e2e3724ed7e337cf97d44d75eb6e11e075b",
       "required": true,
       "distribution": "binary",
       "role": "Runtime and source of truth for shared Viewer, Agent, Chat, IdleChat, Task, Persona, Memory, synchronous policy decisions, route, adapter, and user-facing behavior",
@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "9fb65782946be9b528c96e414454b77e1c8a2639"
+            "version": "09e23e2e3724ed7e337cf97d44d75eb6e11e075b"
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CORE",
@@ -641,7 +641,7 @@
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/research/research_engine",
             "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/research/research_engine/cmd/rencrow-research",
             "installed_path": "%h/.local/bin/rencrow-research",
-            "version": "4dac8a679b7cb5042f0bc62935e99f6fe4158b38"
+            "version": "ae70a5a29200c02c8d2fd74395a6acabbd593369"
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/storage/durable_snapshot",
