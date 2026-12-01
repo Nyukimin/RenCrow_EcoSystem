@@ -667,7 +667,7 @@
     "llm": {
       "repository": "Nyukimin/RenCrow_LLM",
       "workspace_path": "./RenCrow_LLM",
-      "version": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574",
+      "version": "6a2d31013f54d55075b340083c9d9bb2508a07cd",
       "required": false,
       "distribution": "binary",
       "role": "RenCrow LLM Gateway for Execution Role to Runtime routing; RenCrow LLM Runtime owns Backend and Model adaptation, readiness, lifecycle, and response normalization",
@@ -677,7 +677,7 @@
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm",
             "installed_path": "%h/.local/bin/rencrow-llm",
-            "version": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574",
+            "version": "6a2d31013f54d55075b340083c9d9bb2508a07cd",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:8090/health/live?include_build=1",
@@ -688,15 +688,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-llm-darwin-arm64",
-                    "sha256": "8f6811e7652b69af163b5be682b50537aec53053b3731e25c754a162f5a37cb2",
-                    "size": 11278626
+                    "sha256": "b89123f65a24d80491c1b8cbaa3b862702dd04ce9cd6df145b0396a94b61e65d",
+                    "size": 11505634
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_LLM:46622465134:1:darwin/arm64:github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm",
-                  "built_at": "2026-12-01T10:02:17.454228Z",
+                  "build_id": "gha:Nyukimin/RenCrow_LLM:46661336166:1:darwin/arm64:github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm",
+                  "built_at": "2026-12-01T13:54:34.669093Z",
                   "ci": {
                     "run_attempt": 1,
-                    "run_id": "46622465134",
-                    "url": "https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134"
+                    "run_id": "46661336166",
+                    "url": "https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46661336166"
                   },
                   "component": "llm",
                   "goarch": "arm64",
@@ -707,10 +707,10 @@
                   "repository": "Nyukimin/RenCrow_LLM",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574"
+                  "source_revision": "6a2d31013f54d55075b340083c9d9bb2508a07cd"
                 },
-                "adopted_at": "2026-12-01T10:15:09Z",
-                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134 attempt=1; binary hash/size and native --build-info verified"
+                "adopted_at": "2026-12-01T14:00:47.547117Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46661336166 attempt=1; native identity MATCH; active Gateway and Node configs validated with exact CI artifacts; scoped local static/behavior checks passed"
               }
             }
           },
@@ -718,7 +718,7 @@
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-verify",
             "installed_path": "%h/.local/bin/rencrow-llm-verify",
-            "version": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574",
+            "version": "6a2d31013f54d55075b340083c9d9bb2508a07cd",
             "runtime_identity": {
               "kind": "cli"
             },
@@ -727,15 +727,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-llm-verify-darwin-arm64",
-                    "sha256": "e7ee2f3c1da78c40cb703820e3c539c6c1ee395995bfc4ac58b1e1b3231b6365",
-                    "size": 9777122
+                    "sha256": "fa64e3556562e030d154d40e821c0a3f95d9cd14698d6d6c2816299024eabaa7",
+                    "size": 9811314
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_LLM:46622465134:1:darwin/arm64:github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-verify",
-                  "built_at": "2026-12-01T10:02:25.003548Z",
+                  "build_id": "gha:Nyukimin/RenCrow_LLM:46661336166:1:darwin/arm64:github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-verify",
+                  "built_at": "2026-12-01T13:54:40.289171Z",
                   "ci": {
                     "run_attempt": 1,
-                    "run_id": "46622465134",
-                    "url": "https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134"
+                    "run_id": "46661336166",
+                    "url": "https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46661336166"
                   },
                   "component": "llm",
                   "goarch": "arm64",
@@ -746,10 +746,10 @@
                   "repository": "Nyukimin/RenCrow_LLM",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574"
+                  "source_revision": "6a2d31013f54d55075b340083c9d9bb2508a07cd"
                 },
-                "adopted_at": "2026-12-01T10:15:09Z",
-                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134 attempt=1; binary hash/size and native --build-info verified"
+                "adopted_at": "2026-12-01T14:00:47.708642Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46661336166 attempt=1; native identity MATCH; active Gateway and Node configs validated with exact CI artifacts; scoped local static/behavior checks passed"
               }
             }
           },
@@ -757,7 +757,7 @@
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-node",
             "installed_path": "%h/.local/bin/rencrow-llm-node",
-            "version": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574",
+            "version": "6a2d31013f54d55075b340083c9d9bb2508a07cd",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:8091/health/live?include_build=1",
@@ -768,15 +768,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-llm-node-darwin-arm64",
-                    "sha256": "84007efd6947b652fd7ef67e350988c73c369e777bab03464344999ed187a7e4",
-                    "size": 10775394
+                    "sha256": "76a92c080f1dbb0c95cdc42d343168eb79c0f30d922e531f17081062da2ed4af",
+                    "size": 10846178
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_LLM:46622465134:1:darwin/arm64:github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-node",
-                  "built_at": "2026-12-01T10:02:26.27969Z",
+                  "build_id": "gha:Nyukimin/RenCrow_LLM:46661336166:1:darwin/arm64:github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-node",
+                  "built_at": "2026-12-01T13:54:41.220501Z",
                   "ci": {
                     "run_attempt": 1,
-                    "run_id": "46622465134",
-                    "url": "https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134"
+                    "run_id": "46661336166",
+                    "url": "https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46661336166"
                   },
                   "component": "llm",
                   "goarch": "arm64",
@@ -787,10 +787,10 @@
                   "repository": "Nyukimin/RenCrow_LLM",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574"
+                  "source_revision": "6a2d31013f54d55075b340083c9d9bb2508a07cd"
                 },
-                "adopted_at": "2026-12-01T10:15:09Z",
-                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134 attempt=1; binary hash/size and native --build-info verified"
+                "adopted_at": "2026-12-01T14:00:47.640012Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46661336166 attempt=1; native identity MATCH; active Gateway and Node configs validated with exact CI artifacts; scoped local static/behavior checks passed"
               }
             }
           }
