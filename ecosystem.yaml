@@ -9,7 +9,7 @@
     "core": {
       "repository": "Nyukimin/RenCrow_CORE",
       "workspace_path": "./RenCrow_CORE",
-      "version": "8e988f1103c9cf469652069b4ab60b94f362a07a",
+      "version": "d730503b12af36323927c035cee04fabf1117206",
       "required": true,
       "distribution": "binary",
       "role": "Runtime and source of truth for shared Viewer, Agent, Chat, IdleChat, Task, Persona, Memory, synchronous policy decisions, route, adapter, and user-facing behavior",
@@ -19,40 +19,164 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "e3c2454cbb56832ed148559f9853b59e73516254",
+            "version": "d730503b12af36323927c035cee04fabf1117206",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18790/health/live?include_build=1",
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-darwin-arm64",
+                    "sha256": "811e5d5af5ddd7a6aca76a513d00fa5e2a5590a511f77faf78bde1aa95fbc745",
+                    "size": 153680242
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_CORE:46622177973:1:darwin/arm64:github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
+                  "built_at": "2026-12-01T10:01:22.226264Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46622177973",
+                    "url": "https://github.com/Nyukimin/RenCrow_CORE/actions/runs/46622177973"
+                  },
+                  "component": "core",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_CORE/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
+                  "module": "github.com/Nyukimin/RenCrow_CORE",
+                  "repository": "Nyukimin/RenCrow_CORE",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "d730503b12af36323927c035cee04fabf1117206",
+                  "version": "public-docs-20260715-v2-1012-gd730503b"
+                },
+                "adopted_at": "2026-12-01T10:18:05Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_CORE/actions/runs/46622177973 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-core-verify",
             "installed_path": "%h/.local/bin/rencrow-core-verify",
-            "version": "e2dd0b16829f653b2392dbe2c84547c1399bae19",
+            "version": "d730503b12af36323927c035cee04fabf1117206",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-core-verify-darwin-arm64",
+                    "sha256": "3268841d3f87ff148705032248bde6332b57c94f3d1fa72ae597f8c9064ea837",
+                    "size": 15680594
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_CORE:46622177973:1:darwin/arm64:github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-core-verify",
+                  "built_at": "2026-12-01T10:02:47.040907Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46622177973",
+                    "url": "https://github.com/Nyukimin/RenCrow_CORE/actions/runs/46622177973"
+                  },
+                  "component": "core",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_CORE/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-core-verify",
+                  "module": "github.com/Nyukimin/RenCrow_CORE",
+                  "repository": "Nyukimin/RenCrow_CORE",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "d730503b12af36323927c035cee04fabf1117206",
+                  "version": "public-docs-20260715-v2-1012-gd730503b"
+                },
+                "adopted_at": "2026-12-01T10:18:05Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_CORE/actions/runs/46622177973 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-core-migration-package",
             "installed_path": "%h/.local/bin/rencrow-core-migration-package",
-            "version": "e2dd0b16829f653b2392dbe2c84547c1399bae19",
+            "version": "d730503b12af36323927c035cee04fabf1117206",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-core-migration-package-darwin-arm64",
+                    "sha256": "93783a879f1c3e9f53374d250b7aa27e657ed733e7eab27b48172ac63f1ec5a4",
+                    "size": 3191506
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_CORE:46622177973:1:darwin/arm64:github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-core-migration-package",
+                  "built_at": "2026-12-01T10:02:53.096054Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46622177973",
+                    "url": "https://github.com/Nyukimin/RenCrow_CORE/actions/runs/46622177973"
+                  },
+                  "component": "core",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_CORE/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-core-migration-package",
+                  "module": "github.com/Nyukimin/RenCrow_CORE",
+                  "repository": "Nyukimin/RenCrow_CORE",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "d730503b12af36323927c035cee04fabf1117206",
+                  "version": "public-docs-20260715-v2-1012-gd730503b"
+                },
+                "adopted_at": "2026-12-01T10:18:05Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_CORE/actions/runs/46622177973 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-board-studio",
-            "version": "dd952ae0420cd0652e5d566055ff242da99185ad",
+            "version": "d730503b12af36323927c035cee04fabf1117206",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18804/health/live?include_build=1",
               "build_path": "build",
               "auth_file": "%h/.rencrow/board-studio-live/read.token"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-board-studio-darwin-arm64",
+                    "sha256": "52c0f9e578132f759f4eecaa05293831d581f2929b8eacb30fe1082dca20dee2",
+                    "size": 9058114
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_CORE:46622177973:1:darwin/arm64:github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-board-studio",
+                  "built_at": "2026-12-01T10:02:54.867202Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46622177973",
+                    "url": "https://github.com/Nyukimin/RenCrow_CORE/actions/runs/46622177973"
+                  },
+                  "component": "core",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_CORE/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-board-studio",
+                  "module": "github.com/Nyukimin/RenCrow_CORE",
+                  "repository": "Nyukimin/RenCrow_CORE",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "d730503b12af36323927c035cee04fabf1117206",
+                  "version": "public-docs-20260715-v2-1012-gd730503b"
+                },
+                "adopted_at": "2026-12-01T10:18:05Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_CORE/actions/runs/46622177973 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ],
@@ -117,7 +241,7 @@
     "portal": {
       "repository": "Nyukimin/RenCrow_PORTAL",
       "workspace_path": "./RenCrow_PORTAL",
-      "version": "37154284b5a8f83af9d53975d77a58ad4bd2becb",
+      "version": "6ffb1b09745d5bea2a95bf54cf6f5f44cc2354d1",
       "required": false,
       "distribution": "binary",
       "role": "Web interaction profile for Chat and IdleChat through the allowlisted CORE Public API",
@@ -127,20 +251,80 @@
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
             "installed_path": "%h/.local/bin/rencrow-portal",
-            "version": "3bde947713a74581214a7b8a72f0d32a3d4ae589",
+            "version": "6ffb1b09745d5bea2a95bf54cf6f5f44cc2354d1",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18791/health/live?include_build=1",
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-portal-darwin-arm64",
+                    "sha256": "7381658d8e4787a119b2a175b91925e8a801a2e27b32517f8e6eff5bff4e61b5",
+                    "size": 96430354
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_PORTAL:46622456669:1:darwin/arm64:github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
+                  "built_at": "2026-12-01T10:02:22.628922Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46622456669",
+                    "url": "https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/46622456669"
+                  },
+                  "component": "portal",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_PORTAL/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
+                  "module": "github.com/Nyukimin/RenCrow_PORTAL",
+                  "repository": "Nyukimin/RenCrow_PORTAL",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "6ffb1b09745d5bea2a95bf54cf6f5f44cc2354d1"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/46622456669 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal-verify",
             "installed_path": "%h/.local/bin/rencrow-portal-verify",
-            "version": "f43b56c4481f000dcc456ff5d8646b9ce807b62b",
+            "version": "6ffb1b09745d5bea2a95bf54cf6f5f44cc2354d1",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-portal-verify-darwin-arm64",
+                    "sha256": "7b358f1c0b0fe7d93733e49eb547326db6d448597151b12c60ef7e3ace76cc3e",
+                    "size": 12102738
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_PORTAL:46622456669:1:darwin/arm64:github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal-verify",
+                  "built_at": "2026-12-01T10:02:41.588167Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46622456669",
+                    "url": "https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/46622456669"
+                  },
+                  "component": "portal",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_PORTAL/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal-verify",
+                  "module": "github.com/Nyukimin/RenCrow_PORTAL",
+                  "repository": "Nyukimin/RenCrow_PORTAL",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "6ffb1b09745d5bea2a95bf54cf6f5f44cc2354d1"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/46622456669 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ],
@@ -214,7 +398,7 @@
     "cmd": {
       "repository": "Nyukimin/RenCrow_CMD",
       "workspace_path": "./RenCrow_CMD",
-      "version": "c7b5530425f16129f8a4612fa906975af24a7554",
+      "version": "82686f9d64a2067b6a00d3292373a9c991ede2eb",
       "required": false,
       "distribution": "binary",
       "role": "Terminal client and rencrowctl command facade for the CORE Public API, with process entrypoints for CORE, PORTAL, and the local BOARD MVP",
@@ -224,18 +408,78 @@
             "module": "github.com/Nyukimin/RenCrow_CMD",
             "main_package": "github.com/Nyukimin/RenCrow_CMD/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrowctl",
-            "version": "7d3a73894a8358a2afc85fb4b30c610866ab88c2",
+            "version": "82686f9d64a2067b6a00d3292373a9c991ede2eb",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrowctl-darwin-arm64",
+                    "sha256": "3b696a0db86aa767144a3c24e5f9fa02901870b5c639607bafc1d06527feef25",
+                    "size": 9703778
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_CMD:46619695960:1:darwin/arm64:github.com/Nyukimin/RenCrow_CMD/cmd/rencrow",
+                  "built_at": "2026-12-01T10:00:35Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619695960",
+                    "url": "https://github.com/Nyukimin/RenCrow_CMD/actions/runs/46619695960"
+                  },
+                  "component": "cmd",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_CMD/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_CMD/cmd/rencrow",
+                  "module": "github.com/Nyukimin/RenCrow_CMD",
+                  "repository": "Nyukimin/RenCrow_CMD",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "82686f9d64a2067b6a00d3292373a9c991ede2eb"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_CMD/actions/runs/46619695960 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CMD",
             "main_package": "github.com/Nyukimin/RenCrow_CMD/cmd/rencrow-cmd-verify",
             "installed_path": "%h/.local/bin/rencrow-cmd-verify",
-            "version": "cc3d9fe3d3ed8354c6a968510539c4180156a42b",
+            "version": "82686f9d64a2067b6a00d3292373a9c991ede2eb",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-cmd-verify-darwin-arm64",
+                    "sha256": "27ed6f5da491e343d708a44fd273b7aa8320d177714f5c099b62904907877a6c",
+                    "size": 4610466
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_CMD:46619695960:1:darwin/arm64:github.com/Nyukimin/RenCrow_CMD/cmd/rencrow-cmd-verify",
+                  "built_at": "2026-12-01T09:52:33Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619695960",
+                    "url": "https://github.com/Nyukimin/RenCrow_CMD/actions/runs/46619695960"
+                  },
+                  "component": "cmd",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_CMD/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_CMD/cmd/rencrow-cmd-verify",
+                  "module": "github.com/Nyukimin/RenCrow_CMD",
+                  "repository": "Nyukimin/RenCrow_CMD",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "82686f9d64a2067b6a00d3292373a9c991ede2eb"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_CMD/actions/runs/46619695960 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ],
@@ -268,7 +512,7 @@
     "board": {
       "repository": "Nyukimin/RenCrow_BOARD",
       "workspace_path": "./RenCrow_BOARD",
-      "version": "19d22a70bc32f24d86452d66b94299d44dac7ed5",
+      "version": "8925db0b7fe0f39e7ed41dc7bbf7a0d04e714864",
       "required": false,
       "distribution": "binary",
       "role": "Independent BOARD conversation and delivery owner (channels/topics/threads/messages/mentions/inbox, HTTP/SSE/MCP). Go/MCP/HTML MVP v0.2 is source-pinned; hosted agent E2E, PORTAL integration, HTTPS/OAuth and runtime deployment remain unverified",
@@ -285,7 +529,7 @@
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD/cmd/board-gateway",
-            "version": "19d22a70bc32f24d86452d66b94299d44dac7ed5",
+            "version": "8925db0b7fe0f39e7ed41dc7bbf7a0d04e714864",
             "runtime_identity": {
               "kind": "http_json",
               "build_path": "build",
@@ -301,12 +545,42 @@
                   "request_host": "macbook-pro.tailb07d8d.ts.net"
                 }
               ]
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "board-gateway",
+                    "sha256": "e5e17e890a608ad2307de7e6493a81a6fa15e7a5ab9bbb1a9d14c019ab6d0304",
+                    "size": 9113202
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_BOARD:46619687316:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD/cmd/board-gateway",
+                  "built_at": "2026-12-01T09:50:20Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619687316",
+                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/46619687316"
+                  },
+                  "component": "board",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_BOARD/cmd/board-gateway",
+                  "module": "github.com/Nyukimin/RenCrow_BOARD",
+                  "repository": "Nyukimin/RenCrow_BOARD",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "8925db0b7fe0f39e7ed41dc7bbf7a0d04e714864"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/46619687316 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-            "version": "19d22a70bc32f24d86452d66b94299d44dac7ed5",
+            "version": "8925db0b7fe0f39e7ed41dc7bbf7a0d04e714864",
             "runtime_identity": {
               "kind": "http_json",
               "urls": [
@@ -314,17 +588,77 @@
                 "http://127.0.0.1:18808/health/live?include_build=1"
               ],
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-board",
+                    "sha256": "3c3a62ba4fdacd5bf5a666f6d994905a21369fc587464a3dee357b64be09ac1d",
+                    "size": 12320466
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_BOARD:46619687316:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD",
+                  "built_at": "2026-12-01T09:52:43Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619687316",
+                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/46619687316"
+                  },
+                  "component": "board",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_BOARD",
+                  "module": "github.com/Nyukimin/RenCrow_BOARD",
+                  "repository": "Nyukimin/RenCrow_BOARD",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "8925db0b7fe0f39e7ed41dc7bbf7a0d04e714864"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/46619687316 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD/cmd/board-studio-lan",
-            "version": "19d22a70bc32f24d86452d66b94299d44dac7ed5",
+            "version": "8925db0b7fe0f39e7ed41dc7bbf7a0d04e714864",
             "runtime_identity": {
               "kind": "http_json",
               "url": "https://192.168.1.207:18807/health/live?include_build=1",
               "build_path": "build",
               "ca_file": "%h/.rencrow/board-communication/lan-pki/ca.pem"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "board-studio-lan",
+                    "sha256": "bf360efc5eb853369cdbd3b11cab4b753201141f2dc36906eed95603c024cdea",
+                    "size": 8551714
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_BOARD:46619687316:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD/cmd/board-studio-lan",
+                  "built_at": "2026-12-01T09:53:06Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619687316",
+                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/46619687316"
+                  },
+                  "component": "board",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_BOARD/cmd/board-studio-lan",
+                  "module": "github.com/Nyukimin/RenCrow_BOARD",
+                  "repository": "Nyukimin/RenCrow_BOARD",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "8925db0b7fe0f39e7ed41dc7bbf7a0d04e714864"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/46619687316 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ]
@@ -333,7 +667,7 @@
     "llm": {
       "repository": "Nyukimin/RenCrow_LLM",
       "workspace_path": "./RenCrow_LLM",
-      "version": "1dcf9f1961deed39a945ac415fd2e47dd0bc4ebe",
+      "version": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574",
       "required": false,
       "distribution": "binary",
       "role": "RenCrow LLM Gateway for Execution Role to Runtime routing; RenCrow LLM Runtime owns Backend and Model adaptation, readiness, lifecycle, and response normalization",
@@ -343,31 +677,121 @@
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm",
             "installed_path": "%h/.local/bin/rencrow-llm",
-            "version": "1dcf9f1961deed39a945ac415fd2e47dd0bc4ebe",
+            "version": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:8090/health/live?include_build=1",
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-llm-darwin-arm64",
+                    "sha256": "8f6811e7652b69af163b5be682b50537aec53053b3731e25c754a162f5a37cb2",
+                    "size": 11278626
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_LLM:46622465134:1:darwin/arm64:github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm",
+                  "built_at": "2026-12-01T10:02:17.454228Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46622465134",
+                    "url": "https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134"
+                  },
+                  "component": "llm",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_LLM/gateway/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm",
+                  "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
+                  "repository": "Nyukimin/RenCrow_LLM",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-verify",
             "installed_path": "%h/.local/bin/rencrow-llm-verify",
-            "version": "1a47f48e917bc4094facb3578edb1dc11073cfbb",
+            "version": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-llm-verify-darwin-arm64",
+                    "sha256": "e7ee2f3c1da78c40cb703820e3c539c6c1ee395995bfc4ac58b1e1b3231b6365",
+                    "size": 9777122
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_LLM:46622465134:1:darwin/arm64:github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-verify",
+                  "built_at": "2026-12-01T10:02:25.003548Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46622465134",
+                    "url": "https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134"
+                  },
+                  "component": "llm",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_LLM/gateway/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-verify",
+                  "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
+                  "repository": "Nyukimin/RenCrow_LLM",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-node",
             "installed_path": "%h/.local/bin/rencrow-llm-node",
-            "version": "1dcf9f1961deed39a945ac415fd2e47dd0bc4ebe",
+            "version": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:8091/health/live?include_build=1",
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-llm-node-darwin-arm64",
+                    "sha256": "84007efd6947b652fd7ef67e350988c73c369e777bab03464344999ed187a7e4",
+                    "size": 10775394
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_LLM:46622465134:1:darwin/arm64:github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-node",
+                  "built_at": "2026-12-01T10:02:26.27969Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46622465134",
+                    "url": "https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134"
+                  },
+                  "component": "llm",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_LLM/gateway/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-node",
+                  "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
+                  "repository": "Nyukimin/RenCrow_LLM",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "8ba95918b466bcd5b51bd1bd2b5dfec126ba3574"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46622465134 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ],
@@ -412,7 +836,7 @@
     "stt": {
       "repository": "Nyukimin/RenCrow_STT",
       "workspace_path": "./RenCrow_STT",
-      "version": "82a91bea4113324e92402b17294a56b44582e235",
+      "version": "ae54b173d110d3a6c9984cca014f835736267a28",
       "required": false,
       "distribution": "binary",
       "role": "Go STT gateway for public audio contracts, target adaptation, and transcript normalization",
@@ -422,15 +846,75 @@
             "module": "github.com/Nyukimin/RenCrow_STT/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_STT/gateway/cmd/rencrow-stt-verify",
             "installed_path": "%h/.local/bin/rencrow-stt-verify",
-            "version": "26069cb197161a680a2da16eab2dbaf5ea46422f",
+            "version": "ae54b173d110d3a6c9984cca014f835736267a28",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-stt-verify",
+                    "sha256": "344a081ea9bc7535de1a188ad02ba4247f4d2c90ec5ff3156bec1b00c863f928",
+                    "size": 9482242
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_STT:46619609653:1:darwin/arm64:github.com/Nyukimin/RenCrow_STT/gateway/cmd/rencrow-stt-verify",
+                  "built_at": "2026-12-01T09:51:46Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619609653",
+                    "url": "https://github.com/Nyukimin/RenCrow_STT/actions/runs/46619609653"
+                  },
+                  "component": "stt",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_STT/gateway/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_STT/gateway/cmd/rencrow-stt-verify",
+                  "module": "github.com/Nyukimin/RenCrow_STT/gateway",
+                  "repository": "Nyukimin/RenCrow_STT",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "ae54b173d110d3a6c9984cca014f835736267a28"
+                },
+                "adopted_at": "2026-12-01T10:31:44Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_STT/actions/runs/46619609653 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_STT/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_STT/gateway/cmd/rencrow-stt",
-            "version": "82a91bea4113324e92402b17294a56b44582e235"
+            "version": "ae54b173d110d3a6c9984cca014f835736267a28",
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-stt",
+                    "sha256": "c23a885d29b8b013ed4f0d044b47f1f527f03173ff93ab48b7b952e2955e4ed1",
+                    "size": 9870114
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_STT:46619609653:1:darwin/arm64:github.com/Nyukimin/RenCrow_STT/gateway/cmd/rencrow-stt",
+                  "built_at": "2026-12-01T09:45:35Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619609653",
+                    "url": "https://github.com/Nyukimin/RenCrow_STT/actions/runs/46619609653"
+                  },
+                  "component": "stt",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_STT/gateway/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_STT/gateway/cmd/rencrow-stt",
+                  "module": "github.com/Nyukimin/RenCrow_STT/gateway",
+                  "repository": "Nyukimin/RenCrow_STT",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "ae54b173d110d3a6c9984cca014f835736267a28"
+                },
+                "adopted_at": "2026-12-01T10:31:44Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_STT/actions/runs/46619609653 attempt=1; binary hash/size and native --build-info verified"
+              }
+            }
           }
         ],
         "files": [
@@ -477,7 +961,7 @@
     "tts": {
       "repository": "Nyukimin/RenCrow_TTS",
       "workspace_path": "./RenCrow_TTS",
-      "version": "0703ec2f1eac1d4f21cc69d7ea3e2251432b169b",
+      "version": "56c946e2de78d7fd00ceda80438ed22335cb5871",
       "required": false,
       "distribution": "binary",
       "role": "Go TTS gateway for character, style, voice routing, and synthesis target adaptation",
@@ -487,15 +971,75 @@
             "module": "github.com/Nyukimin/RenCrow_TTS/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_TTS/gateway/cmd/rencrow-tts-verify",
             "installed_path": "%h/.local/bin/rencrow-tts-verify",
-            "version": "70c1220e110f4876ff5baac762c6afb9a9ab721d",
+            "version": "56c946e2de78d7fd00ceda80438ed22335cb5871",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-tts-verify",
+                    "sha256": "40f08f7158cd40fe826612db9e411e2dbf2e2a111b22fdf61d26c0dd15367e94",
+                    "size": 8939394
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_TTS:46619618847:1:darwin/arm64:github.com/Nyukimin/RenCrow_TTS/gateway/cmd/rencrow-tts-verify",
+                  "built_at": "2026-12-01T09:47:17Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619618847",
+                    "url": "https://github.com/Nyukimin/RenCrow_TTS/actions/runs/46619618847"
+                  },
+                  "component": "tts",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_TTS/gateway/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_TTS/gateway/cmd/rencrow-tts-verify",
+                  "module": "github.com/Nyukimin/RenCrow_TTS/gateway",
+                  "repository": "Nyukimin/RenCrow_TTS",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "56c946e2de78d7fd00ceda80438ed22335cb5871"
+                },
+                "adopted_at": "2026-12-01T10:31:44Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_TTS/actions/runs/46619618847 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_TTS/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_TTS/gateway/cmd/rencrow-tts",
-            "version": "0703ec2f1eac1d4f21cc69d7ea3e2251432b169b"
+            "version": "56c946e2de78d7fd00ceda80438ed22335cb5871",
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-tts",
+                    "sha256": "54fd7ff975d09d218d6c399887af0d214ef4191c9636dc1b532937c673593ca1",
+                    "size": 10572930
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_TTS:46619618847:1:darwin/arm64:github.com/Nyukimin/RenCrow_TTS/gateway/cmd/rencrow-tts",
+                  "built_at": "2026-12-01T09:45:38Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619618847",
+                    "url": "https://github.com/Nyukimin/RenCrow_TTS/actions/runs/46619618847"
+                  },
+                  "component": "tts",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_TTS/gateway/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_TTS/gateway/cmd/rencrow-tts",
+                  "module": "github.com/Nyukimin/RenCrow_TTS/gateway",
+                  "repository": "Nyukimin/RenCrow_TTS",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "56c946e2de78d7fd00ceda80438ed22335cb5871"
+                },
+                "adopted_at": "2026-12-01T10:31:44Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_TTS/actions/runs/46619618847 attempt=1; binary hash/size and native --build-info verified"
+              }
+            }
           }
         ],
         "files": [
@@ -542,7 +1086,7 @@
     "vision": {
       "repository": "Nyukimin/RenCrow_Vision",
       "workspace_path": "./RenCrow_Vision",
-      "version": "11ffcab4d965106440ecfe0e0c07a61ed074385e",
+      "version": "a20c88150b496af6cd9bf639a48aaad5d69b606d",
       "required": false,
       "distribution": "binary",
       "role": "Go image and video recognition Gateway from CORE to the Wild backend, including media validation, preprocessing, and result normalization",
@@ -552,20 +1096,80 @@
             "module": "github.com/Nyukimin/RenCrow_Vision",
             "main_package": "github.com/Nyukimin/RenCrow_Vision/cmd/rencrow-vision",
             "installed_path": "%h/.local/bin/rencrow-vision",
-            "version": "11ffcab4d965106440ecfe0e0c07a61ed074385e",
+            "version": "a20c88150b496af6cd9bf639a48aaad5d69b606d",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:8770/health/live?include_build=1",
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-vision",
+                    "sha256": "3ccdc53c804413f3e62c0340555bb7ca984f55c261e1d7d857fe293a98cdc3d4",
+                    "size": 9755618
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Vision:46619627268:1:darwin/arm64:github.com/Nyukimin/RenCrow_Vision/cmd/rencrow-vision",
+                  "built_at": "2026-12-01T09:49:19Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619627268",
+                    "url": "https://github.com/Nyukimin/RenCrow_Vision/actions/runs/46619627268"
+                  },
+                  "component": "vision",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Vision/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Vision/cmd/rencrow-vision",
+                  "module": "github.com/Nyukimin/RenCrow_Vision",
+                  "repository": "Nyukimin/RenCrow_Vision",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "a20c88150b496af6cd9bf639a48aaad5d69b606d"
+                },
+                "adopted_at": "2026-12-01T10:31:44Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Vision/actions/runs/46619627268 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Vision",
             "main_package": "github.com/Nyukimin/RenCrow_Vision/cmd/rencrow-vision-verify",
             "installed_path": "%h/.local/bin/rencrow-vision-verify",
-            "version": "11ffcab4d965106440ecfe0e0c07a61ed074385e",
+            "version": "a20c88150b496af6cd9bf639a48aaad5d69b606d",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-vision-verify",
+                    "sha256": "233b1576086e98019c599949ee99e67ea2ce1e96cfb52374e76696b95b3e341c",
+                    "size": 9705954
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Vision:46619627268:1:darwin/arm64:github.com/Nyukimin/RenCrow_Vision/cmd/rencrow-vision-verify",
+                  "built_at": "2026-12-01T09:51:18Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619627268",
+                    "url": "https://github.com/Nyukimin/RenCrow_Vision/actions/runs/46619627268"
+                  },
+                  "component": "vision",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Vision/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Vision/cmd/rencrow-vision-verify",
+                  "module": "github.com/Nyukimin/RenCrow_Vision",
+                  "repository": "Nyukimin/RenCrow_Vision",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "a20c88150b496af6cd9bf639a48aaad5d69b606d"
+                },
+                "adopted_at": "2026-12-01T10:31:44Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Vision/actions/runs/46619627268 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ],
@@ -610,7 +1214,7 @@
     "games": {
       "repository": "Nyukimin/RenCrow_GAMES",
       "workspace_path": "./RenCrow_GAMES",
-      "version": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67",
+      "version": "a6f24140cf4f18145c8caab59c79e923d2b612d4",
       "required": false,
       "distribution": "extension",
       "role": "CORE-initiated game execution with title-local control, deterministic execution, world/rule ownership, replay, result delivery, and observer UI",
@@ -620,29 +1224,119 @@
             "module": "github.com/Nyukimin/RenCrow_GAMES",
             "main_package": "github.com/Nyukimin/RenCrow_GAMES/cmd/observer",
             "installed_path": "%h/.local/lib/rencrow-games/bin/observer",
-            "version": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67",
+            "version": "a6f24140cf4f18145c8caab59c79e923d2b612d4",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18796/health/live?include_build=1",
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "observer",
+                    "sha256": "1fb12e0a006bc48437d50e7eff3906988df0c294e0ae5bb55650f19bdfffac8e",
+                    "size": 8809458
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_GAMES:46619635230:1:darwin/arm64:github.com/Nyukimin/RenCrow_GAMES/cmd/observer",
+                  "built_at": "2026-12-01T09:58:23Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619635230",
+                    "url": "https://github.com/Nyukimin/RenCrow_GAMES/actions/runs/46619635230"
+                  },
+                  "component": "games",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_GAMES/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_GAMES/cmd/observer",
+                  "module": "github.com/Nyukimin/RenCrow_GAMES",
+                  "repository": "Nyukimin/RenCrow_GAMES",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "a6f24140cf4f18145c8caab59c79e923d2b612d4"
+                },
+                "adopted_at": "2026-12-01T10:18:05Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_GAMES/actions/runs/46619635230 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_GAMES",
             "main_package": "github.com/Nyukimin/RenCrow_GAMES/cmd/rencrow-games-verify",
             "installed_path": "%h/.local/bin/rencrow-games-verify",
-            "version": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67",
+            "version": "a6f24140cf4f18145c8caab59c79e923d2b612d4",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-games-verify",
+                    "sha256": "53b3584ed534404eb54d4a37031bba4543d614b075dd8cc3a2cf5b7c3eda2b7c",
+                    "size": 10274658
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_GAMES:46619635230:1:darwin/arm64:github.com/Nyukimin/RenCrow_GAMES/cmd/rencrow-games-verify",
+                  "built_at": "2026-12-01T09:53:44Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619635230",
+                    "url": "https://github.com/Nyukimin/RenCrow_GAMES/actions/runs/46619635230"
+                  },
+                  "component": "games",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_GAMES/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_GAMES/cmd/rencrow-games-verify",
+                  "module": "github.com/Nyukimin/RenCrow_GAMES",
+                  "repository": "Nyukimin/RenCrow_GAMES",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "a6f24140cf4f18145c8caab59c79e923d2b612d4"
+                },
+                "adopted_at": "2026-12-01T10:18:05Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_GAMES/actions/runs/46619635230 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_GAMES",
             "main_package": "github.com/Nyukimin/RenCrow_GAMES/cmd/rencrow-games-state",
             "installed_path": "%h/.local/lib/rencrow-games/bin/rencrow-games-state",
-            "version": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67",
+            "version": "a6f24140cf4f18145c8caab59c79e923d2b612d4",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-games-state",
+                    "sha256": "6a5dd651458963771193a6d55da4a08aec7197dc062ecbf14cea7886dfabbc3b",
+                    "size": 3385890
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_GAMES:46619635230:1:darwin/arm64:github.com/Nyukimin/RenCrow_GAMES/cmd/rencrow-games-state",
+                  "built_at": "2026-12-01T10:04:35Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619635230",
+                    "url": "https://github.com/Nyukimin/RenCrow_GAMES/actions/runs/46619635230"
+                  },
+                  "component": "games",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_GAMES/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_GAMES/cmd/rencrow-games-state",
+                  "module": "github.com/Nyukimin/RenCrow_GAMES",
+                  "repository": "Nyukimin/RenCrow_GAMES",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "a6f24140cf4f18145c8caab59c79e923d2b612d4"
+                },
+                "adopted_at": "2026-12-01T10:18:05Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_GAMES/actions/runs/46619635230 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ],
@@ -687,7 +1381,7 @@
     "trade": {
       "repository": "Nyukimin/RenCrow_TRADE",
       "workspace_path": "./RenCrow_TRADE",
-      "version": "ed1ca58d183423545ffdf78a2641e41ee0e0b519",
+      "version": "133ddf1a4258c7f4bab53b3b8b1700343d47c097",
       "required": false,
       "distribution": "binary",
       "role": "Financial research, source-bound learning, offline Replay, portfolio-risk, TradeGate, Ledger, and future Broker adaptation without owning Agent identity or routing",
@@ -697,20 +1391,80 @@
             "module": "github.com/Nyukimin/RenCrow_TRADE",
             "main_package": "github.com/Nyukimin/RenCrow_TRADE/cmd/rencrow-trade",
             "installed_path": "%h/.local/bin/rencrow-trade",
-            "version": "ed1ca58d183423545ffdf78a2641e41ee0e0b519",
+            "version": "133ddf1a4258c7f4bab53b3b8b1700343d47c097",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:8767/ready?include_build=1",
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-trade",
+                    "sha256": "eaa8f35b775f4dd33ba2746ba0f35e6b6fbdd7f8acdc5863a32eda1f63761dde",
+                    "size": 16745010
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_TRADE:46619642383:1:darwin/arm64:github.com/Nyukimin/RenCrow_TRADE/cmd/rencrow-trade",
+                  "built_at": "2026-12-01T09:51:46Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619642383",
+                    "url": "https://github.com/Nyukimin/RenCrow_TRADE/actions/runs/46619642383"
+                  },
+                  "component": "trade",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_TRADE/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_TRADE/cmd/rencrow-trade",
+                  "module": "github.com/Nyukimin/RenCrow_TRADE",
+                  "repository": "Nyukimin/RenCrow_TRADE",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "133ddf1a4258c7f4bab53b3b8b1700343d47c097"
+                },
+                "adopted_at": "2026-12-01T10:31:44Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_TRADE/actions/runs/46619642383 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_TRADE",
             "main_package": "github.com/Nyukimin/RenCrow_TRADE/cmd/rencrow-trade-verify",
             "installed_path": "%h/.local/bin/rencrow-trade-verify",
-            "version": "ed1ca58d183423545ffdf78a2641e41ee0e0b519",
+            "version": "133ddf1a4258c7f4bab53b3b8b1700343d47c097",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-trade-verify",
+                    "sha256": "370514852ef4a29c7977e8ac65b70eed5310be45a2a10d379f2e59ca162bce64",
+                    "size": 9667554
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_TRADE:46619642383:1:darwin/arm64:github.com/Nyukimin/RenCrow_TRADE/cmd/rencrow-trade-verify",
+                  "built_at": "2026-12-01T09:45:59Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619642383",
+                    "url": "https://github.com/Nyukimin/RenCrow_TRADE/actions/runs/46619642383"
+                  },
+                  "component": "trade",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_TRADE/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_TRADE/cmd/rencrow-trade-verify",
+                  "module": "github.com/Nyukimin/RenCrow_TRADE",
+                  "repository": "Nyukimin/RenCrow_TRADE",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "133ddf1a4258c7f4bab53b3b8b1700343d47c097"
+                },
+                "adopted_at": "2026-12-01T10:31:44Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_TRADE/actions/runs/46619642383 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ],
@@ -751,7 +1505,7 @@
     "tools": {
       "repository": "Nyukimin/RenCrow_Tools",
       "workspace_path": "./RenCrow_Tools",
-      "version": "85a124d6136f191503ec712922ba6fc3af99f0a7",
+      "version": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e",
       "required": false,
       "distribution": "tooling",
       "role": "Reusable development, conversion, validation, and browser tools",
@@ -761,30 +1515,150 @@
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/music/lyrics_catalog",
             "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/music/lyrics_catalog",
             "installed_path": "%h/.local/bin/rencrow-lyrics-catalog",
-            "version": "a7cf4ec39d4b5e0d50f30a15a1fa058075b22187",
+            "version": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-lyrics-catalog-darwin-arm64",
+                    "sha256": "6c289e54eb70a61794a24e400fd305296af5b2ce85fcdbe8ebb4401d2da4bd60",
+                    "size": 8856962
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Tools:46615425342:1:darwin/arm64:github.com/Nyukimin/RenCrow_Tools/tools/music/lyrics_catalog",
+                  "built_at": "2026-12-01T09:26:42Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46615425342",
+                    "url": "https://github.com/Nyukimin/RenCrow_Tools/actions/runs/46615425342"
+                  },
+                  "component": "tools",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Tools/tools/music/lyrics_catalog/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/music/lyrics_catalog",
+                  "module": "github.com/Nyukimin/RenCrow_Tools/tools/music/lyrics_catalog",
+                  "repository": "Nyukimin/RenCrow_Tools",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Tools/actions/runs/46615425342 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/eiga_catalog_gateway",
             "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/eiga_catalog_gateway/cmd/eiga-catalog-gateway",
             "installed_path": "%h/.local/bin/rencrow-eiga-catalog-gateway",
-            "version": "a7cf4ec39d4b5e0d50f30a15a1fa058075b22187"
+            "version": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e",
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-eiga-catalog-gateway-darwin-arm64",
+                    "sha256": "6d3fa13d7ba5e75cce9ac7fb464a2e69eb99ab67b67a744436971abe2edaf067",
+                    "size": 9921778
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Tools:46615425342:1:darwin/arm64:github.com/Nyukimin/RenCrow_Tools/tools/eiga_catalog_gateway/cmd/eiga-catalog-gateway",
+                  "built_at": "2026-12-01T09:31:36Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46615425342",
+                    "url": "https://github.com/Nyukimin/RenCrow_Tools/actions/runs/46615425342"
+                  },
+                  "component": "tools",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Tools/tools/eiga_catalog_gateway/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/eiga_catalog_gateway/cmd/eiga-catalog-gateway",
+                  "module": "github.com/Nyukimin/RenCrow_Tools/tools/eiga_catalog_gateway",
+                  "repository": "Nyukimin/RenCrow_Tools",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Tools/actions/runs/46615425342 attempt=1; binary hash/size and native --build-info verified"
+              }
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/person_related_catalog_provider",
             "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/person_related_catalog_provider/cmd/person-related-catalog-provider",
             "installed_path": "%h/.local/bin/rencrow-person-related-catalog-provider",
-            "version": "a7cf4ec39d4b5e0d50f30a15a1fa058075b22187"
+            "version": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e",
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-person-related-catalog-provider-darwin-arm64",
+                    "sha256": "0be670c2e29c49ea588c90b67737abd18d914dde09de71262aa59f6528ce22d7",
+                    "size": 9827762
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Tools:46615425342:1:darwin/arm64:github.com/Nyukimin/RenCrow_Tools/tools/person_related_catalog_provider/cmd/person-related-catalog-provider",
+                  "built_at": "2026-12-01T09:26:38Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46615425342",
+                    "url": "https://github.com/Nyukimin/RenCrow_Tools/actions/runs/46615425342"
+                  },
+                  "component": "tools",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Tools/tools/person_related_catalog_provider/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/person_related_catalog_provider/cmd/person-related-catalog-provider",
+                  "module": "github.com/Nyukimin/RenCrow_Tools/tools/person_related_catalog_provider",
+                  "repository": "Nyukimin/RenCrow_Tools",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Tools/actions/runs/46615425342 attempt=1; binary hash/size and native --build-info verified"
+              }
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/quality/full_system_verification",
             "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/quality/full_system_verification/cmd/rencrow-tools-verify",
             "installed_path": "%h/.local/bin/rencrow-tools-verify",
-            "version": "85a124d6136f191503ec712922ba6fc3af99f0a7",
+            "version": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-tools-verify-darwin-arm64",
+                    "sha256": "c3a6dd1a89deb5a1c6edfa30966bd9ab27650b8c2a9ddc236cf70ccb1104efd0",
+                    "size": 9460098
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Tools:46615425342:1:darwin/arm64:github.com/Nyukimin/RenCrow_Tools/tools/quality/full_system_verification/cmd/rencrow-tools-verify",
+                  "built_at": "2026-12-01T09:30:52Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46615425342",
+                    "url": "https://github.com/Nyukimin/RenCrow_Tools/actions/runs/46615425342"
+                  },
+                  "component": "tools",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Tools/tools/quality/full_system_verification/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/quality/full_system_verification/cmd/rencrow-tools-verify",
+                  "module": "github.com/Nyukimin/RenCrow_Tools/tools/quality/full_system_verification",
+                  "repository": "Nyukimin/RenCrow_Tools",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Tools/actions/runs/46615425342 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
@@ -800,9 +1674,39 @@
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/storage/durable_snapshot",
             "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/storage/durable_snapshot",
             "installed_path": "%h/.local/bin/rencrow-durable-snapshot",
-            "version": "a7cf4ec39d4b5e0d50f30a15a1fa058075b22187",
+            "version": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-durable-snapshot-darwin-arm64",
+                    "sha256": "9fde9705279149375784342652c4c866becf52ff385a2283d55a7215a1d1b262",
+                    "size": 10483330
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Tools:46615425342:1:darwin/arm64:github.com/Nyukimin/RenCrow_Tools/tools/storage/durable_snapshot",
+                  "built_at": "2026-12-01T09:20:53Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46615425342",
+                    "url": "https://github.com/Nyukimin/RenCrow_Tools/actions/runs/46615425342"
+                  },
+                  "component": "tools",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Tools/tools/storage/durable_snapshot/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/storage/durable_snapshot",
+                  "module": "github.com/Nyukimin/RenCrow_Tools/tools/storage/durable_snapshot",
+                  "repository": "Nyukimin/RenCrow_Tools",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Tools/actions/runs/46615425342 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ],
@@ -884,7 +1788,7 @@
     "image": {
       "repository": "Nyukimin/RenCrow_Image",
       "workspace_path": "./RenCrow_Image",
-      "version": "b17bce97c1a1774016c0b0ed4b452c7db1301e73",
+      "version": "71e2446c1e29794c7d5ef8f71c4cc3d97ff1978b",
       "required": false,
       "distribution": "binary",
       "role": "Go drawing and image-generation Gateway from CORE to ForgeNeo, Z-Image, or another configured backend",
@@ -894,20 +1798,80 @@
             "module": "github.com/Nyukimin/RenCrow_Image",
             "main_package": "github.com/Nyukimin/RenCrow_Image/cmd/rencrow-image",
             "installed_path": "%h/.local/bin/rencrow-image",
-            "version": "96a9df143aeb13f5a754fb4f68fac5fb90dbdfad",
+            "version": "71e2446c1e29794c7d5ef8f71c4cc3d97ff1978b",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:8780/health/live?include_build=1",
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-image",
+                    "sha256": "b88425c95b34de9d6869770444ea75b7f452230aef970af7d83e9892bad3b61a",
+                    "size": 10641522
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Image:46619653584:1:darwin/arm64:github.com/Nyukimin/RenCrow_Image/cmd/rencrow-image",
+                  "built_at": "2026-12-01T09:50:52Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619653584",
+                    "url": "https://github.com/Nyukimin/RenCrow_Image/actions/runs/46619653584"
+                  },
+                  "component": "image",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Image/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Image/cmd/rencrow-image",
+                  "module": "github.com/Nyukimin/RenCrow_Image",
+                  "repository": "Nyukimin/RenCrow_Image",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "71e2446c1e29794c7d5ef8f71c4cc3d97ff1978b"
+                },
+                "adopted_at": "2026-12-01T10:31:44Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Image/actions/runs/46619653584 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Image",
             "main_package": "github.com/Nyukimin/RenCrow_Image/cmd/rencrow-image-verify",
             "installed_path": "%h/.local/bin/rencrow-image-verify",
-            "version": "3de3ad7abb3f13cda37cf863aa715f2e4e193564",
+            "version": "71e2446c1e29794c7d5ef8f71c4cc3d97ff1978b",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-image-verify",
+                    "sha256": "4e719b55d58e9911eb29c72427b1c0412b6417f359e8c339bb6242a4695998f3",
+                    "size": 9474818
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Image:46619653584:1:darwin/arm64:github.com/Nyukimin/RenCrow_Image/cmd/rencrow-image-verify",
+                  "built_at": "2026-12-01T09:46:26Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619653584",
+                    "url": "https://github.com/Nyukimin/RenCrow_Image/actions/runs/46619653584"
+                  },
+                  "component": "image",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Image/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Image/cmd/rencrow-image-verify",
+                  "module": "github.com/Nyukimin/RenCrow_Image",
+                  "repository": "Nyukimin/RenCrow_Image",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "71e2446c1e29794c7d5ef8f71c4cc3d97ff1978b"
+                },
+                "adopted_at": "2026-12-01T10:31:44Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Image/actions/runs/46619653584 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ],
@@ -952,7 +1916,7 @@
     "music": {
       "repository": "Nyukimin/RenCrow_Music",
       "workspace_path": "./RenCrow_Music",
-      "version": "7c9306f58e8ed2758144232b9774a58662bf55d8",
+      "version": "4362e675c5a18e2ac8a40954991b3ed9ee901794",
       "required": false,
       "distribution": "binary",
       "role": "Optional Music production owner for projects, plans, generation jobs, and audio artifacts; CORE owns Actor authorization and Task identity; activation is explicitly disabled unless configured",
@@ -962,11 +1926,41 @@
             "module": "github.com/Nyukimin/RenCrow_Music",
             "main_package": "github.com/Nyukimin/RenCrow_Music/cmd/rencrow-music",
             "installed_path": "%h/.local/bin/rencrow-music",
-            "version": "7c9306f58e8ed2758144232b9774a58662bf55d8",
+            "version": "4362e675c5a18e2ac8a40954991b3ed9ee901794",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18860/health/live?include_build=1",
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-music",
+                    "sha256": "0eb8d3f3822a7264a93278101bc493c61a6619122a01b7d26dafa3c9e5a47034",
+                    "size": 16774018
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Music:46619662622:1:darwin/arm64:github.com/Nyukimin/RenCrow_Music/cmd/rencrow-music",
+                  "built_at": "2026-12-01T09:48:03Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619662622",
+                    "url": "https://github.com/Nyukimin/RenCrow_Music/actions/runs/46619662622"
+                  },
+                  "component": "music",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Music/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Music/cmd/rencrow-music",
+                  "module": "github.com/Nyukimin/RenCrow_Music",
+                  "repository": "Nyukimin/RenCrow_Music",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "4362e675c5a18e2ac8a40954991b3ed9ee901794"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Music/actions/runs/46619662622 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ]
@@ -998,7 +1992,7 @@
     "movie": {
       "repository": "Nyukimin/RenCrow_Movie",
       "workspace_path": "./RenCrow_Movie",
-      "version": "92d3d0fbd51005d81538a71d0c19def48430fe5c",
+      "version": "a67696697010eb7ee3abc3dc182db6cf5e55a33d",
       "required": false,
       "distribution": "binary",
       "role": "Optional Movie production owner for immutable assets, rendering, and timing; CORE owns Actor authorization and Task identity",
@@ -1008,11 +2002,41 @@
             "module": "github.com/Nyukimin/RenCrow_Movie",
             "main_package": "github.com/Nyukimin/RenCrow_Movie/cmd/rencrow-movie",
             "installed_path": "%h/.local/bin/rencrow-movie",
-            "version": "e6576a6b87d257dd05b019def4388f99665cd85f",
+            "version": "a67696697010eb7ee3abc3dc182db6cf5e55a33d",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18870/health/live?include_build=1",
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-movie",
+                    "sha256": "a0122bdc69fb42854044332bd323c77b0237357aa03c7605d19282c2a51a8a40",
+                    "size": 15377858
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Movie:46619671874:1:darwin/arm64:github.com/Nyukimin/RenCrow_Movie/cmd/rencrow-movie",
+                  "built_at": "2026-12-01T09:46:17Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619671874",
+                    "url": "https://github.com/Nyukimin/RenCrow_Movie/actions/runs/46619671874"
+                  },
+                  "component": "movie",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Movie/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Movie/cmd/rencrow-movie",
+                  "module": "github.com/Nyukimin/RenCrow_Movie",
+                  "repository": "Nyukimin/RenCrow_Movie",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "a67696697010eb7ee3abc3dc182db6cf5e55a33d"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Movie/actions/runs/46619671874 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ]
@@ -1053,7 +2077,7 @@
     "world": {
       "repository": "Nyukimin/RenCrow_WORLD",
       "workspace_path": "./RenCrow_WORLD",
-      "version": "cfc70eba84aa20b0fd3ba7280a04ae11e9f607d4",
+      "version": "05f0db2467f43088ea28f07f64ca8d4b701f7a64",
       "required": false,
       "distribution": "binary",
       "role": "Planned independent living-state runtime (WORLD kernel); the R04 Mock World read bridge lives in CORE and PORTAL and is not this component",
@@ -1070,13 +2094,43 @@
           {
             "module": "github.com/Nyukimin/RenCrow_WORLD",
             "main_package": "github.com/Nyukimin/RenCrow_WORLD/cmd/rencrow-world",
-            "version": "cfc70eba84aa20b0fd3ba7280a04ae11e9f607d4",
+            "version": "05f0db2467f43088ea28f07f64ca8d4b701f7a64",
             "runtime_identity": {
               "kind": "http_json",
               "urls": [
                 "http://127.0.0.1:18806/health/live?include_build=1"
               ],
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-world",
+                    "sha256": "37906fcb80a53952c6d40c21efb0fbd51cca6fda2d54605292b3dcaf517b9499",
+                    "size": 15983954
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_WORLD:46619679107:1:darwin/arm64:github.com/Nyukimin/RenCrow_WORLD/cmd/rencrow-world",
+                  "built_at": "2026-12-01T09:50:14Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619679107",
+                    "url": "https://github.com/Nyukimin/RenCrow_WORLD/actions/runs/46619679107"
+                  },
+                  "component": "world",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_WORLD/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_WORLD/cmd/rencrow-world",
+                  "module": "github.com/Nyukimin/RenCrow_WORLD",
+                  "repository": "Nyukimin/RenCrow_WORLD",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "05f0db2467f43088ea28f07f64ca8d4b701f7a64"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_WORLD/actions/runs/46619679107 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ]
@@ -1101,7 +2155,7 @@
     "workspace": {
       "repository": "Nyukimin/RenCrow_Workspace",
       "workspace_path": "./RenCrow_Workspace",
-      "version": "7cafa7f83101948b153d251b796ba27ac064a99f",
+      "version": "c06757a270de5ceaa53a84de1bc0af7beb211c01",
       "required": false,
       "distribution": "snapshot",
       "role": "Portable non-secret snapshot of ~/.rencrow/workspace for backup and recovery; not a runtime service",
@@ -1111,18 +2165,78 @@
             "module": "github.com/Nyukimin/RenCrow_Workspace",
             "main_package": "github.com/Nyukimin/RenCrow_Workspace/cmd/rencrow-workspace",
             "installed_path": "%h/.local/bin/rencrow-workspace",
-            "version": "3e2f7e64cccc42a18ce252f94d5cb6a5f2b25ce8",
+            "version": "c06757a270de5ceaa53a84de1bc0af7beb211c01",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-workspace-darwin-arm64",
+                    "sha256": "66541b5c0a314bd96f31848be67355de82ae47dd21499bf71bd44dbf4f7a79fd",
+                    "size": 8941506
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Workspace:46619703133:1:darwin/arm64:github.com/Nyukimin/RenCrow_Workspace/cmd/rencrow-workspace",
+                  "built_at": "2026-12-01T09:52:18Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619703133",
+                    "url": "https://github.com/Nyukimin/RenCrow_Workspace/actions/runs/46619703133"
+                  },
+                  "component": "workspace",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Workspace/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Workspace/cmd/rencrow-workspace",
+                  "module": "github.com/Nyukimin/RenCrow_Workspace",
+                  "repository": "Nyukimin/RenCrow_Workspace",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "c06757a270de5ceaa53a84de1bc0af7beb211c01"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Workspace/actions/runs/46619703133 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Workspace",
             "main_package": "github.com/Nyukimin/RenCrow_Workspace/cmd/rencrow-workspace-verify",
             "installed_path": "%h/.local/bin/rencrow-workspace-verify",
-            "version": "3e2f7e64cccc42a18ce252f94d5cb6a5f2b25ce8",
+            "version": "c06757a270de5ceaa53a84de1bc0af7beb211c01",
             "runtime_identity": {
               "kind": "cli"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-workspace-verify-darwin-arm64",
+                    "sha256": "a7816be7fccd46ecc7cb1546cfb3325a34684a84f5de8d8ab52843eae0617450",
+                    "size": 5078946
+                  },
+                  "build_id": "gha:Nyukimin/RenCrow_Workspace:46619703133:1:darwin/arm64:github.com/Nyukimin/RenCrow_Workspace/cmd/rencrow-workspace-verify",
+                  "built_at": "2026-12-01T09:46:54Z",
+                  "ci": {
+                    "run_attempt": 1,
+                    "run_id": "46619703133",
+                    "url": "https://github.com/Nyukimin/RenCrow_Workspace/actions/runs/46619703133"
+                  },
+                  "component": "workspace",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Workspace/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Workspace/cmd/rencrow-workspace-verify",
+                  "module": "github.com/Nyukimin/RenCrow_Workspace",
+                  "repository": "Nyukimin/RenCrow_Workspace",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "c06757a270de5ceaa53a84de1bc0af7beb211c01"
+                },
+                "adopted_at": "2026-12-01T10:15:09Z",
+                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_Workspace/actions/runs/46619703133 attempt=1; binary hash/size and native --build-info verified"
+              }
             }
           }
         ],
