@@ -760,7 +760,7 @@
             "version": "6a2d31013f54d55075b340083c9d9bb2508a07cd",
             "runtime_identity": {
               "kind": "http_json",
-              "url": "http://127.0.0.1:8091/health/live?include_build=1",
+              "url": "http://192.168.1.207:8091/health/live?include_build=1",
               "build_path": "build"
             },
             "adopted_builds": {
