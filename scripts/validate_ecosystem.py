@@ -11,6 +11,7 @@ import math
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -42,6 +43,10 @@ JSON_PATH_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9
 DEPLOYMENT_SOURCE_PATH_PATTERN = re.compile(r"^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$")
 GO_IMPORT_PATH_PATTERN = re.compile(r"^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)+$")
 SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+UTC_RFC3339_PATTERN = re.compile(
+    r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)$"
+)
+PLATFORM_PATTERN = re.compile(r"^[a-z0-9]+-[a-z0-9]+$")
 REQUIRED_PRIMARY_RUNTIME_FIELDS = {"implementation", "artifact", "status"}
 REQUIRED_COMPANION_RUNTIME_FIELDS = {
     "id",
@@ -517,6 +522,360 @@ def _validate_readiness_url(location: str, raw_url: Any) -> None:
         raise _readiness_error(location, "url host must be localhost or loopback")
 
 
+def _validate_utc_timestamp(location: str, value: Any) -> None:
+    if not isinstance(value, str) or not UTC_RFC3339_PATTERN.fullmatch(value):
+        raise ManifestError(f"{location} must be a UTC RFC3339 timestamp")
+    try:
+        parsed = datetime.fromisoformat(value[:-1] + "+00:00" if value.endswith("Z") else value)
+    except ValueError as exc:
+        raise ManifestError(f"{location} must be a valid UTC RFC3339 timestamp") from exc
+    if parsed.utcoffset() != timezone.utc.utcoffset(parsed):
+        raise ManifestError(f"{location} must use UTC")
+
+
+def _validate_source_ref(location: str, value: Any) -> None:
+    if not isinstance(value, str) or not value or len(value) > 4096 or any(
+        ord(character) < 32 for character in value
+    ):
+        raise ManifestError(f"{location} must be an absolute path or %h/ SourceRef")
+    if value.startswith("%h/"):
+        parts = value[3:].split("/")
+        if any(part in {"", ".", ".."} for part in parts):
+            raise ManifestError(f"{location} contains an unsafe %h/ SourceRef")
+    elif not Path(value).is_absolute() or ".." in Path(value).parts:
+        raise ManifestError(f"{location} must be an absolute path or %h/ SourceRef")
+
+
+def runtime_endpoint_allows_authentication(url: str) -> bool:
+    """Allow credentials only over TLS or cleartext loopback transport."""
+    try:
+        parsed = urlsplit(url)
+        host = parsed.hostname
+        _ = parsed.port
+    except (TypeError, ValueError):
+        return False
+    if parsed.scheme == "https":
+        return bool(host)
+    if parsed.scheme != "http" or not host:
+        return False
+    if host.casefold() == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def runtime_identity_endpoints(raw: dict[str, Any]) -> list[dict[str, Any]]:
+    """Expand the compatible url/urls forms or return explicit endpoint tuples."""
+    if "endpoints" in raw:
+        return [dict(endpoint) for endpoint in raw["endpoints"]]
+    urls = [raw["url"]] if "url" in raw else raw["urls"]
+    options = {
+        field: raw[field]
+        for field in ("auth_file", "auth_env", "request_host", "ca_file")
+        if field in raw
+    }
+    return [{"url": url, **options} for url in urls]
+
+
+def _validate_runtime_identity_endpoint(location: str, endpoint: Any) -> None:
+    if not isinstance(endpoint, dict) or "url" not in endpoint or set(endpoint) - {
+        "url", "auth_file", "auth_env", "request_host", "ca_file"
+    }:
+        raise ManifestError(f"{location} must contain url and only supported endpoint options")
+    if not isinstance(endpoint["url"], str) or not endpoint["url"].strip():
+        raise ManifestError(f"{location}.url must be non-empty")
+    if "auth_file" in endpoint and "auth_env" in endpoint:
+        raise ManifestError(f"{location} accepts auth_file or auth_env, not both")
+    for field in ("auth_file", "ca_file"):
+        if field in endpoint:
+            _validate_source_ref(f"{location}.{field}", endpoint[field])
+    if "auth_env" in endpoint and (
+        not isinstance(endpoint["auth_env"], str)
+        or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", endpoint["auth_env"])
+    ):
+        raise ManifestError(f"{location}.auth_env must be an environment variable name")
+    if "request_host" in endpoint:
+        request_host = endpoint["request_host"]
+        try:
+            parsed_host = urlsplit("//" + request_host) if isinstance(request_host, str) else None
+            _ = parsed_host.port if parsed_host is not None else None
+        except ValueError as exc:
+            raise ManifestError(f"{location}.request_host is invalid") from exc
+        if (
+            parsed_host is None
+            or not parsed_host.netloc
+            or parsed_host.netloc != request_host
+            or not parsed_host.hostname
+            or parsed_host.username is not None
+            or parsed_host.password is not None
+            or parsed_host.path
+            or parsed_host.query
+            or parsed_host.fragment
+        ):
+            raise ManifestError(f"{location}.request_host must be a host[:port]")
+    url = endpoint["url"]
+    try:
+        parsed = urlsplit(url)
+        hostname = parsed.hostname
+        _ = parsed.port
+    except ValueError as exc:
+        raise ManifestError(f"{location}.url is invalid: {exc}") from exc
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc or not hostname:
+        raise ManifestError(f"{location}.url must be an absolute HTTP(S) URL")
+    if parsed.username is not None or parsed.password is not None:
+        raise ManifestError(f"{location}.url must not contain userinfo")
+    if parsed.query not in {"", "include_build=1"}:
+        raise ManifestError(
+            f"{location}.url query must be exactly include_build=1 when present"
+        )
+    if parsed.fragment or "#" in url:
+        raise ManifestError(f"{location}.url must not contain a fragment")
+    if ("auth_file" in endpoint or "auth_env" in endpoint) and not runtime_endpoint_allows_authentication(url):
+        raise ManifestError(
+            f"{location} authentication requires HTTPS or HTTP loopback"
+        )
+
+
+def _validate_runtime_identity_declaration(location: str, raw: Any) -> None:
+    if not isinstance(raw, dict) or not isinstance(raw.get("kind"), str):
+        raise ManifestError(f"{location}.runtime_identity must declare a supported kind")
+    if raw["kind"] == "cli":
+        if set(raw) != {"kind"}:
+            raise ManifestError(f"{location}.runtime_identity cli declaration only accepts kind")
+        return
+    allowed = {
+        "kind", "url", "urls", "endpoints", "build_path", "auth_file", "auth_env",
+        "request_host", "ca_file",
+    }
+    locator_count = sum(field in raw for field in ("url", "urls", "endpoints"))
+    if (
+        raw["kind"] != "http_json"
+        or set(raw) - allowed
+        or not {"kind", "build_path"} <= set(raw)
+        or locator_count != 1
+    ):
+        raise ManifestError(
+            f"{location}.runtime_identity must declare http_json, exactly one of url/urls/endpoints, and build_path"
+        )
+    if "endpoints" in raw:
+        if set(raw) & {"auth_file", "auth_env", "request_host", "ca_file"}:
+            raise ManifestError(
+                f"{location}.runtime_identity endpoint options belong inside endpoints"
+            )
+        endpoints = raw["endpoints"]
+        if not isinstance(endpoints, list) or not endpoints:
+            raise ManifestError(f"{location}.runtime_identity.endpoints must be non-empty")
+        urls = []
+        for index, endpoint in enumerate(endpoints):
+            _validate_runtime_identity_endpoint(
+                f"{location}.runtime_identity.endpoints[{index}]", endpoint
+            )
+            urls.append(endpoint["url"])
+    else:
+        urls = [raw["url"]] if "url" in raw else raw.get("urls")
+        if not isinstance(urls, list) or not urls or any(
+            not isinstance(url, str) or not url.strip() for url in urls
+        ):
+            raise ManifestError(f"{location}.runtime_identity URLs must be non-empty")
+        if len(urls) != len(set(urls)):
+            raise ManifestError(f"{location}.runtime_identity URLs must not contain duplicates")
+        for url in urls:
+            endpoint = {"url": url, **{k: raw[k] for k in ("auth_file", "auth_env", "request_host", "ca_file") if k in raw}}
+            _validate_runtime_identity_endpoint(f"{location}.runtime_identity", endpoint)
+    if len(urls) != len(set(urls)):
+        raise ManifestError(f"{location}.runtime_identity URLs must not contain duplicates")
+    if not isinstance(raw["build_path"], str) or not JSON_PATH_PATTERN.fullmatch(
+        raw["build_path"]
+    ):
+        raise ManifestError(
+            f"{location}.runtime_identity.build_path must be a dotted JSON path"
+        )
+
+
+def _validate_component_observation_scope(component_id: str, component: dict[str, Any]) -> None:
+    if "runtime_identity" not in component:
+        return
+    raw = component.get("runtime_identity")
+    location = f"components.{component_id}.runtime_identity"
+    if not isinstance(raw, dict) or raw != {"kind": "source_only"}:
+        raise ManifestError(f"{location} must be exactly {{'kind': 'source_only'}}")
+    deployment = component.get("deployment", {})
+    if isinstance(deployment, dict) and (
+        deployment.get("go_binaries") or deployment.get("user_systemd")
+    ):
+        raise ManifestError(
+            f"{location} cannot coexist with Go binary or systemd process declarations"
+        )
+
+
+def _validate_adopted_builds(
+    location: str,
+    component_id: str,
+    repository: str,
+    binary: dict[str, Any],
+    global_build_ids: set[str],
+) -> None:
+    builds = binary["adopted_builds"]
+    if not isinstance(builds, dict):
+        raise ManifestError(f"{location}.adopted_builds must be an object")
+
+    for platform, adoption in builds.items():
+        target_location = f"{location}.adopted_builds.{platform}"
+        if not isinstance(platform, str) or not PLATFORM_PATTERN.fullmatch(platform):
+            raise ManifestError(f"{target_location} must use goos-goarch as its key")
+        if not isinstance(adoption, dict) or set(adoption) != {
+            "candidate",
+            "adopted_at",
+            "acceptance_ref",
+        }:
+            raise ManifestError(
+                f"{target_location} must contain exactly candidate, adopted_at, acceptance_ref"
+            )
+        candidate = adoption["candidate"]
+        candidate_required = {
+            "schema_version",
+            "component",
+            "repository",
+            "module",
+            "main_package",
+            "identity_package",
+            "source_revision",
+            "source_modified",
+            "build_id",
+            "built_at",
+            "goos",
+            "goarch",
+            "artifact",
+            "ci",
+        }
+        candidate_optional = {"version"}
+        if (
+            not isinstance(candidate, dict)
+            or not candidate_required <= set(candidate)
+            or set(candidate) - candidate_required - candidate_optional
+        ):
+            raise ManifestError(
+                f"{target_location}.candidate has missing or unsupported fields"
+            )
+        if type(candidate["schema_version"]) is not int or candidate["schema_version"] != 1:
+            raise ManifestError(f"{target_location}.candidate.schema_version must be 1")
+        if candidate["component"] != component_id:
+            raise ManifestError(f"{target_location}.candidate.component must match component")
+        if candidate["repository"] != repository:
+            raise ManifestError(f"{target_location}.candidate.repository must match component repository")
+        if candidate["module"] != binary["module"]:
+            raise ManifestError(f"{target_location}.candidate.module must match declared binary")
+        if candidate["main_package"] != binary["main_package"]:
+            raise ManifestError(
+                f"{target_location}.candidate.main_package must match declared binary"
+            )
+        identity_package = candidate["identity_package"]
+        if (
+            not isinstance(identity_package, str)
+            or not GO_IMPORT_PATH_PATTERN.fullmatch(identity_package)
+            or not (
+                identity_package == binary["module"]
+                or identity_package.startswith(binary["module"] + "/")
+            )
+        ):
+            raise ManifestError(
+                f"{target_location}.candidate.identity_package must belong to declared module"
+            )
+        if not isinstance(candidate["source_revision"], str) or not COMMIT_VERSION_PATTERN.fullmatch(
+            candidate["source_revision"]
+        ):
+            raise ManifestError(
+                f"{target_location}.candidate.source_revision must be a full Git commit SHA"
+            )
+        if candidate["source_revision"] != binary["version"]:
+            raise ManifestError(
+                f"{target_location}.candidate.source_revision must match binary version pin"
+            )
+        if candidate["source_modified"] is not False:
+            raise ManifestError(f"{target_location}.candidate.source_modified must be false")
+        build_id = candidate["build_id"]
+        if (
+            not isinstance(build_id, str)
+            or not build_id.strip()
+            or build_id != build_id.strip()
+            or len(build_id) > 200
+            or any(ord(character) < 32 for character in build_id)
+        ):
+            raise ManifestError(f"{target_location}.candidate.build_id must be non-empty")
+        if build_id in global_build_ids:
+            raise ManifestError(f"manifest duplicates adopted build_id {build_id}")
+        global_build_ids.add(build_id)
+        _validate_utc_timestamp(f"{target_location}.candidate.built_at", candidate["built_at"])
+        if "version" in candidate and (
+            not isinstance(candidate["version"], str) or not candidate["version"].strip()
+        ):
+            raise ManifestError(f"{target_location}.candidate.version must be non-empty when present")
+        if (
+            not isinstance(candidate["goos"], str)
+            or not re.fullmatch(r"[a-z0-9]+", candidate["goos"])
+            or not isinstance(candidate["goarch"], str)
+            or not re.fullmatch(r"[a-z0-9]+", candidate["goarch"])
+            or platform != f"{candidate['goos']}-{candidate['goarch']}"
+        ):
+            raise ManifestError(f"{target_location} key must match candidate goos-goarch")
+        artifact = candidate["artifact"]
+        if not isinstance(artifact, dict) or set(artifact) != {"name", "sha256", "size"}:
+            raise ManifestError(f"{target_location}.candidate.artifact has invalid fields")
+        if not isinstance(artifact["name"], str) or not ARTIFACT_NAME_PATTERN.fullmatch(
+            artifact["name"]
+        ):
+            raise ManifestError(f"{target_location}.candidate.artifact.name is invalid")
+        if not isinstance(artifact["sha256"], str) or not SHA256_PATTERN.fullmatch(
+            artifact["sha256"]
+        ):
+            raise ManifestError(f"{target_location}.candidate.artifact.sha256 must be lowercase SHA-256")
+        if type(artifact["size"]) is not int or artifact["size"] <= 0:
+            raise ManifestError(f"{target_location}.candidate.artifact.size must be positive")
+        ci = candidate["ci"]
+        if not isinstance(ci, dict) or set(ci) != {"run_id", "run_attempt", "url"}:
+            raise ManifestError(f"{target_location}.candidate.ci has invalid fields")
+        if all(ci[key] is None for key in ("run_id", "run_attempt", "url")):
+            pass
+        elif (
+            not isinstance(ci["run_id"], str)
+            or len(ci["run_id"]) > 20
+            or not ci["run_id"].isdigit()
+            or int(ci["run_id"]) <= 0
+            or type(ci["run_attempt"]) is not int
+            or ci["run_attempt"] <= 0
+            or not isinstance(ci["url"], str)
+            or not ci["url"].startswith("https://")
+        ):
+            raise ManifestError(f"{target_location}.candidate.ci must be null or valid run metadata")
+        if ci["url"] is not None:
+            try:
+                run_url = urlsplit(ci["url"])
+                _ = run_url.port
+            except ValueError as exc:
+                raise ManifestError(f"{target_location}.candidate.ci.url is invalid") from exc
+            if (
+                run_url.scheme != "https"
+                or not run_url.netloc
+                or not run_url.hostname
+                or run_url.username is not None
+                or run_url.password is not None
+                or run_url.query
+                or run_url.fragment
+            ):
+                raise ManifestError(f"{target_location}.candidate.ci.url must be an absolute HTTPS URL")
+        _validate_utc_timestamp(f"{target_location}.adopted_at", adoption["adopted_at"])
+        acceptance_ref = adoption["acceptance_ref"]
+        if (
+            not isinstance(acceptance_ref, str)
+            or not acceptance_ref.strip()
+            or len(acceptance_ref) > 1024
+            or any(ord(character) < 32 for character in acceptance_ref)
+        ):
+            raise ManifestError(f"{target_location}.acceptance_ref must be non-empty")
+
+
 def _validate_scalar(location: str, value: Any) -> None:
     if value is None or isinstance(value, (str, bool, int)):
         return
@@ -549,6 +908,7 @@ def _validate_user_systemd_deployment(
     component: dict[str, Any],
     global_units: set[str],
     retired_units: set[str] | None = None,
+    global_build_ids: set[str] | None = None,
 ) -> None:
     retired_units = set() if retired_units is None else retired_units
     deployment = component.get("deployment")
@@ -568,24 +928,45 @@ def _validate_user_systemd_deployment(
     repository_root = f"github.com/{component['repository']}"
     for index, binary in enumerate(go_binaries):
         binary_location = f"{location}.go_binaries[{index}]"
-        required = {"module", "main_package", "installed_path", "version"}
-        if not isinstance(binary, dict) or set(binary) != required:
-            raise ManifestError(f"{binary_location} must contain exactly module, main_package, installed_path, version")
+        required = {"module", "main_package", "version"}
+        optional = {"installed_path", "adopted_builds", "runtime_identity"}
+        if (
+            not isinstance(binary, dict)
+            or not required <= set(binary)
+            or set(binary) - required - optional
+        ):
+            raise ManifestError(
+                f"{binary_location} must contain module, main_package, version, and only supported optional fields"
+            )
         module = binary["module"]
         main_package = binary["main_package"]
         if not isinstance(module, str) or not GO_IMPORT_PATH_PATTERN.fullmatch(module) or not (module == repository_root or module.startswith(repository_root + "/")):
             raise ManifestError(f"{binary_location}.module must belong to the component repository")
         if not isinstance(main_package, str) or not GO_IMPORT_PATH_PATTERN.fullmatch(main_package) or not (main_package == module or main_package.startswith(module + "/")):
             raise ManifestError(f"{binary_location}.main_package must belong to module")
-        installed = binary["installed_path"]
-        if not isinstance(installed, str) or not installed.startswith(("%h/", "%workspace%/")):
-            raise ManifestError(f"{binary_location}.installed_path must start with %h/ or %workspace%/")
+        if "installed_path" in binary:
+            installed = binary["installed_path"]
+            if not isinstance(installed, str) or not installed.startswith(("%h/", "%workspace%/")):
+                raise ManifestError(f"{binary_location}.installed_path must start with %h/ or %workspace%/")
         if not isinstance(binary["version"], str) or not COMMIT_VERSION_PATTERN.fullmatch(binary["version"]):
             raise ManifestError(f"{binary_location}.version must be a full Git commit SHA")
-        if main_package in seen_main_packages or installed in seen_binary_paths:
+        if main_package in seen_main_packages or (
+            "installed_path" in binary and binary["installed_path"] in seen_binary_paths
+        ):
             raise ManifestError(f"{binary_location} duplicates a Go binary identity")
         seen_main_packages.add(main_package)
-        seen_binary_paths.add(installed)
+        if "installed_path" in binary:
+            seen_binary_paths.add(binary["installed_path"])
+        if "runtime_identity" in binary:
+            _validate_runtime_identity_declaration(binary_location, binary["runtime_identity"])
+        if "adopted_builds" in binary:
+            _validate_adopted_builds(
+                binary_location,
+                component_id,
+                component["repository"],
+                binary,
+                set() if global_build_ids is None else global_build_ids,
+            )
 
     files = deployment.get("files", [])
     if not isinstance(files, list):
@@ -689,6 +1070,7 @@ def validate_manifest(data: dict[str, Any]) -> None:
     workspace_paths: set[str] = set()
     user_systemd_units: set[str] = set()
     retired_user_systemd_units: set[str] = set()
+    adopted_build_ids: set[str] = set()
     unpinned_components: list[str] = []
 
     for component_id, component in components.items():
@@ -749,9 +1131,14 @@ def validate_manifest(data: dict[str, Any]) -> None:
             )
         if not isinstance(component["role"], str) or not component["role"].strip():
             raise ManifestError(f"components.{component_id}.role must be non-empty")
+        _validate_component_observation_scope(component_id, component)
         _validate_runtime(component_id, component)
         _validate_user_systemd_deployment(
-            component_id, component, user_systemd_units, retired_user_systemd_units
+            component_id,
+            component,
+            user_systemd_units,
+            retired_user_systemd_units,
+            adopted_build_ids,
         )
 
     # A retired unit may be declared before or after the contract that retires

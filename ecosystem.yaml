@@ -19,19 +19,41 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "e3c2454cbb56832ed148559f9853b59e73516254"
+            "version": "e3c2454cbb56832ed148559f9853b59e73516254",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:18790/health/live?include_build=1",
+              "build_path": "build"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-core-verify",
             "installed_path": "%h/.local/bin/rencrow-core-verify",
-            "version": "e2dd0b16829f653b2392dbe2c84547c1399bae19"
+            "version": "e2dd0b16829f653b2392dbe2c84547c1399bae19",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-core-migration-package",
             "installed_path": "%h/.local/bin/rencrow-core-migration-package",
-            "version": "e2dd0b16829f653b2392dbe2c84547c1399bae19"
+            "version": "e2dd0b16829f653b2392dbe2c84547c1399bae19",
+            "runtime_identity": {
+              "kind": "cli"
+            }
+          },
+          {
+            "module": "github.com/Nyukimin/RenCrow_CORE",
+            "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow-board-studio",
+            "version": "dd952ae0420cd0652e5d566055ff242da99185ad",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:18804/health/live?include_build=1",
+              "build_path": "build",
+              "auth_file": "%h/.rencrow/board-studio-live/read.token"
+            }
           }
         ],
         "files": [
@@ -105,13 +127,21 @@
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
             "installed_path": "%h/.local/bin/rencrow-portal",
-            "version": "3bde947713a74581214a7b8a72f0d32a3d4ae589"
+            "version": "3bde947713a74581214a7b8a72f0d32a3d4ae589",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:18791/health/live?include_build=1",
+              "build_path": "build"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal-verify",
             "installed_path": "%h/.local/bin/rencrow-portal-verify",
-            "version": "f43b56c4481f000dcc456ff5d8646b9ce807b62b"
+            "version": "f43b56c4481f000dcc456ff5d8646b9ce807b62b",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           }
         ],
         "files": [
@@ -176,6 +206,9 @@
           "status": "development"
         },
         "companions": []
+      },
+      "runtime_identity": {
+        "kind": "source_only"
       }
     },
     "cmd": {
@@ -191,13 +224,19 @@
             "module": "github.com/Nyukimin/RenCrow_CMD",
             "main_package": "github.com/Nyukimin/RenCrow_CMD/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrowctl",
-            "version": "7d3a73894a8358a2afc85fb4b30c610866ab88c2"
+            "version": "7d3a73894a8358a2afc85fb4b30c610866ab88c2",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_CMD",
             "main_package": "github.com/Nyukimin/RenCrow_CMD/cmd/rencrow-cmd-verify",
             "installed_path": "%h/.local/bin/rencrow-cmd-verify",
-            "version": "cc3d9fe3d3ed8354c6a968510539c4180156a42b"
+            "version": "cc3d9fe3d3ed8354c6a968510539c4180156a42b",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           }
         ],
         "files": [
@@ -240,6 +279,55 @@
           "status": "development"
         },
         "companions": []
+      },
+      "deployment": {
+        "go_binaries": [
+          {
+            "module": "github.com/Nyukimin/RenCrow_BOARD",
+            "main_package": "github.com/Nyukimin/RenCrow_BOARD/cmd/board-gateway",
+            "version": "19d22a70bc32f24d86452d66b94299d44dac7ed5",
+            "runtime_identity": {
+              "kind": "http_json",
+              "build_path": "build",
+              "endpoints": [
+                {
+                  "url": "https://192.168.1.207:18793/health/live?include_build=1",
+                  "auth_file": "%h/.rencrow/board-communication/credentials/aya-comm.token",
+                  "ca_file": "%h/.rencrow/board-communication/lan-pki/ca.pem"
+                },
+                {
+                  "url": "http://127.0.0.1:18794/health/live?include_build=1",
+                  "auth_file": "%h/.rencrow/board-communication/credentials/aya-comm.token",
+                  "request_host": "macbook-pro.tailb07d8d.ts.net"
+                }
+              ]
+            }
+          },
+          {
+            "module": "github.com/Nyukimin/RenCrow_BOARD",
+            "main_package": "github.com/Nyukimin/RenCrow_BOARD",
+            "version": "19d22a70bc32f24d86452d66b94299d44dac7ed5",
+            "runtime_identity": {
+              "kind": "http_json",
+              "urls": [
+                "http://127.0.0.1:18792/health/live?include_build=1",
+                "http://127.0.0.1:18808/health/live?include_build=1"
+              ],
+              "build_path": "build"
+            }
+          },
+          {
+            "module": "github.com/Nyukimin/RenCrow_BOARD",
+            "main_package": "github.com/Nyukimin/RenCrow_BOARD/cmd/board-studio-lan",
+            "version": "19d22a70bc32f24d86452d66b94299d44dac7ed5",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "https://192.168.1.207:18807/health/live?include_build=1",
+              "build_path": "build",
+              "ca_file": "%h/.rencrow/board-communication/lan-pki/ca.pem"
+            }
+          }
+        ]
       }
     },
     "llm": {
@@ -255,19 +343,32 @@
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm",
             "installed_path": "%h/.local/bin/rencrow-llm",
-            "version": "1dcf9f1961deed39a945ac415fd2e47dd0bc4ebe"
+            "version": "1dcf9f1961deed39a945ac415fd2e47dd0bc4ebe",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:8090/health/live?include_build=1",
+              "build_path": "build"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-verify",
             "installed_path": "%h/.local/bin/rencrow-llm-verify",
-            "version": "1a47f48e917bc4094facb3578edb1dc11073cfbb"
+            "version": "1a47f48e917bc4094facb3578edb1dc11073cfbb",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-node",
             "installed_path": "%h/.local/bin/rencrow-llm-node",
-            "version": "1dcf9f1961deed39a945ac415fd2e47dd0bc4ebe"
+            "version": "1dcf9f1961deed39a945ac415fd2e47dd0bc4ebe",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:8091/health/live?include_build=1",
+              "build_path": "build"
+            }
           }
         ],
         "files": [
@@ -321,7 +422,15 @@
             "module": "github.com/Nyukimin/RenCrow_STT/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_STT/gateway/cmd/rencrow-stt-verify",
             "installed_path": "%h/.local/bin/rencrow-stt-verify",
-            "version": "26069cb197161a680a2da16eab2dbaf5ea46422f"
+            "version": "26069cb197161a680a2da16eab2dbaf5ea46422f",
+            "runtime_identity": {
+              "kind": "cli"
+            }
+          },
+          {
+            "module": "github.com/Nyukimin/RenCrow_STT/gateway",
+            "main_package": "github.com/Nyukimin/RenCrow_STT/gateway/cmd/rencrow-stt",
+            "version": "82a91bea4113324e92402b17294a56b44582e235"
           }
         ],
         "files": [
@@ -378,7 +487,15 @@
             "module": "github.com/Nyukimin/RenCrow_TTS/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_TTS/gateway/cmd/rencrow-tts-verify",
             "installed_path": "%h/.local/bin/rencrow-tts-verify",
-            "version": "70c1220e110f4876ff5baac762c6afb9a9ab721d"
+            "version": "70c1220e110f4876ff5baac762c6afb9a9ab721d",
+            "runtime_identity": {
+              "kind": "cli"
+            }
+          },
+          {
+            "module": "github.com/Nyukimin/RenCrow_TTS/gateway",
+            "main_package": "github.com/Nyukimin/RenCrow_TTS/gateway/cmd/rencrow-tts",
+            "version": "0703ec2f1eac1d4f21cc69d7ea3e2251432b169b"
           }
         ],
         "files": [
@@ -435,13 +552,21 @@
             "module": "github.com/Nyukimin/RenCrow_Vision",
             "main_package": "github.com/Nyukimin/RenCrow_Vision/cmd/rencrow-vision",
             "installed_path": "%h/.local/bin/rencrow-vision",
-            "version": "11ffcab4d965106440ecfe0e0c07a61ed074385e"
+            "version": "11ffcab4d965106440ecfe0e0c07a61ed074385e",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:8770/health/live?include_build=1",
+              "build_path": "build"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Vision",
             "main_package": "github.com/Nyukimin/RenCrow_Vision/cmd/rencrow-vision-verify",
             "installed_path": "%h/.local/bin/rencrow-vision-verify",
-            "version": "11ffcab4d965106440ecfe0e0c07a61ed074385e"
+            "version": "11ffcab4d965106440ecfe0e0c07a61ed074385e",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           }
         ],
         "files": [
@@ -495,19 +620,30 @@
             "module": "github.com/Nyukimin/RenCrow_GAMES",
             "main_package": "github.com/Nyukimin/RenCrow_GAMES/cmd/observer",
             "installed_path": "%h/.local/lib/rencrow-games/bin/observer",
-            "version": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67"
+            "version": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:18796/health/live?include_build=1",
+              "build_path": "build"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_GAMES",
             "main_package": "github.com/Nyukimin/RenCrow_GAMES/cmd/rencrow-games-verify",
             "installed_path": "%h/.local/bin/rencrow-games-verify",
-            "version": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67"
+            "version": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_GAMES",
             "main_package": "github.com/Nyukimin/RenCrow_GAMES/cmd/rencrow-games-state",
             "installed_path": "%h/.local/lib/rencrow-games/bin/rencrow-games-state",
-            "version": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67"
+            "version": "9bced0b9e5939874afc8526a5510b1a4bb6c6a67",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           }
         ],
         "files": [
@@ -561,13 +697,21 @@
             "module": "github.com/Nyukimin/RenCrow_TRADE",
             "main_package": "github.com/Nyukimin/RenCrow_TRADE/cmd/rencrow-trade",
             "installed_path": "%h/.local/bin/rencrow-trade",
-            "version": "ed1ca58d183423545ffdf78a2641e41ee0e0b519"
+            "version": "ed1ca58d183423545ffdf78a2641e41ee0e0b519",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:8767/ready?include_build=1",
+              "build_path": "build"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_TRADE",
             "main_package": "github.com/Nyukimin/RenCrow_TRADE/cmd/rencrow-trade-verify",
             "installed_path": "%h/.local/bin/rencrow-trade-verify",
-            "version": "ed1ca58d183423545ffdf78a2641e41ee0e0b519"
+            "version": "ed1ca58d183423545ffdf78a2641e41ee0e0b519",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           }
         ],
         "files": [
@@ -617,7 +761,10 @@
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/music/lyrics_catalog",
             "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/music/lyrics_catalog",
             "installed_path": "%h/.local/bin/rencrow-lyrics-catalog",
-            "version": "a7cf4ec39d4b5e0d50f30a15a1fa058075b22187"
+            "version": "a7cf4ec39d4b5e0d50f30a15a1fa058075b22187",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/eiga_catalog_gateway",
@@ -635,19 +782,28 @@
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/quality/full_system_verification",
             "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/quality/full_system_verification/cmd/rencrow-tools-verify",
             "installed_path": "%h/.local/bin/rencrow-tools-verify",
-            "version": "85a124d6136f191503ec712922ba6fc3af99f0a7"
+            "version": "85a124d6136f191503ec712922ba6fc3af99f0a7",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/research/research_engine",
             "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/research/research_engine/cmd/rencrow-research",
             "installed_path": "%h/.local/bin/rencrow-research",
-            "version": "ae70a5a29200c02c8d2fd74395a6acabbd593369"
+            "version": "ae70a5a29200c02c8d2fd74395a6acabbd593369",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Tools/tools/storage/durable_snapshot",
             "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/storage/durable_snapshot",
             "installed_path": "%h/.local/bin/rencrow-durable-snapshot",
-            "version": "a7cf4ec39d4b5e0d50f30a15a1fa058075b22187"
+            "version": "a7cf4ec39d4b5e0d50f30a15a1fa058075b22187",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           }
         ],
         "files": [
@@ -698,7 +854,10 @@
       "version": "299399b775526a44d22ea12d0a4c7d65a8fe0f26",
       "required": false,
       "distribution": "tooling",
-      "role": "Development benchmark tasks, graders, runners, and provenance for evaluating model suitability for RenCrow roles; source-pinned with known grading limitations, not a production runtime or role-assignment owner"
+      "role": "Development benchmark tasks, graders, runners, and provenance for evaluating model suitability for RenCrow roles; source-pinned with known grading limitations, not a production runtime or role-assignment owner",
+      "runtime_identity": {
+        "kind": "source_only"
+      }
     },
     "roblox": {
       "repository": "Nyukimin/RenCrow_Roblox",
@@ -706,7 +865,10 @@
       "version": "f212ac6f45632c86e519765a4b1ec7a189a1e482",
       "required": false,
       "distribution": "tooling",
-      "role": "Standalone Go development CLI for local Roblox game generation and Studio playtesting through the official Windows Studio MCP over SSH; CORE Agent integration, autonomous publishing, ads, monetization, and production deployment are not implemented"
+      "role": "Standalone Go development CLI for local Roblox game generation and Studio playtesting through the official Windows Studio MCP over SSH; CORE Agent integration, autonomous publishing, ads, monetization, and production deployment are not implemented",
+      "runtime_identity": {
+        "kind": "source_only"
+      }
     },
     "switch_core": {
       "repository": "Nyukimin/RenCrow_Switch_Core",
@@ -714,7 +876,10 @@
       "version": "e8417aaea4352e3e77f529adaa13a41c7a653afb",
       "required": false,
       "distribution": "tooling",
-      "role": "Unofficial OpenAI Codex fork for RenCrow development clients and separate compaction candidate tooling; launcher and Gateway remain owned by RenCrow_LLM"
+      "role": "Unofficial OpenAI Codex fork for RenCrow development clients and separate compaction candidate tooling; launcher and Gateway remain owned by RenCrow_LLM",
+      "runtime_identity": {
+        "kind": "source_only"
+      }
     },
     "image": {
       "repository": "Nyukimin/RenCrow_Image",
@@ -729,13 +894,21 @@
             "module": "github.com/Nyukimin/RenCrow_Image",
             "main_package": "github.com/Nyukimin/RenCrow_Image/cmd/rencrow-image",
             "installed_path": "%h/.local/bin/rencrow-image",
-            "version": "96a9df143aeb13f5a754fb4f68fac5fb90dbdfad"
+            "version": "96a9df143aeb13f5a754fb4f68fac5fb90dbdfad",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:8780/health/live?include_build=1",
+              "build_path": "build"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Image",
             "main_package": "github.com/Nyukimin/RenCrow_Image/cmd/rencrow-image-verify",
             "installed_path": "%h/.local/bin/rencrow-image-verify",
-            "version": "3de3ad7abb3f13cda37cf863aa715f2e4e193564"
+            "version": "3de3ad7abb3f13cda37cf863aa715f2e4e193564",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           }
         ],
         "files": [
@@ -789,7 +962,12 @@
             "module": "github.com/Nyukimin/RenCrow_Music",
             "main_package": "github.com/Nyukimin/RenCrow_Music/cmd/rencrow-music",
             "installed_path": "%h/.local/bin/rencrow-music",
-            "version": "7c9306f58e8ed2758144232b9774a58662bf55d8"
+            "version": "7c9306f58e8ed2758144232b9774a58662bf55d8",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:18860/health/live?include_build=1",
+              "build_path": "build"
+            }
           }
         ]
       },
@@ -830,7 +1008,12 @@
             "module": "github.com/Nyukimin/RenCrow_Movie",
             "main_package": "github.com/Nyukimin/RenCrow_Movie/cmd/rencrow-movie",
             "installed_path": "%h/.local/bin/rencrow-movie",
-            "version": "e6576a6b87d257dd05b019def4388f99665cd85f"
+            "version": "e6576a6b87d257dd05b019def4388f99665cd85f",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:18870/health/live?include_build=1",
+              "build_path": "build"
+            }
           }
         ]
       },
@@ -870,7 +1053,7 @@
     "world": {
       "repository": "Nyukimin/RenCrow_WORLD",
       "workspace_path": "./RenCrow_WORLD",
-      "version": "planned",
+      "version": "cfc70eba84aa20b0fd3ba7280a04ae11e9f607d4",
       "required": false,
       "distribution": "binary",
       "role": "Planned independent living-state runtime (WORLD kernel); the R04 Mock World read bridge lives in CORE and PORTAL and is not this component",
@@ -878,9 +1061,25 @@
         "primary": {
           "implementation": "go",
           "artifact": "rencrow-world",
-          "status": "planned"
+          "status": "development"
         },
         "companions": []
+      },
+      "deployment": {
+        "go_binaries": [
+          {
+            "module": "github.com/Nyukimin/RenCrow_WORLD",
+            "main_package": "github.com/Nyukimin/RenCrow_WORLD/cmd/rencrow-world",
+            "version": "cfc70eba84aa20b0fd3ba7280a04ae11e9f607d4",
+            "runtime_identity": {
+              "kind": "http_json",
+              "urls": [
+                "http://127.0.0.1:18806/health/live?include_build=1"
+              ],
+              "build_path": "build"
+            }
+          }
+        ]
       }
     },
     "storyplayer": {
@@ -912,13 +1111,19 @@
             "module": "github.com/Nyukimin/RenCrow_Workspace",
             "main_package": "github.com/Nyukimin/RenCrow_Workspace/cmd/rencrow-workspace",
             "installed_path": "%h/.local/bin/rencrow-workspace",
-            "version": "3e2f7e64cccc42a18ce252f94d5cb6a5f2b25ce8"
+            "version": "3e2f7e64cccc42a18ce252f94d5cb6a5f2b25ce8",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_Workspace",
             "main_package": "github.com/Nyukimin/RenCrow_Workspace/cmd/rencrow-workspace-verify",
             "installed_path": "%h/.local/bin/rencrow-workspace-verify",
-            "version": "3e2f7e64cccc42a18ce252f94d5cb6a5f2b25ce8"
+            "version": "3e2f7e64cccc42a18ce252f94d5cb6a5f2b25ce8",
+            "runtime_identity": {
+              "kind": "cli"
+            }
           }
         ],
         "files": [

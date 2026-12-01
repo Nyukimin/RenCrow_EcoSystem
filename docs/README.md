@@ -14,12 +14,13 @@ module 固有の API、設定、実装、テスト仕様は各 module repo が�
 7. [Go distribution](go-distribution.md) — CORE正本に従うGo artifact、外部compute、optional sidecarの統合状態
 8. [Binary placement](binary-placement.md) — control／compute／interaction hostへの配置規則
 9. [Binary redeployment](binary-redeployment.md) — 配置済みbinaryとpinの整合、再build・再配置
-10. [Installation](installation.md) — 現在利用できる導入方法
-11. [Compatibility](compatibility.md) — version 固定と統合 release 手順
-12. [Check Plan pruning](check-plan-pruning.md) — 検査前の不要check除外とEvidence契約
-13. [Full-system verification](full-system-verification.md) — 全owner check、5 phase Plan、owner Evidence自己収集、receipt集約契約
-14. [Backup and recovery](backup-and-recovery.md) — 通常backup、Migration Artifact、分散owner transport、復旧受入条件
-15. [Test Execution Policy](test-execution-policy.md) — Canonical Test Plan拡張、Impact選択、Shadow CI、receiptと保守的Full fallback
+10. [Go build identity](build-identity.md) — CI candidate、明示adoption、owner live identityの分離
+11. [Installation](installation.md) — 現在利用できる導入方法
+12. [Compatibility](compatibility.md) — version 固定と統合 release 手順
+13. [Check Plan pruning](check-plan-pruning.md) — 検査前の不要check除外とEvidence契約
+14. [Full-system verification](full-system-verification.md) — 全owner check、5 phase Plan、owner Evidence自己収集、receipt集約契約
+15. [Backup and recovery](backup-and-recovery.md) — 通常backup、Migration Artifact、分散owner transport、復旧受入条件
+16. [Test Execution Policy](test-execution-policy.md) — Canonical Test Plan拡張、Impact選択、Shadow CI、receiptと保守的Full fallback
 
 [Host 207 transition](host-207-transition.md) — 現行CORE／PORTAL配置、旧206互換入口、Workspace取得元と緊急HDD復旧の受入境界。
 

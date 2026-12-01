@@ -264,6 +264,22 @@ def go_binary_pin(component: dict[str, Any], module: str, main_package: str) -> 
     return str(component.get("version", ""))
 
 
+def has_managed_install_path(
+    component: dict[str, Any], module: str, main_package: str
+) -> bool | None:
+    """Whether this declared binary has an installed-file owner in the catalog."""
+    deployment = component.get("deployment")
+    declarations = deployment.get("go_binaries", []) if isinstance(deployment, dict) else []
+    for declaration in declarations:
+        if (
+            isinstance(declaration, dict)
+            and declaration.get("module") == module
+            and declaration.get("main_package") == main_package
+        ):
+            return "installed_path" in declaration
+    return None
+
+
 def commits_between(module_dir: Path, old: str, new: str) -> int | None:
     code, out, _ = run(["git", "-C", str(module_dir), "rev-list", "--count", f"{old}..{new}"])
     if code != 0:
@@ -386,6 +402,11 @@ def collect(
 
         row["component"] = comp_id
         row["pin"] = go_binary_pin(components[comp_id], info["module"], info["main_package"])
+        managed_path_declared = has_managed_install_path(
+            components[comp_id], info["module"], info["main_package"]
+        )
+        if managed_path_declared is not None:
+            row["managed_path_declared"] = managed_path_declared
 
         if not info["revision"]:
             row["status"] = UNSTAMPED
@@ -414,6 +435,8 @@ def collect(
         deployment = component.get("deployment")
         declarations = deployment.get("go_binaries", []) if isinstance(deployment, dict) else []
         for declaration in declarations:
+            if "installed_path" not in declaration:
+                continue
             installed = _installed_file_path(declaration["installed_path"], workspace)
             binary = str(installed)
             if binary in seen:
@@ -1292,10 +1315,20 @@ def main() -> int:
         # at all. Rebuilding is the only way to make it verifiable, but that is
         # a judgement call rather than a detected mismatch, so it is only done
         # for a component named explicitly.
-        candidates = list(drifted)
+        candidates = [row for row in drifted if row.get("managed_path_declared", True)]
         if only:
             candidates += [r for r in rows
-                           if r["status"] == UNSTAMPED and r["component"] in only]
+                           if r["status"] == UNSTAMPED and r["component"] in only
+                           and r.get("managed_path_declared", True)]
+
+        skipped_unmanaged = [
+            row for row in rows
+            if row["status"] in {MISMATCH, UNSTAMPED}
+            and row.get("managed_path_declared") is False
+            and (not only or row["component"] in only)
+        ]
+        for row in skipped_unmanaged:
+            print(f"\n[SKIP] {row['name']}: managed installed_path未宣言のため再配置しません", flush=True)
 
         targets = []
         for row in candidates:

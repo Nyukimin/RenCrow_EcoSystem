@@ -259,16 +259,35 @@ class EcosystemManifestTest(unittest.TestCase):
                 "rencrow-tts-gateway-tunnel.service": ("tts", "rencrow-tts.service"),
             },
         )
-        # The retired gateway is not a current deployment: its binary is not
-        # pinned (so no drift can be reported for it) but the owner verifier,
-        # which runs on this host against the loopback URL, still is.
+        # The local systemd gateway remains retired. Build identity metadata
+        # may declare the remote-running binary, but without a managed path it
+        # cannot reintroduce local installation or redeployment ownership.
         for component_id, verifier in (("stt", "rencrow-stt-verify"), ("tts", "rencrow-tts-verify")):
+            declarations = components[component_id]["deployment"]["go_binaries"]
             binaries = {
-                item["main_package"].rsplit("/", 1)[-1]
-                for item in components[component_id]["deployment"]["go_binaries"]
+                item["main_package"].rsplit("/", 1)[-1]: item for item in declarations
             }
-            self.assertNotIn(f"rencrow-{component_id}", binaries)
+            self.assertIn(f"rencrow-{component_id}", binaries)
+            self.assertNotIn("installed_path", binaries[f"rencrow-{component_id}"])
             self.assertIn(verifier, binaries)
+
+    def test_new_runtime_identity_targets_do_not_claim_managed_paths(self) -> None:
+        expected = {
+            "stt": {"github.com/Nyukimin/RenCrow_STT/gateway/cmd/rencrow-stt"},
+            "tts": {"github.com/Nyukimin/RenCrow_TTS/gateway/cmd/rencrow-tts"},
+            "world": {"github.com/Nyukimin/RenCrow_WORLD/cmd/rencrow-world"},
+            "board": {
+                "github.com/Nyukimin/RenCrow_BOARD/cmd/board-gateway",
+                "github.com/Nyukimin/RenCrow_BOARD",
+                "github.com/Nyukimin/RenCrow_BOARD/cmd/board-studio-lan",
+            },
+        }
+        for component_id, main_packages in expected.items():
+            declarations = self.manifest["components"][component_id]["deployment"]["go_binaries"]
+            for main_package in main_packages:
+                matches = [item for item in declarations if item["main_package"] == main_package]
+                self.assertEqual(len(matches), 1, (component_id, main_package))
+                self.assertNotIn("installed_path", matches[0], (component_id, main_package))
 
     def _remote_gateway_candidate(self) -> tuple[dict, dict]:
         candidate = copy.deepcopy(self.manifest)
@@ -336,6 +355,44 @@ class EcosystemManifestTest(unittest.TestCase):
             }
         ]
         VALIDATOR.validate_manifest(candidate)
+
+    def test_go_binary_may_declare_identity_without_managed_install_path(self) -> None:
+        candidate = copy.deepcopy(self.manifest)
+        candidate["components"]["tools"]["deployment"]["go_binaries"] = [
+            {
+                "module": "github.com/Nyukimin/RenCrow_Tools/tools/example",
+                "main_package": "github.com/Nyukimin/RenCrow_Tools/tools/example/cmd/example",
+                "version": "a" * 40,
+            }
+        ]
+        VALIDATOR.validate_manifest(candidate)
+
+        candidate["components"]["tools"]["deployment"]["go_binaries"][0][
+            "installed_path"
+        ] = ""
+        with self.assertRaisesRegex(VALIDATOR.ManifestError, "installed_path"):
+            VALIDATOR.validate_manifest(candidate)
+
+    def test_source_only_scope_requires_explicit_nonresident_declaration(self) -> None:
+        candidate = copy.deepcopy(self.manifest)
+        candidate["components"]["switch_core"]["runtime_identity"] = {"kind": "source_only"}
+        VALIDATOR.validate_manifest(candidate)
+
+        candidate["components"]["switch_core"]["deployment"] = {
+            "user_systemd": [{"unit": "rencrow-switch-core.service", "kind": "oneshot"}]
+        }
+        with self.assertRaisesRegex(VALIDATOR.ManifestError, "cannot coexist"):
+            VALIDATOR.validate_manifest(candidate)
+
+        candidate["components"]["switch_core"]["deployment"] = {
+            "go_binaries": [{
+                "module": "github.com/Nyukimin/RenCrow_SWITCH_CORE",
+                "main_package": "github.com/Nyukimin/RenCrow_SWITCH_CORE/cmd/switch",
+                "version": "a" * 40,
+            }]
+        }
+        with self.assertRaisesRegex(VALIDATOR.ManifestError, "cannot coexist"):
+            VALIDATOR.validate_manifest(candidate)
 
     def test_manifest_uses_governance_schema_version_four(self) -> None:
         self.assertEqual(self.manifest["schema_version"], 4)

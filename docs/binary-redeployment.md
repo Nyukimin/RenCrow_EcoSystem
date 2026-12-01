@@ -53,11 +53,17 @@ pin整合を扱うものであり、supervisor workerを代替しない。
 前方一致とし、nested moduleが親repositoryへ誤解決しないよう最長一致を採る。
 
 一つのrepositoryが独立配備される複数Go moduleを持つ場合は、
-`components.<id>.deployment.go_binaries`で`module`、`main_package`、`installed_path`、
-`version`を宣言する。componentの`version`はrepository source pin、各binaryの`version`は
-その成果物をbuildしたartifact pinであり、未宣言binaryだけがsource pinを継承する。
+`components.<id>.deployment.go_binaries`で`module`、`main_package`、`version`と、
+catalog管理する配置先がある場合は`installed_path`を宣言する。componentの`version`はrepository source pin、各binaryの`version`は
+そのbinaryをbuildしたsource revision pinであり、未宣言binaryだけがcomponent source pinを継承する。
+adopted artifactのSHA-256は[Go build identity](build-identity.md)が別に記録します。
 これにより検証toolだけの変更で無関係なprovider binaryを再build・再起動しない。
 serviceを持たないowner verifierも同じ宣言からinventoryと標準再配置の対象にする。
+
+`installed_path`はcatalogが管理する配置先があるbinaryにだけ記録します。省略されたbinaryは
+runtime／build identity登録に使えますが、installed-file inventoryやこの文書の`--apply`再配置対象には
+しません。稼働中のserviceから配置先を推測して補いません。既存の`installed_path`を持つ宣言の
+inventoryと再配置契約は維持します。
 
 同一binaryを複数unitが共有する場合（`rencrow-trade`は`rencrow-trade.service`と
 `rencrow-trade-learning.service`が共有）、それらを1件へ束ねる。

@@ -1,0 +1,265 @@
+name: Adopt Go build identity
+
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        description: Catalog component ID
+        required: true
+        type: string
+      source_repository:
+        description: Exact owner/repository that produced the candidate
+        required: true
+        type: string
+      source_run_id:
+        description: Successful source workflow run ID
+        required: true
+        type: string
+      source_run_attempt:
+        description: Successful source workflow attempt
+        required: true
+        type: string
+      artifact_name:
+        description: Candidate artifact name in that exact workflow run
+        required: true
+        type: string
+      expected_catalog_sha256:
+        description: SHA-256 of ecosystem.yaml before adoption
+        required: true
+        type: string
+      acceptance_ref:
+        description: Explicit reference explaining this adoption
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: build-identity-adoption-${{ github.repository }}-${{ inputs.source_repository }}-${{ inputs.source_run_id }}-${{ inputs.source_run_attempt }}
+  cancel-in-progress: false
+
+jobs:
+  adopt:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate dispatch inputs and capture branch base
+        id: base
+        env:
+          COMPONENT: ${{ inputs.component }}
+          SOURCE_REPOSITORY: ${{ inputs.source_repository }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ inputs.source_run_attempt }}
+          ARTIFACT_NAME: ${{ inputs.artifact_name }}
+          EXPECTED_CATALOG_SHA256: ${{ inputs.expected_catalog_sha256 }}
+          ACCEPTANCE_REF: ${{ inputs.acceptance_ref }}
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          values = {key: os.environ[key] for key in (
+              "COMPONENT", "SOURCE_REPOSITORY", "SOURCE_RUN_ID", "SOURCE_RUN_ATTEMPT",
+              "ARTIFACT_NAME", "EXPECTED_CATALOG_SHA256", "ACCEPTANCE_REF", "TARGET_BRANCH",
+          )}
+          if values["TARGET_BRANCH"] != "main":
+              raise SystemExit("adoption is restricted to the current main branch")
+          if not re.fullmatch(r"[a-z][a-z0-9_-]*", values["COMPONENT"]):
+              raise SystemExit("component input is invalid")
+          if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", values["SOURCE_REPOSITORY"]):
+              raise SystemExit("source repository input is invalid")
+          if len(values["SOURCE_RUN_ID"]) > 20 or not values["SOURCE_RUN_ID"].isdigit() or int(values["SOURCE_RUN_ID"]) <= 0:
+              raise SystemExit("source run ID must be a positive integer")
+          if len(values["SOURCE_RUN_ATTEMPT"]) > 6 or not values["SOURCE_RUN_ATTEMPT"].isdigit() or int(values["SOURCE_RUN_ATTEMPT"]) <= 0:
+              raise SystemExit("source run attempt must be a positive integer")
+          if len(values["ARTIFACT_NAME"]) > 200 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", values["ARTIFACT_NAME"]):
+              raise SystemExit("artifact name input is invalid")
+          if not re.fullmatch(r"[0-9a-f]{64}", values["EXPECTED_CATALOG_SHA256"]):
+              raise SystemExit("expected catalog SHA-256 is invalid")
+          acceptance = values["ACCEPTANCE_REF"]
+          if not acceptance.strip() or len(acceptance) > 1024 or any(ord(char) < 32 for char in acceptance):
+              raise SystemExit("acceptance reference is invalid")
+
+          manifest = json.loads(Path("ecosystem.yaml").read_text(encoding="utf-8"))
+          component = manifest.get("components", {}).get(values["COMPONENT"])
+          if not isinstance(component, dict) or component.get("repository") != values["SOURCE_REPOSITORY"]:
+              raise SystemExit("source repository does not match the declared component")
+          base = subprocess.run(
+              ["git", "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+          ).stdout.strip()
+          status = subprocess.run(
+              ["git", "status", "--porcelain", "--untracked-files=all"],
+              check=True, capture_output=True, text=True,
+          ).stdout
+          if status:
+              raise SystemExit("checkout is not clean")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"base_sha={base}\n")
+          PY
+      - name: Download and verify exact source run artifact
+        id: candidate
+        env:
+          GH_TOKEN: ${{ secrets.RENCROW_SOURCE_ACTIONS_READ_TOKEN }}
+          COMPONENT: ${{ inputs.component }}
+          SOURCE_REPOSITORY: ${{ inputs.source_repository }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ inputs.source_run_attempt }}
+          ARTIFACT_NAME: ${{ inputs.artifact_name }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          token = os.environ.get("GH_TOKEN", "")
+          if not token:
+              raise SystemExit("source artifact read credential is unavailable")
+          repository = os.environ["SOURCE_REPOSITORY"]
+          run_id = str(int(os.environ["SOURCE_RUN_ID"]))
+          attempt = str(int(os.environ["SOURCE_RUN_ATTEMPT"]))
+          artifact_name = os.environ["ARTIFACT_NAME"]
+          run_result = subprocess.run(
+              ["gh", "run", "view", run_id, "--repo", repository, "--attempt", attempt,
+               "--json", "conclusion,headSha,url,attempt,event,headBranch"],
+              check=True, capture_output=True, text=True,
+          )
+          run = json.loads(run_result.stdout)
+          if run.get("conclusion") != "success":
+              raise SystemExit("source workflow attempt did not succeed")
+          if str(run.get("attempt")) != attempt or run.get("event") != "push" or run.get("headBranch") != "main":
+              raise SystemExit("source workflow run is not the expected main push attempt")
+
+          download_root = Path(os.environ["RUNNER_TEMP"]) / "build-identity-candidate"
+          shutil.rmtree(download_root, ignore_errors=True)
+          download_root.mkdir(parents=True)
+          subprocess.run(
+              ["gh", "run", "download", run_id, "--repo", repository,
+               "--name", artifact_name, "--dir", str(download_root)],
+              check=True, capture_output=True, text=True,
+          )
+          entries = list(download_root.rglob("*"))
+          if any(path.is_symlink() for path in entries):
+              raise SystemExit("artifact must not contain symlinks")
+          regular_files = [path for path in entries if path.is_file()]
+          if len(regular_files) != 2:
+              raise SystemExit("artifact must contain exactly one binary and one sidecar")
+          sidecars = [path for path in download_root.rglob("*.build.json") if path.is_file() and not path.is_symlink()]
+          if len(sidecars) != 1:
+              raise SystemExit("artifact must contain exactly one regular .build.json sidecar")
+          sidecar_path = sidecars[0].resolve()
+          if not sidecar_path.is_relative_to(download_root.resolve()):
+              raise SystemExit("sidecar path escapes artifact directory")
+          candidate = json.loads(sidecar_path.read_text(encoding="utf-8"))
+          if not isinstance(candidate, dict):
+              raise SystemExit("candidate sidecar root must be an object")
+          ci = candidate.get("ci")
+          if not isinstance(ci, dict):
+              raise SystemExit("candidate CI metadata is missing")
+          if candidate.get("component") != os.environ["COMPONENT"] or candidate.get("repository") != repository:
+              raise SystemExit("candidate component/repository binding does not match dispatch")
+          if candidate.get("source_revision") != run.get("headSha"):
+              raise SystemExit("candidate source revision does not match successful run head")
+          if ci.get("run_id") != run_id or ci.get("run_attempt") != int(attempt) or ci.get("url") != run.get("url"):
+              raise SystemExit("candidate CI metadata does not match exact source run attempt")
+          artifact = candidate.get("artifact")
+          if not isinstance(artifact, dict):
+              raise SystemExit("candidate artifact metadata is missing")
+          artifact_file_name = artifact.get("name")
+          if not isinstance(artifact_file_name, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", artifact_file_name):
+              raise SystemExit("candidate artifact filename is invalid")
+          if sidecar_path.name != artifact_file_name + ".build.json":
+              raise SystemExit("sidecar filename does not match candidate artifact name")
+          binaries = [path for path in download_root.rglob(artifact_file_name) if path.is_file() and not path.is_symlink()]
+          if len(binaries) != 1:
+              raise SystemExit("artifact must contain exactly one binary matching the candidate name")
+          if set(path.name for path in regular_files) != {artifact_file_name, artifact_file_name + ".build.json"}:
+              raise SystemExit("artifact files must be exactly the binary and its .build.json sidecar")
+          binary_path = binaries[0].resolve()
+          if not binary_path.is_relative_to(download_root.resolve()):
+              raise SystemExit("binary path escapes artifact directory")
+          digest = hashlib.sha256(binary_path.read_bytes()).hexdigest()
+          if digest != artifact.get("sha256") or binary_path.stat().st_size != artifact.get("size"):
+              raise SystemExit("downloaded binary does not match candidate SHA-256 and size")
+          accepted_candidate = Path(os.environ["RUNNER_TEMP"]) / "candidate.build.json"
+          shutil.copyfile(sidecar_path, accepted_candidate)
+          accepted_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"candidate_path={accepted_candidate}\n")
+              output.write(f"adopted_at={accepted_at}\n")
+          PY
+      - name: Adopt candidate with catalog compare-and-swap
+        env:
+          CANDIDATE_PATH: ${{ steps.candidate.outputs.candidate_path }}
+          ADOPTED_AT: ${{ steps.candidate.outputs.adopted_at }}
+          EXPECTED_CATALOG_SHA256: ${{ inputs.expected_catalog_sha256 }}
+          ACCEPTANCE_REF: ${{ inputs.acceptance_ref }}
+        run: >-
+          python3 scripts/register_build.py
+          --manifest ecosystem.yaml
+          --candidate "$CANDIDATE_PATH"
+          --expected-catalog-sha256 "$EXPECTED_CATALOG_SHA256"
+          --adopted-at "$ADOPTED_AT"
+          --acceptance-ref "$ACCEPTANCE_REF"
+          --apply
+      - name: Run catalog validation and focused tests
+        run: make check
+      - name: Commit and non-force push to the same branch
+        env:
+          BASE_SHA: ${{ steps.base.outputs.base_sha }}
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          import sys
+          import os
+
+          changed = subprocess.run(
+              ["git", "status", "--porcelain", "--untracked-files=all"],
+              check=True, capture_output=True, text=True,
+          ).stdout.splitlines()
+          paths = {line[3:] for line in changed}
+          if paths - {"ecosystem.yaml"}:
+              raise SystemExit("adoption changed files outside ecosystem.yaml")
+          diff = subprocess.run(
+              ["git", "diff", "--quiet", "--", "ecosystem.yaml"], check=False
+          )
+          if diff.returncode == 0:
+              print("candidate was already adopted; no commit needed")
+              sys.exit(0)
+          if diff.returncode != 1:
+              raise SystemExit("cannot inspect catalog diff")
+          branch = os.environ["TARGET_BRANCH"]
+          remote = subprocess.run(
+              ["git", "ls-remote", "--exit-code", "origin", f"refs/heads/{branch}"],
+              check=True, capture_output=True, text=True,
+          ).stdout.split()[0]
+          if remote != os.environ["BASE_SHA"]:
+              raise SystemExit("branch changed during adoption; compare-and-swap rejected")
+          subprocess.run(["git", "diff", "--check"], check=True)
+          subprocess.run(["git", "add", "--", "ecosystem.yaml"], check=True)
+          subprocess.run(["git", "config", "--local", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "--local", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+          subprocess.run(["git", "commit", "-m", "Go build identity を採用"], check=True)
+          subprocess.run(
+              ["git", "push", "origin", f"HEAD:refs/heads/{branch}"],
+              check=True,
+          )
+          PY

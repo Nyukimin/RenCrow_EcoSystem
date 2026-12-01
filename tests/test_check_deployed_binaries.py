@@ -96,6 +96,34 @@ class GoBinaryDeploymentPinTest(unittest.TestCase):
             self.assertEqual(rows[0]["status"], CHECKER.MATCH)
             self.assertEqual(rows[0]["units"], [])
 
+    def test_binary_without_managed_path_is_not_in_installed_file_inventory(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "ecosystem.yaml"
+            manifest.write_text(json.dumps({
+                "components": {
+                    "board": {
+                        "repository": "Nyukimin/RenCrow_BOARD",
+                        "workspace_path": "./RenCrow_BOARD",
+                        "version": "a" * 40,
+                        "deployment": {"go_binaries": [{
+                            "module": "github.com/Nyukimin/RenCrow_BOARD",
+                            "main_package": "github.com/Nyukimin/RenCrow_BOARD",
+                            "version": "a" * 40,
+                        }]},
+                    }
+                }
+            }), encoding="utf-8")
+            adapter = mock.Mock()
+            adapter.services.return_value = []
+            rows = CHECKER.collect(manifest, root, "rencrow", adapter)
+            self.assertEqual(rows, [])
+            self.assertFalse(CHECKER.has_managed_install_path(
+                json.loads(manifest.read_text(encoding="utf-8"))["components"]["board"],
+                "github.com/Nyukimin/RenCrow_BOARD",
+                "github.com/Nyukimin/RenCrow_BOARD",
+            ))
+
 
 class ExecStartPathTest(unittest.TestCase):
     def test_direct_exec_start_returns_path(self) -> None:
