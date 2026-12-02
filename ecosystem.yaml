@@ -2077,7 +2077,7 @@
     "world": {
       "repository": "Nyukimin/RenCrow_WORLD",
       "workspace_path": "./RenCrow_WORLD",
-      "version": "05f0db2467f43088ea28f07f64ca8d4b701f7a64",
+      "version": "63f49f283e0b2d65c9b15370fb64747f01915721",
       "required": false,
       "distribution": "binary",
       "role": "Planned independent living-state runtime (WORLD kernel); the R04 Mock World read bridge lives in CORE and PORTAL and is not this component",
@@ -2094,7 +2094,7 @@
           {
             "module": "github.com/Nyukimin/RenCrow_WORLD",
             "main_package": "github.com/Nyukimin/RenCrow_WORLD/cmd/rencrow-world",
-            "version": "05f0db2467f43088ea28f07f64ca8d4b701f7a64",
+            "version": "63f49f283e0b2d65c9b15370fb64747f01915721",
             "runtime_identity": {
               "kind": "http_json",
               "urls": [
@@ -2107,15 +2107,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-world",
-                    "sha256": "37906fcb80a53952c6d40c21efb0fbd51cca6fda2d54605292b3dcaf517b9499",
+                    "sha256": "d0124aab1f894bc3775d5e1361533f6b5f7f2de933b243909cecb692c7adcd33",
                     "size": 15983954
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_WORLD:46619679107:1:darwin/arm64:github.com/Nyukimin/RenCrow_WORLD/cmd/rencrow-world",
-                  "built_at": "2026-12-01T09:50:14Z",
+                  "build_id": "gha:Nyukimin/RenCrow_WORLD:46805861589:1:darwin/arm64:github.com/Nyukimin/RenCrow_WORLD/cmd/rencrow-world",
+                  "built_at": "2026-12-02T03:54:04Z",
                   "ci": {
                     "run_attempt": 1,
-                    "run_id": "46619679107",
-                    "url": "https://github.com/Nyukimin/RenCrow_WORLD/actions/runs/46619679107"
+                    "run_id": "46805861589",
+                    "url": "https://github.com/Nyukimin/RenCrow_WORLD/actions/runs/46805861589"
                   },
                   "component": "world",
                   "goarch": "arm64",
@@ -2126,10 +2126,10 @@
                   "repository": "Nyukimin/RenCrow_WORLD",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "05f0db2467f43088ea28f07f64ca8d4b701f7a64"
+                  "source_revision": "63f49f283e0b2d65c9b15370fb64747f01915721"
                 },
-                "adopted_at": "2026-12-01T10:15:09Z",
-                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_WORLD/actions/runs/46619679107 attempt=1; binary hash/size and native --build-info verified"
+                "adopted_at": "2026-12-02T03:57:05Z",
+                "acceptance_ref": "user-authorized release; CI-tests-skipped; https://github.com/Nyukimin/RenCrow_WORLD/actions/runs/46805861589 attempt=1; binary/native identity verified; unchanged production layout and readonly DB-copy ready HTTP200; proof-sha256=c04be2399750da8094693829caa9f8061cc7177d38d17c2ffc8bb2580f9e963f"
               }
             }
           }
