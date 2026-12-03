@@ -580,7 +580,7 @@
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-            "version": "03b15e108d7bf72f5191316de1fe6acd741558a7",
+            "version": "58824f7f8c00ccdcaac9b3ebc6f0d39aa6c9191d",
             "runtime_identity": {
               "kind": "http_json",
               "urls": [
@@ -594,15 +594,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-board",
-                    "sha256": "a39c13e9165304ae8e628cac64a04d7a6f3849195e68cfb87214e363f2106131",
+                    "sha256": "79eea124ac824abf7d99589f2893d7dc671a55e56e5006e00da903cfbc96b3a4",
                     "size": 12320466
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_BOARD:47052542680:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD",
-                  "built_at": "2026-12-03T06:46:15Z",
+                  "build_id": "gha:Nyukimin/RenCrow_BOARD:47103097051:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD",
+                  "built_at": "2026-12-03T12:11:16Z",
                   "ci": {
                     "run_attempt": 1,
-                    "run_id": "47052542680",
-                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47052542680"
+                    "run_id": "47103097051",
+                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47103097051"
                   },
                   "component": "board",
                   "goarch": "arm64",
@@ -613,10 +613,10 @@
                   "repository": "Nyukimin/RenCrow_BOARD",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "03b15e108d7bf72f5191316de1fe6acd741558a7"
+                  "source_revision": "58824f7f8c00ccdcaac9b3ebc6f0d39aa6c9191d"
                 },
-                "adopted_at": "2026-12-03T06:50:30Z",
-                "acceptance_ref": "Parent-confirmed final-source Go vet/build/tests and JS syntax/UI regression; build-only CI run 47052542680 attempt=1; exact binary hash/size and --build-info verified"
+                "adopted_at": "2026-12-03T12:12:37Z",
+                "acceptance_ref": "Parent-confirmed source inspection; build-only CI run 47103097051 attempt=1; exact artifact digest/size and --build-info verified"
               }
             }
           },
