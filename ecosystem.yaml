@@ -241,7 +241,7 @@
     "portal": {
       "repository": "Nyukimin/RenCrow_PORTAL",
       "workspace_path": "./RenCrow_PORTAL",
-      "version": "6ffb1b09745d5bea2a95bf54cf6f5f44cc2354d1",
+      "version": "1d52fd4f986c0e744eca3f9c4dd3281fe756f16a",
       "required": false,
       "distribution": "binary",
       "role": "Web interaction profile for Chat and IdleChat through the allowlisted CORE Public API",
@@ -251,7 +251,7 @@
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
             "installed_path": "%h/.local/bin/rencrow-portal",
-            "version": "6ffb1b09745d5bea2a95bf54cf6f5f44cc2354d1",
+            "version": "1d52fd4f986c0e744eca3f9c4dd3281fe756f16a",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18791/health/live?include_build=1",
@@ -262,15 +262,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-portal-darwin-arm64",
-                    "sha256": "7381658d8e4787a119b2a175b91925e8a801a2e27b32517f8e6eff5bff4e61b5",
+                    "sha256": "ad733e1b7741de60df2f9b52b01192bf8909085871e0fbf24b175ee9c803d0b8",
                     "size": 96430354
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_PORTAL:46622456669:1:darwin/arm64:github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
-                  "built_at": "2026-12-01T10:02:22.628922Z",
+                  "build_id": "gha:Nyukimin/RenCrow_PORTAL:47063397325:1:darwin/arm64:github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
+                  "built_at": "2026-12-03T08:06:49.715801Z",
                   "ci": {
                     "run_attempt": 1,
-                    "run_id": "46622456669",
-                    "url": "https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/46622456669"
+                    "run_id": "47063397325",
+                    "url": "https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/47063397325"
                   },
                   "component": "portal",
                   "goarch": "arm64",
@@ -281,10 +281,10 @@
                   "repository": "Nyukimin/RenCrow_PORTAL",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "6ffb1b09745d5bea2a95bf54cf6f5f44cc2354d1"
+                  "source_revision": "1d52fd4f986c0e744eca3f9c4dd3281fe756f16a"
                 },
-                "adopted_at": "2026-12-01T10:15:09Z",
-                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/46622456669 attempt=1; binary hash/size and native --build-info verified"
+                "adopted_at": "2026-12-03T08:10:25Z",
+                "acceptance_ref": "Go and JS regression tests, live-data HOUSE and LIVING browser checks, heartbeat outage and recovery. https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/47063397325"
               }
             }
           },

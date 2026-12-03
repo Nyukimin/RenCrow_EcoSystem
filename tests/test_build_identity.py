@@ -121,8 +121,6 @@ class BuildIdentityCatalogTest(unittest.TestCase):
         validate_ecosystem.validate_manifest(saved)
 
     def test_same_build_retry_preserves_original_acceptance(self) -> None:
-        self.binary["version"] = self.revision
-        self._write_manifest(self.manifest)
         first = self._register(apply=True)
         first_manifest_hash = self._manifest_hash()
         retry = self._register(
@@ -137,8 +135,6 @@ class BuildIdentityCatalogTest(unittest.TestCase):
         self.assertEqual(self._manifest_hash(), first_manifest_hash)
 
     def test_same_build_id_with_different_candidate_content_is_rejected(self) -> None:
-        self.binary["version"] = self.revision
-        self._write_manifest(self.manifest)
         self._register(apply=True)
         changed = copy.deepcopy(self.candidate)
         changed["artifact"]["sha256"] = "c" * 64
