@@ -241,7 +241,7 @@
     "portal": {
       "repository": "Nyukimin/RenCrow_PORTAL",
       "workspace_path": "./RenCrow_PORTAL",
-      "version": "2c6705b12aac0aa012deb09a8a3054e59fa0c238",
+      "version": "a366a3523c13d8df704a3d1cb31a0a5c70f093c2",
       "required": false,
       "distribution": "binary",
       "role": "Web interaction profile for Chat and IdleChat through the allowlisted CORE Public API",
@@ -251,7 +251,7 @@
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
             "installed_path": "%h/.local/bin/rencrow-portal",
-            "version": "2c6705b12aac0aa012deb09a8a3054e59fa0c238",
+            "version": "a366a3523c13d8df704a3d1cb31a0a5c70f093c2",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18791/health/live?include_build=1",
@@ -262,15 +262,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-portal-darwin-arm64",
-                    "sha256": "3d566712cef882ee510867a90e511140e95d99e42836b5e1d556dac8f061af2e",
+                    "sha256": "5997022d29b1e4b39619a4da8399d4c82c72ec71ac4d0b0a3f8433a95ee3ec9d",
                     "size": 96430354
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_PORTAL:47068408945:1:darwin/arm64:github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
-                  "built_at": "2026-12-03T08:40:21.885312Z",
+                  "build_id": "gha:Nyukimin/RenCrow_PORTAL:47070113145:1:darwin/arm64:github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
+                  "built_at": "2026-12-03T08:56:36.283072Z",
                   "ci": {
                     "run_attempt": 1,
-                    "run_id": "47068408945",
-                    "url": "https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/47068408945"
+                    "run_id": "47070113145",
+                    "url": "https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/47070113145"
                   },
                   "component": "portal",
                   "goarch": "arm64",
@@ -281,10 +281,10 @@
                   "repository": "Nyukimin/RenCrow_PORTAL",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "2c6705b12aac0aa012deb09a8a3054e59fa0c238"
+                  "source_revision": "a366a3523c13d8df704a3d1cb31a0a5c70f093c2"
                 },
-                "adopted_at": "2026-12-03T08:44:31Z",
-                "acceptance_ref": "Go and JS regressions; eight concurrent readers, occupied seats and task transitions; live-data HOUSE and LIVING reading poses. https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/47068408945"
+                "adopted_at": "2026-12-03T09:01:54Z",
+                "acceptance_ref": "Go and HOUSE regressions; exact 163 second-floor model nodes identified, rendered house and resident visibility checked. https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/47070113145"
               }
             }
           },
