@@ -224,7 +224,7 @@ class BuildIdentityCatalogTest(unittest.TestCase):
             "build_path": "build",
             "auth_file": "%h/.rencrow/owner/read.token",
             "request_host": "projection.local:18804",
-            "ca_file": "/etc/ssl/certs/owner-ca.pem",
+            "ca_file": str(self.root / "owner-ca.pem"),
         }
         validate_ecosystem.validate_manifest(candidate)
         binary["runtime_identity"]["auth_env"] = "OWNER_READ_TOKEN"

@@ -418,7 +418,9 @@ class RuntimeBuildCheckTest(unittest.TestCase):
             )
 
     def test_missing_auth_file_is_unknown_without_network_fetch(self) -> None:
-        self.binary["runtime_identity"]["auth_file"] = "/missing/rencrow/credential"
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.binary["runtime_identity"]["auth_file"] = str(Path(directory.name) / "missing.token")
         calls: list[str] = []
         result = check_runtime_builds.check_manifest(
             self.manifest,
@@ -504,7 +506,7 @@ class RuntimeBuildCheckTest(unittest.TestCase):
                 self.loaded_cas.append(cafile)
 
         context = TLSContext()
-        ca_path = "/synthetic/fixture-ca.pem"
+        ca_path = str(REPOSITORY_ROOT / "fixture-ca.pem")
         with mock.patch.object(
             check_runtime_builds.ssl, "create_default_context", return_value=context
         ) as create_context:
