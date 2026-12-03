@@ -580,7 +580,7 @@
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-            "version": "8925db0b7fe0f39e7ed41dc7bbf7a0d04e714864",
+            "version": "03b15e108d7bf72f5191316de1fe6acd741558a7",
             "runtime_identity": {
               "kind": "http_json",
               "urls": [
@@ -594,15 +594,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-board",
-                    "sha256": "3c3a62ba4fdacd5bf5a666f6d994905a21369fc587464a3dee357b64be09ac1d",
+                    "sha256": "a39c13e9165304ae8e628cac64a04d7a6f3849195e68cfb87214e363f2106131",
                     "size": 12320466
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_BOARD:46619687316:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD",
-                  "built_at": "2026-12-01T09:52:43Z",
+                  "build_id": "gha:Nyukimin/RenCrow_BOARD:47052542680:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD",
+                  "built_at": "2026-12-03T06:46:15Z",
                   "ci": {
                     "run_attempt": 1,
-                    "run_id": "46619687316",
-                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/46619687316"
+                    "run_id": "47052542680",
+                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47052542680"
                   },
                   "component": "board",
                   "goarch": "arm64",
@@ -613,10 +613,10 @@
                   "repository": "Nyukimin/RenCrow_BOARD",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "8925db0b7fe0f39e7ed41dc7bbf7a0d04e714864"
+                  "source_revision": "03b15e108d7bf72f5191316de1fe6acd741558a7"
                 },
-                "adopted_at": "2026-12-01T10:15:09Z",
-                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/46619687316 attempt=1; binary hash/size and native --build-info verified"
+                "adopted_at": "2026-12-03T06:50:30Z",
+                "acceptance_ref": "Parent-confirmed final-source Go vet/build/tests and JS syntax/UI regression; build-only CI run 47052542680 attempt=1; exact binary hash/size and --build-info verified"
               }
             }
           },
