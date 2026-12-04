@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "f669d67ec4aac4d4855657144b12d1cb1a5c5bd0",
+            "version": "7a466471d6816edcdf8a7a6a4967757de2069c2c",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18790/health/live?include_build=1",
@@ -30,15 +30,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-darwin-arm64",
-                    "sha256": "b59d303ac4f0807779790b756b782a3cb8f8069b3493fb975e3356945bf6d730",
-                    "size": 153818722
+                    "sha256": "b6b1b4c427dedac500e8564a6ef8581e41b2b2698c7602c029de41435da86fda",
+                    "size": 153836642
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_CORE:47053183263:1:darwin/arm64:github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
-                  "built_at": "2026-12-03T06:51:50.400995Z",
+                  "build_id": "gha:Nyukimin/RenCrow_CORE:47237727031:1:darwin/arm64:github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
+                  "built_at": "2026-12-04T00:40:07.950801Z",
                   "ci": {
                     "run_attempt": 1,
-                    "run_id": "47053183263",
-                    "url": "https://github.com/Nyukimin/RenCrow_CORE/actions/runs/47053183263"
+                    "run_id": "47237727031",
+                    "url": "https://github.com/Nyukimin/RenCrow_CORE/actions/runs/47237727031"
                   },
                   "component": "core",
                   "goarch": "arm64",
@@ -49,11 +49,11 @@
                   "repository": "Nyukimin/RenCrow_CORE",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "f669d67ec4aac4d4855657144b12d1cb1a5c5bd0",
-                  "version": "public-docs-20260715-v2-1019-gf669d67e"
+                  "source_revision": "7a466471d6816edcdf8a7a6a4967757de2069c2c",
+                  "version": "public-docs-20260715-v2-1020-g7a466471"
                 },
-                "adopted_at": "2026-12-03T06:56:53Z",
-                "acceptance_ref": "CI tests explicitly skipped; build only https://github.com/Nyukimin/RenCrow_CORE/actions/runs/47053183263"
+                "adopted_at": "2026-12-04T00:45:04Z",
+                "acceptance_ref": "CI tests explicitly skipped; build only https://github.com/Nyukimin/RenCrow_CORE/actions/runs/47237727031"
               }
             }
           },
