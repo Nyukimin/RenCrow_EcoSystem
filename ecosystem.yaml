@@ -580,7 +580,7 @@
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-            "version": "fcc6affca84d39af960bd2c8a2efc63b6990cc29",
+            "version": "6700442359a40a86927a3e4479a2a21e2d11b103",
             "runtime_identity": {
               "kind": "http_json",
               "urls": [
@@ -594,15 +594,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-board",
-                    "sha256": "ccd80f8a86d7675a0809a669923f355db518487dad8528bcc7e40569c3e9c967",
+                    "sha256": "8da8b0f7c487c1e6565d40d9301eb4215ebcaaccfa59efc6d2e333390978ae2a",
                     "size": 12320610
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_BOARD:47257227280:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD",
-                  "built_at": "2026-12-04T03:11:15Z",
+                  "build_id": "gha:Nyukimin/RenCrow_BOARD:47258004152:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD",
+                  "built_at": "2026-12-04T03:17:23Z",
                   "ci": {
                     "run_attempt": 1,
-                    "run_id": "47257227280",
-                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47257227280"
+                    "run_id": "47258004152",
+                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47258004152"
                   },
                   "component": "board",
                   "goarch": "arm64",
@@ -613,10 +613,10 @@
                   "repository": "Nyukimin/RenCrow_BOARD",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "fcc6affca84d39af960bd2c8a2efc63b6990cc29"
+                  "source_revision": "6700442359a40a86927a3e4479a2a21e2d11b103"
                 },
-                "adopted_at": "2026-12-04T03:12:51Z",
-                "acceptance_ref": "Local task UI regression checks; build only https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47257227280"
+                "adopted_at": "2026-12-04T03:17:45Z",
+                "acceptance_ref": "Local task UI regression checks; build only https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47258004152"
               }
             }
           },
