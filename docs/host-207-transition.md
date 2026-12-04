@@ -21,6 +21,20 @@ Artifactの受入を置き換えない。host固有の設定、認証情報、DB
 | runtime Workspace | host 207の`<HOME>/.rencrow/workspace`を現行正本とする |
 | COREの稼働データ | host 207の明示設定先`<HOME>/RenCrowData/db/core`。旧HDDは変更せず保持 |
 
+### 207号機の定期ジョブ（2026-12-04更新）
+
+COREの日課として、ミドリが歌詞収集（5分ごと）、ミオがログ整理（1時間ごと）、
+クロがComfyUI保守（毎日04:10、日本時間）のCLIを実行する。対応するsystem
+LaunchDaemonのタイマーは3件とも無効化して登録を解除した。再配備時もこの状態を維持する。
+
+ユーザーの `~/Library/LaunchAgents/` からは次の3定義を削除した。復元対象からも除く。
+
+- `com.rencrow.fxembed-daily.plist`（FxEmbedの取得確認、廃止）
+- `com.rencrow.lyrics-collector.plist`（歌詞収集の旧タイマー）
+- `com.rencrow.log-rotate-guard.plist`（ログ整理の旧タイマー）
+
+## 移設時の構成
+
 2026-10-25の移設時は、206をRX6800 LLM、205をStrataとし、それ以外のRenCrow applicationは
 207へ集約しました。205は2026-11-04にBasaltへ切り替え、現在の受入範囲は[Runtime layers](runtime-layers.md#rencrow_llm)に記録しています。206／205には各computeのRuntime、必要なGPU監視・起動管理を残します。
 207のCORE、PORTAL、移設したapplicationと追加の接続tunnelなど21 jobは、
