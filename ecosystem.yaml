@@ -9,7 +9,7 @@
     "core": {
       "repository": "Nyukimin/RenCrow_CORE",
       "workspace_path": "./RenCrow_CORE",
-      "version": "e5b75d83412895f28f7e717cb6671796063e99e5",
+      "version": "752c48d3463d02ce7a092351a277c14da9cc01d1",
       "required": true,
       "distribution": "binary",
       "role": "Runtime and source of truth for shared Viewer, Agent, Chat, IdleChat, Task, Persona, Memory, synchronous policy decisions, route, adapter, and user-facing behavior",
@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "e5b75d83412895f28f7e717cb6671796063e99e5",
+            "version": "752c48d3463d02ce7a092351a277c14da9cc01d1",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18790/health/live?include_build=1",
@@ -30,11 +30,11 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-darwin-arm64",
-                    "sha256": "86840db632ea09e03ba7ca0c4e5437f9ab64825986e88d0f982c36bf093ff278",
-                    "size": 156314114
+                    "sha256": "562585cfe702bfc22bf7bba5203204b54f87eb61fc6e9f4a3c9c4d0c5433247c",
+                    "size": 157043106
                   },
-                  "build_id": "local:d664511650f740c9b88f225a968235e4",
-                  "built_at": "2026-12-05T14:58:01Z",
+                  "build_id": "local:ff8551286d524f9ab127afa29928d965",
+                  "built_at": "2026-12-05T15:08:24Z",
                   "ci": {
                     "run_attempt": null,
                     "run_id": null,
@@ -49,11 +49,11 @@
                   "repository": "Nyukimin/RenCrow_CORE",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "e5b75d83412895f28f7e717cb6671796063e99e5",
-                  "version": "public-docs-20260715-v2-1040-ge5b75d83"
+                  "source_revision": "752c48d3463d02ce7a092351a277c14da9cc01d1",
+                  "version": "public-docs-20260715-v2-1043-g752c48d3"
                 },
-                "adopted_at": "2026-12-05T14:58:07Z",
-                "acceptance_ref": "Requested Ren topic verified by the native eight-actor meeting integration test on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_CORE/commit/e5b75d83412895f28f7e717cb6671796063e99e5"
+                "adopted_at": "2026-12-05T15:09:04Z",
+                "acceptance_ref": "Aozora whole-book reading and reader-attributed recall by Mio and unread Shiro verified across private sessions on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_CORE/commit/752c48d3463d02ce7a092351a277c14da9cc01d1"
               }
             }
           },
