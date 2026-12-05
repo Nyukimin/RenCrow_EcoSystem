@@ -9,7 +9,7 @@
     "core": {
       "repository": "Nyukimin/RenCrow_CORE",
       "workspace_path": "./RenCrow_CORE",
-      "version": "53c552304f1856b9673b46fce80556c10b658285",
+      "version": "e5b75d83412895f28f7e717cb6671796063e99e5",
       "required": true,
       "distribution": "binary",
       "role": "Runtime and source of truth for shared Viewer, Agent, Chat, IdleChat, Task, Persona, Memory, synchronous policy decisions, route, adapter, and user-facing behavior",
@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "53c552304f1856b9673b46fce80556c10b658285",
+            "version": "e5b75d83412895f28f7e717cb6671796063e99e5",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18790/health/live?include_build=1",
@@ -30,11 +30,11 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-darwin-arm64",
-                    "sha256": "8f928fbdda244ce5291f6fffa5cd1c26c065d6b03f2abf15df1bbdecfc03d133",
-                    "size": 156330626
+                    "sha256": "86840db632ea09e03ba7ca0c4e5437f9ab64825986e88d0f982c36bf093ff278",
+                    "size": 156314114
                   },
-                  "build_id": "local:edf422feabf542dda17a481c3c637012",
-                  "built_at": "2026-12-05T14:15:47Z",
+                  "build_id": "local:d664511650f740c9b88f225a968235e4",
+                  "built_at": "2026-12-05T14:58:01Z",
                   "ci": {
                     "run_attempt": null,
                     "run_id": null,
@@ -49,11 +49,11 @@
                   "repository": "Nyukimin/RenCrow_CORE",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "53c552304f1856b9673b46fce80556c10b658285",
-                  "version": "public-docs-20260715-v2-1039-g53c55230"
+                  "source_revision": "e5b75d83412895f28f7e717cb6671796063e99e5",
+                  "version": "public-docs-20260715-v2-1040-ge5b75d83"
                 },
-                "adopted_at": "2026-12-05T14:15:53Z",
-                "acceptance_ref": "Undisclosed concern replay and native eight-actor meeting regression on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_CORE/commit/53c552304f1856b9673b46fce80556c10b658285"
+                "adopted_at": "2026-12-05T14:58:07Z",
+                "acceptance_ref": "Requested Ren topic verified by the native eight-actor meeting integration test on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_CORE/commit/e5b75d83412895f28f7e717cb6671796063e99e5"
               }
             }
           },
