@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "f3c023e725d4b6b6b63bec80aed644a7c914d2bb",
+            "version": "5d1d91c43ad1a4ace13a605899c375caca34f0c8",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18790/health/live?include_build=1",
@@ -30,11 +30,11 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-darwin-arm64",
-                    "sha256": "86c04ae220b9bef1504449e281d84ccada3560b9764f67b80d0e7750991b45df",
-                    "size": 157675554
+                    "sha256": "354853fcab3d1e1ca951ff6af24838e757c466fa4a1fd2942a2b565b78a0b793",
+                    "size": 157692402
                   },
-                  "build_id": "local:7207e58c9e2f4879b49d52ecb1607076",
-                  "built_at": "2026-12-06T07:31:29Z",
+                  "build_id": "local:c9bdbc73af434870b4533f5786dabd7a",
+                  "built_at": "2026-12-06T07:41:47Z",
                   "ci": {
                     "run_attempt": null,
                     "run_id": null,
@@ -49,11 +49,11 @@
                   "repository": "Nyukimin/RenCrow_CORE",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "f3c023e725d4b6b6b63bec80aed644a7c914d2bb",
-                  "version": "public-docs-20260715-v2-1100-gf3c023e7"
+                  "source_revision": "5d1d91c43ad1a4ace13a605899c375caca34f0c8",
+                  "version": "public-docs-20260715-v2-1101-g5d1d91c4"
                 },
-                "adopted_at": "2026-12-06T07:31:35Z",
-                "acceptance_ref": "Research alternate discovery and citation regression tests on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_CORE/commit/f3c023e725d4b6b6b63bec80aed644a7c914d2bb"
+                "adopted_at": "2026-12-06T07:41:54Z",
+                "acceptance_ref": "Research alternate discovery and citation regression tests on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_CORE/commit/5d1d91c43ad1a4ace13a605899c375caca34f0c8"
               }
             }
           },
