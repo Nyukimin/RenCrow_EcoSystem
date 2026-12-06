@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "2019a6a9b65f982d1ae5c85b8e36817af1f65378",
+            "version": "183edb21e1030009d8b2bbb58141627376cba479",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18790/health/live?include_build=1",
@@ -30,11 +30,11 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-darwin-arm64",
-                    "sha256": "18f3198cae8891db8e65c147df95420628f55f588fbda0294c120d4917846813",
-                    "size": 157905810
+                    "sha256": "b566a64475b98199e9a80a19a3d1da32d5ccb44b3f7e61d13f7f0ba8f229b5ed",
+                    "size": 158011650
                   },
-                  "build_id": "local:9f1c7627eaaf4f3fa1ad01eb4a645669",
-                  "built_at": "2026-12-06T14:32:08Z",
+                  "build_id": "local:5686d044fca64456bb691fbcc41f9de4",
+                  "built_at": "2026-12-06T14:52:50Z",
                   "ci": {
                     "run_attempt": null,
                     "run_id": null,
@@ -49,11 +49,11 @@
                   "repository": "Nyukimin/RenCrow_CORE",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "2019a6a9b65f982d1ae5c85b8e36817af1f65378",
-                  "version": "public-docs-20260715-v2-1108-g2019a6a9"
+                  "source_revision": "183edb21e1030009d8b2bbb58141627376cba479",
+                  "version": "public-docs-20260715-v2-1110-g183edb21"
                 },
-                "adopted_at": "2026-12-06T14:32:53Z",
-                "acceptance_ref": "Opt-in Google Custom Search Research provider and quota guard tested on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_CORE/commit/2019a6a9b65f982d1ae5c85b8e36817af1f65378"
+                "adopted_at": "2026-12-06T23:48:18Z",
+                "acceptance_ref": "Research follow-up from acquired source clues and issue-level evidence verification. Deterministic Mio and Research acceptance tests on 207. Source https://github.com/Nyukimin/RenCrow_CORE/commit/183edb21e1030009d8b2bbb58141627376cba479"
               }
             }
           },
