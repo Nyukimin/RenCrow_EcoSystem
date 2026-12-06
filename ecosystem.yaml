@@ -580,7 +580,7 @@
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-            "version": "6700442359a40a86927a3e4479a2a21e2d11b103",
+            "version": "84a8d5c66919c748719a6b8ad38bda7e01f917b2",
             "runtime_identity": {
               "kind": "http_json",
               "urls": [
@@ -594,15 +594,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-board",
-                    "sha256": "8da8b0f7c487c1e6565d40d9301eb4215ebcaaccfa59efc6d2e333390978ae2a",
-                    "size": 12320610
+                    "sha256": "c6242f7b34451519706ff6335813589c324acb83de0bb31eed5c7be879710a10",
+                    "size": 14854802
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_BOARD:47258004152:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD",
-                  "built_at": "2026-12-04T03:17:23Z",
+                  "build_id": "gha:Nyukimin/RenCrow_BOARD:47591682306:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD",
+                  "built_at": "2026-12-06T01:10:49Z",
                   "ci": {
                     "run_attempt": 1,
-                    "run_id": "47258004152",
-                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47258004152"
+                    "run_id": "47591682306",
+                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47591682306"
                   },
                   "component": "board",
                   "goarch": "arm64",
@@ -613,10 +613,10 @@
                   "repository": "Nyukimin/RenCrow_BOARD",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "6700442359a40a86927a3e4479a2a21e2d11b103"
+                  "source_revision": "84a8d5c66919c748719a6b8ad38bda7e01f917b2"
                 },
-                "adopted_at": "2026-12-04T03:17:45Z",
-                "acceptance_ref": "Local task UI regression checks; build only https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47258004152"
+                "adopted_at": "2026-12-06T01:16:43Z",
+                "acceptance_ref": "Local focused Go tests and vet passed; full CI tests explicitly skipped by build-only dispatch: https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47591682306"
               }
             }
           },
