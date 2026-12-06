@@ -677,7 +677,7 @@
             "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
             "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm",
             "installed_path": "%h/.local/bin/rencrow-llm",
-            "version": "6a2d31013f54d55075b340083c9d9bb2508a07cd",
+            "version": "f3f62c6568e8cc698e14b11ecfcdf80423bc41e6",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:8090/health/live?include_build=1",
@@ -688,15 +688,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-llm-darwin-arm64",
-                    "sha256": "b89123f65a24d80491c1b8cbaa3b862702dd04ce9cd6df145b0396a94b61e65d",
-                    "size": 11505634
+                    "sha256": "07d1986d12d929b552e846c2889c89fb0653def0425591bdc511e151c09d4632",
+                    "size": 11907762
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_LLM:46661336166:1:darwin/arm64:github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm",
-                  "built_at": "2026-12-01T13:54:34.669093Z",
+                  "build_id": "local:4874a05bb9bf483d8622fe6632c31cfc",
+                  "built_at": "2026-12-06T12:32:54Z",
                   "ci": {
-                    "run_attempt": 1,
-                    "run_id": "46661336166",
-                    "url": "https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46661336166"
+                    "run_attempt": null,
+                    "run_id": null,
+                    "url": null
                   },
                   "component": "llm",
                   "goarch": "arm64",
@@ -707,10 +707,10 @@
                   "repository": "Nyukimin/RenCrow_LLM",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "6a2d31013f54d55075b340083c9d9bb2508a07cd"
+                  "source_revision": "f3f62c6568e8cc698e14b11ecfcdf80423bc41e6"
                 },
-                "adopted_at": "2026-12-01T14:00:47.547117Z",
-                "acceptance_ref": "user-request-2026-12-01:CI-tests-skipped; exact successful build https://github.com/Nyukimin/RenCrow_LLM/actions/runs/46661336166 attempt=1; native identity MATCH; active Gateway and Node configs validated with exact CI artifacts; scoped local static/behavior checks passed"
+                "adopted_at": "2026-12-06T12:32:55Z",
+                "acceptance_ref": "Kuro resident CLI transport and request cancellation. Source https://github.com/Nyukimin/RenCrow_LLM/commit/f3f62c6568e8cc698e14b11ecfcdf80423bc41e6"
               }
             }
           },
