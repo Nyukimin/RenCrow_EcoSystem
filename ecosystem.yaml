@@ -251,7 +251,7 @@
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
             "installed_path": "%h/.local/bin/rencrow-portal",
-            "version": "a249e01db50ac576446805a84ee40ec78c4b4a7f",
+            "version": "381d1ec9f71097dbf7d4d2d5c756035c00b90300",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18791/health/live?include_build=1",
@@ -262,15 +262,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-portal-darwin-arm64",
-                    "sha256": "813d61d143e1474a1d4a969e29130a88e6518650b9066ab7d2af6077ab7aecf9",
-                    "size": 96852514
+                    "sha256": "b5ac7e4c5de93548f4526ca422248ad8723941a790fd7a8b184f57d38778834b",
+                    "size": 96515250
                   },
-                  "build_id": "local:708457b8eb6449c7bf7c9d29bfe487e2",
-                  "built_at": "2026-12-06T00:53:17Z",
+                  "build_id": "gha:Nyukimin/RenCrow_PORTAL:47592007066:1:darwin/arm64:github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
+                  "built_at": "2026-12-06T01:14:35.852943Z",
                   "ci": {
-                    "run_attempt": null,
-                    "run_id": null,
-                    "url": null
+                    "run_attempt": 1,
+                    "run_id": "47592007066",
+                    "url": "https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/47592007066"
                   },
                   "component": "portal",
                   "goarch": "arm64",
@@ -281,10 +281,10 @@
                   "repository": "Nyukimin/RenCrow_PORTAL",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "a249e01db50ac576446805a84ee40ec78c4b4a7f"
+                  "source_revision": "381d1ec9f71097dbf7d4d2d5c756035c00b90300"
                 },
-                "adopted_at": "2026-12-06T00:53:18Z",
-                "acceptance_ref": "Mobile room loading indicator, completion, failure and reduced motion verified. Source https://github.com/Nyukimin/RenCrow_PORTAL/commit/a249e01db50ac576446805a84ee40ec78c4b4a7f"
+                "adopted_at": "2026-12-06T01:40:09Z",
+                "acceptance_ref": "Explicit build-only darwin-arm64 dispatch (CI tests skipped); focused Go relay and JavaScript overhead tests passed locally. CI https://github.com/Nyukimin/RenCrow_PORTAL/actions/runs/47592007066. Source https://github.com/Nyukimin/RenCrow_PORTAL/commit/381d1ec9f71097dbf7d4d2d5c756035c00b90300"
               }
             }
           },
