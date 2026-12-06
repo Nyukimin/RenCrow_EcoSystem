@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "752c48d3463d02ce7a092351a277c14da9cc01d1",
+            "version": "f44cb02d2890e208e6518e2cc77114523f5533e5",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18790/health/live?include_build=1",
@@ -30,15 +30,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-darwin-arm64",
-                    "sha256": "562585cfe702bfc22bf7bba5203204b54f87eb61fc6e9f4a3c9c4d0c5433247c",
-                    "size": 157043106
+                    "sha256": "660fa8ac71eba18201264f8881bfa45e5c6d078dbee2f81ec58a9fb7ff02e216",
+                    "size": 154862834
                   },
-                  "build_id": "local:ff8551286d524f9ab127afa29928d965",
-                  "built_at": "2026-12-05T15:08:24Z",
+                  "build_id": "gha:Nyukimin/RenCrow_CORE:47592737910:1:darwin/arm64:github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
+                  "built_at": "2026-12-06T01:23:04.300894Z",
                   "ci": {
-                    "run_attempt": null,
-                    "run_id": null,
-                    "url": null
+                    "run_attempt": 1,
+                    "run_id": "47592737910",
+                    "url": "https://github.com/Nyukimin/RenCrow_CORE/actions/runs/47592737910"
                   },
                   "component": "core",
                   "goarch": "arm64",
@@ -49,11 +49,11 @@
                   "repository": "Nyukimin/RenCrow_CORE",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "752c48d3463d02ce7a092351a277c14da9cc01d1",
-                  "version": "public-docs-20260715-v2-1043-g752c48d3"
+                  "source_revision": "f44cb02d2890e208e6518e2cc77114523f5533e5",
+                  "version": "public-docs-20260715-v2-1044-gf44cb02d"
                 },
-                "adopted_at": "2026-12-05T15:09:04Z",
-                "acceptance_ref": "Aozora whole-book reading and reader-attributed recall by Mio and unread Shiro verified across private sessions on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_CORE/commit/752c48d3463d02ce7a092351a277c14da9cc01d1"
+                "adopted_at": "2026-12-06T01:43:46Z",
+                "acceptance_ref": "Canonical system-job labels and WORLD desk targets verified. Source https://github.com/Nyukimin/RenCrow_CORE/commit/f44cb02d2890e208e6518e2cc77114523f5533e5"
               }
             }
           },
