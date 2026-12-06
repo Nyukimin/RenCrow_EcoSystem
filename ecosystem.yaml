@@ -251,7 +251,7 @@
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
             "installed_path": "%h/.local/bin/rencrow-portal",
-            "version": "844eacdb5a021c53383ed0791fb3d9bf573d8ba7",
+            "version": "b3bfc327542bf61bbb49409c5a3a9b099e4be56a",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18791/health/live?include_build=1",
@@ -262,11 +262,11 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-portal-darwin-arm64",
-                    "sha256": "99af05eef550e444189aa37c948e71f3ff398d43a17d70a9c051d53fe9ccbe52",
+                    "sha256": "50bb790a099f2436a7b39638a9d78bbcee0cee14efbd38f3d0017f5635f9d587",
                     "size": 96868962
                   },
-                  "build_id": "local:81ecc5d039444b8cba7cc7b3c06bd2c2",
-                  "built_at": "2026-12-06T01:31:58Z",
+                  "build_id": "local:a5126bfecabc47bc87b20e70464fd351",
+                  "built_at": "2026-12-06T02:28:00Z",
                   "ci": {
                     "run_attempt": null,
                     "run_id": null,
@@ -281,10 +281,10 @@
                   "repository": "Nyukimin/RenCrow_PORTAL",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "844eacdb5a021c53383ed0791fb3d9bf573d8ba7"
+                  "source_revision": "b3bfc327542bf61bbb49409c5a3a9b099e4be56a"
                 },
-                "adopted_at": "2026-12-06T02:11:49Z",
-                "acceptance_ref": "Sofa meeting gather and LIVING projection package tests on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_PORTAL/commit/844eacdb5a021c53383ed0791fb3d9bf573d8ba7"
+                "adopted_at": "2026-12-06T02:28:03Z",
+                "acceptance_ref": "LIVING meeting bubble label and portal rendering checks on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_PORTAL/commit/b3bfc327542bf61bbb49409c5a3a9b099e4be56a"
               }
             }
           },
