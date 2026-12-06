@@ -251,7 +251,7 @@
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
             "installed_path": "%h/.local/bin/rencrow-portal",
-            "version": "12f265d99d53e767cfb0c10e5e5118f39b9b4b52",
+            "version": "d6ca9be8ec967a402abb29dcaea0dc651a4b864d",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18791/health/live?include_build=1",
@@ -262,11 +262,11 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-portal-darwin-arm64",
-                    "sha256": "8396dfad674f9f40a9775d8e15cc2f1d7e94104ed65d9c94f7e332c91c0509cd",
+                    "sha256": "95bcb4f8013d95c057117419a73e7e0f0a795600b7f4ea2000d217f22a9a708a",
                     "size": 96868962
                   },
-                  "build_id": "local:73462edf230341d7ac52a20001ffabee",
-                  "built_at": "2026-12-06T03:05:40Z",
+                  "build_id": "local:9797783c1a304460b4d53c8ba3e1e60f",
+                  "built_at": "2026-12-06T03:17:13Z",
                   "ci": {
                     "run_attempt": null,
                     "run_id": null,
@@ -281,10 +281,10 @@
                   "repository": "Nyukimin/RenCrow_PORTAL",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "12f265d99d53e767cfb0c10e5e5118f39b9b4b52"
+                  "source_revision": "d6ca9be8ec967a402abb29dcaea0dc651a4b864d"
                 },
-                "adopted_at": "2026-12-06T03:05:44Z",
-                "acceptance_ref": "Book discussion recovery and LIVING meeting bubble regression tests on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_PORTAL/commit/12f265d99d53e767cfb0c10e5e5118f39b9b4b52"
+                "adopted_at": "2026-12-06T03:17:16Z",
+                "acceptance_ref": "LIVING last observed meeting seats and heartbeat refresh recovery verified on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_PORTAL/commit/d6ca9be8ec967a402abb29dcaea0dc651a4b864d"
               }
             }
           },
