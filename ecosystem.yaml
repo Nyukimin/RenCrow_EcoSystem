@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "bc92b5a196910f81d709deb9ff53724be5f9858c",
+            "version": "604bf4be75682036fee2892eaab4b91de3b259db",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18790/health/live?include_build=1",
@@ -30,15 +30,15 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-darwin-arm64",
-                    "sha256": "302e9d4967ea9a68d23f24d7e1632d70ccb24206592f6fbfa951eb7dc28ffaa0",
-                    "size": 157247138
+                    "sha256": "6dc6a7023cc430a974a20e2e7604bd95a5a15678d8af6de88ea349c02d02ad24",
+                    "size": 155102866
                   },
-                  "build_id": "local:f2f276c2c1b44d89a70480855e96fab3",
-                  "built_at": "2026-12-06T02:10:52Z",
+                  "build_id": "gha:Nyukimin/RenCrow_CORE:47599541244:1:darwin/arm64:github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
+                  "built_at": "2026-12-06T02:42:41.71496Z",
                   "ci": {
-                    "run_attempt": null,
-                    "run_id": null,
-                    "url": null
+                    "run_attempt": 1,
+                    "run_id": "47599541244",
+                    "url": "https://github.com/Nyukimin/RenCrow_CORE/actions/runs/47599541244"
                   },
                   "component": "core",
                   "goarch": "arm64",
@@ -49,11 +49,11 @@
                   "repository": "Nyukimin/RenCrow_CORE",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "bc92b5a196910f81d709deb9ff53724be5f9858c",
-                  "version": "public-docs-20260715-v2-1059-gbc92b5a1"
+                  "source_revision": "604bf4be75682036fee2892eaab4b91de3b259db",
+                  "version": "public-docs-20260715-v2-1061-g604bf4be"
                 },
-                "adopted_at": "2026-12-06T02:11:49Z",
-                "acceptance_ref": "Sofa meeting gather and LIVING projection package tests on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_CORE/commit/bc92b5a196910f81d709deb9ff53724be5f9858c"
+                "adopted_at": "2026-12-06T02:48:10Z",
+                "acceptance_ref": "Verified read-only lyrics browsing, bounded viewer polling, movie card projection and idempotent catalog writes. Source https://github.com/Nyukimin/RenCrow_CORE/commit/604bf4be75682036fee2892eaab4b91de3b259db"
               }
             }
           },
