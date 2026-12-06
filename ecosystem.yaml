@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "b54dc3e13d51ad863b6b1d7225bdb0dfea88e3de",
+            "version": "2019a6a9b65f982d1ae5c85b8e36817af1f65378",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18790/health/live?include_build=1",
@@ -30,11 +30,11 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-darwin-arm64",
-                    "sha256": "1a17a84838995369f9eea48ab00e1d0a0d8055ddf4bb632e338883b202743291",
-                    "size": 157820770
+                    "sha256": "18f3198cae8891db8e65c147df95420628f55f588fbda0294c120d4917846813",
+                    "size": 157905810
                   },
-                  "build_id": "local:3db790a2140e477d8cef460d9e17af9e",
-                  "built_at": "2026-12-06T10:07:58Z",
+                  "build_id": "local:9f1c7627eaaf4f3fa1ad01eb4a645669",
+                  "built_at": "2026-12-06T14:32:08Z",
                   "ci": {
                     "run_attempt": null,
                     "run_id": null,
@@ -49,11 +49,11 @@
                   "repository": "Nyukimin/RenCrow_CORE",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "b54dc3e13d51ad863b6b1d7225bdb0dfea88e3de",
-                  "version": "public-docs-20260715-v2-1107-gb54dc3e1"
+                  "source_revision": "2019a6a9b65f982d1ae5c85b8e36817af1f65378",
+                  "version": "public-docs-20260715-v2-1108-g2019a6a9"
                 },
-                "adopted_at": "2026-12-06T10:08:09Z",
-                "acceptance_ref": "CORE resumes the same book-club occurrence when the rendered seating acknowledgement arrives. Scheduler and meeting regressions on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_CORE/commit/b54dc3e13d51ad863b6b1d7225bdb0dfea88e3de"
+                "adopted_at": "2026-12-06T14:32:53Z",
+                "acceptance_ref": "Opt-in Google Custom Search Research provider and quota guard tested on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_CORE/commit/2019a6a9b65f982d1ae5c85b8e36817af1f65378"
               }
             }
           },
