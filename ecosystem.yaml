@@ -241,7 +241,7 @@
     "portal": {
       "repository": "Nyukimin/RenCrow_PORTAL",
       "workspace_path": "./RenCrow_PORTAL",
-      "version": "7504321b6fb6573544dbe5d85120104c069b71d4",
+      "version": "a249e01db50ac576446805a84ee40ec78c4b4a7f",
       "required": false,
       "distribution": "binary",
       "role": "Web interaction profile for Chat and IdleChat through the allowlisted CORE Public API",
@@ -251,7 +251,7 @@
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
             "installed_path": "%h/.local/bin/rencrow-portal",
-            "version": "7504321b6fb6573544dbe5d85120104c069b71d4",
+            "version": "a249e01db50ac576446805a84ee40ec78c4b4a7f",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18791/health/live?include_build=1",
@@ -262,11 +262,11 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-portal-darwin-arm64",
-                    "sha256": "8a380b409ca3f3cfb77d906d446c821f6669a617b01b68c8f609024adc25e1b6",
+                    "sha256": "813d61d143e1474a1d4a969e29130a88e6518650b9066ab7d2af6077ab7aecf9",
                     "size": 96852514
                   },
-                  "build_id": "local:62795d10d1d0423baa57e5d444c1b12e",
-                  "built_at": "2026-12-05T13:43:43Z",
+                  "build_id": "local:708457b8eb6449c7bf7c9d29bfe487e2",
+                  "built_at": "2026-12-06T00:53:17Z",
                   "ci": {
                     "run_attempt": null,
                     "run_id": null,
@@ -281,10 +281,10 @@
                   "repository": "Nyukimin/RenCrow_PORTAL",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "7504321b6fb6573544dbe5d85120104c069b71d4"
+                  "source_revision": "a249e01db50ac576446805a84ee40ec78c4b4a7f"
                 },
-                "adopted_at": "2026-12-05T13:44:00Z",
-                "acceptance_ref": "Meeting recovery, eight-owner integration and LIVING/HOUSE browser verification on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_PORTAL/commit/7504321b6fb6573544dbe5d85120104c069b71d4"
+                "adopted_at": "2026-12-06T00:53:18Z",
+                "acceptance_ref": "Mobile room loading indicator, completion, failure and reduced motion verified. Source https://github.com/Nyukimin/RenCrow_PORTAL/commit/a249e01db50ac576446805a84ee40ec78c4b4a7f"
               }
             }
           },
