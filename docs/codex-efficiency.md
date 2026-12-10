@@ -30,6 +30,8 @@ config、モデル、推論強度、認証、他のSkillは変更しない。既
 conflictとして保護する。反映後は新しいCodex processでSkillの所在と指示を確認する。
 過去の会話履歴を短縮する操作ではない。使用量CLIはPython 3.11以上を使用する。
 
+Skillを追加・更新・配布した場合は、ファイルやリンクの存在、新processでの発見、実際の適用を分けて確認する。対象ツール・版・起動位置を記録し、必要なSkillだけを使う無害な確認課題で、適用時の観測可能な結果と未適用時の差を確認する。発見だけで発動済みと判定しない。異なるCLIの配置規則を一律に流用せず、実際の適用が未確認ならその旨を記録する。既存権限・設定・固定Tool schemaは変更しない。
+
 ### 配布元の更新
 
 Skill本文の正本は`project-level-ai-rules/CODEX/user_home/.codex/skills/global-engineering-rules/`。
