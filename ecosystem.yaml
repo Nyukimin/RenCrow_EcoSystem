@@ -1505,7 +1505,7 @@
     "tools": {
       "repository": "Nyukimin/RenCrow_Tools",
       "workspace_path": "./RenCrow_Tools",
-      "version": "0ff93c4c39f17642827b058e2ed0bb41a89b0e7f",
+      "version": "13ace5a632e8118b7d28cbfb0da9e27beb7c3740",
       "required": false,
       "distribution": "tooling",
       "role": "Reusable development, conversion, validation, and browser tools",
