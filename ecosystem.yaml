@@ -1761,7 +1761,7 @@
     "bench": {
       "repository": "Nyukimin/RenCrow_Bench",
       "workspace_path": "./RenCrow_Bench",
-      "version": "299399b775526a44d22ea12d0a4c7d65a8fe0f26",
+      "version": "1a324825f4448b2c59ed6229b24cf07b47cb1563",
       "required": false,
       "distribution": "tooling",
       "role": "Development benchmark tasks, graders, runners, and provenance for evaluating model suitability for RenCrow roles; source-pinned with known grading limitations, not a production runtime or role-assignment owner",
