@@ -84,6 +84,13 @@ Codexの作業効率に関する運用規定。依頼の全体目標・品質・
 - policyで決められない利用者固有の意味・価値判断には、同じImplementation Unitで判断GUIを提供する。CLI・JSON・手順書だけに委ねず、[判断GUIの受入条件](docs/agent-task-rules.md#decision-gui)を満たす。操作は待機workflowへの承認印ではなく新しい認証済requestとし、CORE状態・正規利用経路・receiptまで確認する。
 - reject理由から前提・分解・route・Tool・設計を再考した新revisionを作る。同案の言い換え、制約弱体化、無限再試行は禁止する。
 
+## 制作・検品（Web/UI・画像・動画の変更時だけ）
+
+- 既存の仕様・デザインFIX・ブランド・実装の正本を優先する。抽象的な要望は主操作または主題、優先順位、変更範囲、保持条件、完成判定に落とす。複数画面の引継ぎで必要なら、ownerが既存の色・書体・余白・部品状態の役割と使い方を文書化する。既存のトークンや仕様を参照し、推測値を確定値にしたり、手作業で同期する第二の正本を作ったりしない。書式の参考は [DESIGN.md](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md)。
+- Webは対象幅で日本語の折り返し・文字切れ、ラベル、フォーカス順と可視性、タップ、主操作の結果を確認する。新しいCSSや演出は対象環境で互換性を確認し、未対応や動き軽減でも主操作を失わない。自動検査、実表示、実操作、未確認を区別する。参考：[Responsive Design](https://web.dev/learn/design)、[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance)。ゲーム等の検品は各ownerの既存手段を使う。
+- 画像の部分修正は承認済み原版から、対象を位置などで特定して、残す人物・構図・文字・ブランド要素を明示し、結果を照合する。動画はカットごとに被写体の動作、カメラ、音、開始／終了状態を分ける。参考：[画像の指示](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana)、[動画の指示](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1)。
+- 上記は制作・検品の補足に限る。外部Skill・CLI・MCPの導入、外部サービスへの素材送信、特定スタイルの強制、製品runtime・権限・Tool schemaの変更は含まない。
+
 ## 共通の検証・可搬性
 
 - 既存差分・secretを保護する。認証情報、runtime log／DB、binary、model、download済archiveをcommitしない。新機能・仕様変更・修正は受入条件と再現testまたは代替検証手順を先に定義する。承認済scopeを報告だけで止めず、調査・相談だけの依頼から未承認の実装へ進まない。
