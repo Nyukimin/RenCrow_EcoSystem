@@ -9,7 +9,7 @@
     "core": {
       "repository": "Nyukimin/RenCrow_CORE",
       "workspace_path": "./RenCrow_CORE",
-      "version": "752c48d3463d02ce7a092351a277c14da9cc01d1",
+      "version": "7e7064e3c38f4193b1ae4ede1548febbcd0afe0c",
       "required": true,
       "distribution": "binary",
       "role": "Runtime and source of truth for shared Viewer, Agent, Chat, IdleChat, Task, Persona, Memory, synchronous policy decisions, route, adapter, and user-facing behavior",
@@ -19,7 +19,7 @@
             "module": "github.com/Nyukimin/RenCrow_CORE",
             "main_package": "github.com/Nyukimin/RenCrow_CORE/cmd/rencrow",
             "installed_path": "%h/.local/bin/rencrow",
-            "version": "183edb21e1030009d8b2bbb58141627376cba479",
+            "version": "7e7064e3c38f4193b1ae4ede1548febbcd0afe0c",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18790/health/live?include_build=1",
@@ -30,11 +30,11 @@
                 "candidate": {
                   "artifact": {
                     "name": "rencrow-darwin-arm64",
-                    "sha256": "b566a64475b98199e9a80a19a3d1da32d5ccb44b3f7e61d13f7f0ba8f229b5ed",
-                    "size": 158011650
+                    "sha256": "b3d7280d9a87bed82f9cecde7bb2a07fe2e1b54bf9e2d7ee5222f666f4654220",
+                    "size": 158137794
                   },
-                  "build_id": "local:5686d044fca64456bb691fbcc41f9de4",
-                  "built_at": "2026-12-06T14:52:50Z",
+                  "build_id": "local:5f02a56f9004417a9b0235c70a397590",
+                  "built_at": "2026-12-12T02:33:58Z",
                   "ci": {
                     "run_attempt": null,
                     "run_id": null,
@@ -49,11 +49,11 @@
                   "repository": "Nyukimin/RenCrow_CORE",
                   "schema_version": 1,
                   "source_modified": false,
-                  "source_revision": "183edb21e1030009d8b2bbb58141627376cba479",
-                  "version": "public-docs-20260715-v2-1110-g183edb21"
+                  "source_revision": "7e7064e3c38f4193b1ae4ede1548febbcd0afe0c",
+                  "version": "public-docs-20260715-v2-1114-g7e7064e3"
                 },
-                "adopted_at": "2026-12-06T23:48:18Z",
-                "acceptance_ref": "Research follow-up from acquired source clues and issue-level evidence verification. Deterministic Mio and Research acceptance tests on 207. Source https://github.com/Nyukimin/RenCrow_CORE/commit/183edb21e1030009d8b2bbb58141627376cba479"
+                "adopted_at": "2026-12-12T02:37:17Z",
+                "acceptance_ref": "User-authorized local darwin-arm64 build from clean RenCrow_CORE revision 7e7064e3c38f4193b1ae4ede1548febbcd0afe0c; artifact SHA-256/size and build identity verified; focused predeployment compile/vet/regression checks passed. No deployment or live runtime verification claimed."
               }
             }
           },
@@ -1505,7 +1505,7 @@
     "tools": {
       "repository": "Nyukimin/RenCrow_Tools",
       "workspace_path": "./RenCrow_Tools",
-      "version": "ff9b3384685e7a60cc73faaf2a8057d1d5d8bb2e",
+      "version": "0ff93c4c39f17642827b058e2ed0bb41a89b0e7f",
       "required": false,
       "distribution": "tooling",
       "role": "Reusable development, conversion, validation, and browser tools",
@@ -1721,6 +1721,12 @@
             "source_path": "config/checks/runtime.json",
             "installed_path": "%h/.local/share/rencrow/checks/tools.json",
             "sha256": "f2304b6253d39740934195f6532231a6365d351d3e0b12d97eacd21198d2d27b",
+            "mode": "0644"
+          },
+          {
+            "source_path": "tools/document/ndlocr_lite/run_ndlocr_lite.py",
+            "installed_path": "%workspace%/RenCrow_Tools/tools/document/ndlocr_lite/run_ndlocr_lite.py",
+            "sha256": "791cdfff822c3cd0c456e4975aead49e20dee375fe2ac5187144904e6aa4698e",
             "mode": "0644"
           }
         ],

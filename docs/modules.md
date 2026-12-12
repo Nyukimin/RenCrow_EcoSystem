@@ -14,7 +14,7 @@
 | `RenCrow_Vision` | 画像・動画認識interface | optional Go binary + external compute | `rencrow-vision`がCOREからraw mediaを受け、Wildで解析して正規化結果を返す |
 | `RenCrow_GAMES` | world、rules、title-local controller、決定論的executor、Replay、Observer | optional extension | COREから起動され、resultとObserverFrameをCOREへ返す |
 | `RenCrow_TRADE` | 金融Source、学習、Replay、銘柄選別、撤退契約、Portfolio risk、TradeGate、Ledger | optional Go binary | CORE private contract配下。Broker／Paper／LIVEは未実装 |
-| `RenCrow_Tools` | 開発、変換、検証、browser sidecar | tooling | CORE / Worker と開発運用を補助 |
+| `RenCrow_Tools` | 開発、変換、検証、browser sidecar、任意のNDLOCR-Lite OCR helper | tooling | CORE / Worker と開発運用を補助 |
 | [RenCrow_Bench](https://github.com/Nyukimin/RenCrow_Bench) | モデルの役割適性を測る課題・採点器・実行ランナー・測定の版情報 | optional development tooling | 開発時の評価を所有。Agent配置・routingの正本はCORE |
 | [RenCrow_Roblox](https://github.com/Nyukimin/RenCrow_Roblox/blob/main/README.md) | Roblox用ローカルゲーム生成と、SSH経由の公式Windows Studio MCPによる制作・プレイテストを行うGo開発CLI | optional tooling | 独立した開発CLI。CORE live Agent連携、自動公開・広告・課金、本番配備は未実装 |
 | `RenCrow_Image` | 描画・画像生成interface | optional Go binary + external compute | `rencrow-image`がCOREから生成要求を受け、ForgeNeo／Z-Image等のbackendへ接続 |
@@ -171,6 +171,18 @@ Snapshot、durable receipt、再起動後検証を所有します。CMDは採用
 所有しません。詳細はCORE正本の[Capability revisionとapply／restart境界](https://github.com/Nyukimin/RenCrow_CORE/blob/main/docs/04_%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E6%A6%82%E8%A6%81.md#capability-revision%E3%81%A8applyrestart%E5%A2%83%E7%95%8C)と
 [Capability Applyとstatus](https://github.com/Nyukimin/RenCrow_CORE/blob/main/docs/06_Public_API%E4%BB%95%E6%A7%98.md#capability-apply%E3%81%A8status)を参照します。
 CLI、API、receipt store、supervisorは現時点で採用済み・未実装です。
+
+CORE Workerの`image.ocr`は、workspace内にあるraster画像だけを処理するopt-inのローカルOCRです。
+Shiroの`subagent.enabled: true`と、既存PolicyRunnerによる`image.ocr`のscope許可が必要です。
+global `security.enabled`の変更は不要です。helperは標準の`RENCROW_TOOLS_ROOT`から解決し、
+COREが使うPythonは`RENCROW_NDLOCR_PYTHON`で専用virtualenvの絶対pathを明示します。
+利用者がopt-inした場合だけNDLOCR-Lite 2.0.0をそのvirtualenvへ導入し、同じ環境の公式CLIで
+モデルcacheを事前取得します。CORE起動前にhelperの`--probe-offline`でcacheを検証します。
+OCRとreadiness probeは常にofflineで、モデルcache未準備はreadiness失敗となり、実行中にdownloadしません。
+このEcoSystem版はhelperを含むTools source revisionとmanaged file hashを固定し、helperを配布対象にします。
+hostで使うには上記の専用環境、model cache、ShiroのPolicyRunner設定が必要です。このmanifest登録は
+hostへの配置やlive activationを意味しません。[NDLOCR-Lite helper README](https://github.com/Nyukimin/RenCrow_Tools/blob/0ff93c4c39f17642827b058e2ed0bb41a89b0e7f/tools/document/ndlocr_lite/README.md)、
+[NDLOCR-Lite 2.0.0 CLI](https://github.com/ndl-lab/ndlocr-lite/tree/2.0.0#コマンドラインからの利用)。
 
 DBをAgent能力として扱うときは、COREがsemantic DB capability catalog、用途別の
 `movie_catalog.lookup`／`glossary.lookup`、Debug ViewerのDB Catalogを所有します。
