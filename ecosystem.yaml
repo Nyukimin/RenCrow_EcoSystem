@@ -2161,7 +2161,7 @@
     "workspace": {
       "repository": "Nyukimin/RenCrow_Workspace",
       "workspace_path": "./RenCrow_Workspace",
-      "version": "c06757a270de5ceaa53a84de1bc0af7beb211c01",
+      "version": "816acd54a31c9c0a8598408db15e05260c70e6c6",
       "required": false,
       "distribution": "snapshot",
       "role": "Portable non-secret snapshot of ~/.rencrow/workspace for backup and recovery; not a runtime service",
