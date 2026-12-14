@@ -1783,7 +1783,7 @@
     "switch_core": {
       "repository": "Nyukimin/RenCrow_Switch_Core",
       "workspace_path": "./RenCrow_Switch_Core",
-      "version": "2cbd5b96cb7550acde9210fcf85d04570ef41881",
+      "version": "f628a321a442882db99ff659013d1b9e31821b6b",
       "required": false,
       "distribution": "tooling",
       "role": "Unofficial OpenAI Codex fork for RenCrow development clients and separate compaction candidate tooling; launcher and Gateway remain owned by RenCrow_LLM",
