@@ -1505,7 +1505,7 @@
     "tools": {
       "repository": "Nyukimin/RenCrow_Tools",
       "workspace_path": "./RenCrow_Tools",
-      "version": "13ace5a632e8118b7d28cbfb0da9e27beb7c3740",
+      "version": "fd3f6eb8734566fea8f4c72dbc1cfb8485958694",
       "required": false,
       "distribution": "tooling",
       "role": "Reusable development, conversion, validation, and browser tools",
@@ -1783,7 +1783,7 @@
     "switch_core": {
       "repository": "Nyukimin/RenCrow_Switch_Core",
       "workspace_path": "./RenCrow_Switch_Core",
-      "version": "78e224210f7c98a2dc2cddb9a84774424420fa10",
+      "version": "a882c29c018c9059ae37476bb9337bf7a95ce3f5",
       "required": false,
       "distribution": "tooling",
       "role": "Unofficial OpenAI Codex fork for RenCrow development clients and separate compaction candidate tooling; owns the canonical Switch profile template, role files and route selection under rencrow/codex/ (RenCrow_LLM examples/codex keeps a byte-identical copy); launcher, Gateway, model catalog, placeholder resolution and advisor MCP remain owned by RenCrow_LLM",
