@@ -2362,7 +2362,7 @@
       "owner_component": "llm",
       "repository": "Nyukimin/RenCrow_KATCoder25_35B_A3B",
       "workspace_path": "./RenCrow_KATCoder25_35B_A3B",
-      "version": "b57f01c5b85072dfc66a47dd9ea7cdb6a092f208",
+      "version": "3791dd29dbdb6eb5a0a681a7896d7daf776bf7f6",
       "required": false,
       "kind": "external-compute",
       "status": "development",
