@@ -760,7 +760,10 @@
             "version": "25282706be7a6e52557a2ac74d37277df7a780a2",
             "runtime_identity": {
               "kind": "http_json",
-              "url": "http://192.168.1.207:8091/health/live?include_build=1",
+              "urls": [
+                "http://192.168.1.207:8091/health/live?include_build=1",
+                "http://192.168.1.206:8091/health/live?include_build=1"
+              ],
               "build_path": "build"
             },
             "adopted_builds": {
@@ -791,6 +794,34 @@
                 },
                 "adopted_at": "2026-12-15T12:26:58Z",
                 "acceptance_ref": "user-request-2026-12-15:最新に合わせてPush; local stamped build from clean 2528270; deployed on 207 and live identity build_id MATCH; active Gateway and Node configs validated; KAT/Bonsai session slot pinning and prompt cache reuse observed through Gateway"
+              },
+              "linux-amd64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-llm-node-linux-amd64",
+                    "sha256": "e0df9e6a554cea6791de6f7530611b9f59dfa9ac40043d504ff1faba4f858aed",
+                    "size": 11384210
+                  },
+                  "build_id": "local:d2879b57703d49579094eaff60e0f6db",
+                  "built_at": "2026-12-15T12:26:32Z",
+                  "ci": {
+                    "run_attempt": null,
+                    "run_id": null,
+                    "url": null
+                  },
+                  "component": "llm",
+                  "goarch": "amd64",
+                  "goos": "linux",
+                  "identity_package": "github.com/Nyukimin/RenCrow_LLM/gateway/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_LLM/gateway/cmd/rencrow-llm-node",
+                  "module": "github.com/Nyukimin/RenCrow_LLM/gateway",
+                  "repository": "Nyukimin/RenCrow_LLM",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "25282706be7a6e52557a2ac74d37277df7a780a2"
+                },
+                "adopted_at": "2026-12-15T12:43:42Z",
+                "acceptance_ref": "user-request-2026-12-15:最新版をカタログに登録; local stamped build from clean 2528270; deployed on 206 (rencrow-llm-node.service) and live identity build_id MATCH; active node config validated; KAT/Bonsai session slot pinning observed through Gateway"
               }
             }
           }
