@@ -2377,7 +2377,8 @@
       "required": false,
       "kind": "external-compute",
       "status": "development",
-      "role": "Host-specific Irodori-TTS synthesis target profile used behind RenCrow TTS Gateway"
+      "role": "Host-specific Irodori-TTS synthesis target profile used behind RenCrow TTS Gateway",
+      "pronunciation_check_host": null
     },
     "qwen38-flash-strata": {
       "owner_component": "llm",

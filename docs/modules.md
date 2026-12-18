@@ -246,3 +246,22 @@ EcoSystemはForkのsourceや実装規定を複製しません。
 
 登録はsourceの取得・再現と監査対象の宣言であり、公開binary release、配備済みbinaryとの一致、
 通常Compactionへの適用、三OSや統合互換性の受入を意味しません。
+## Irodori日次発音チェックの配置
+
+EcoSystemの `ecosystem.yaml` にある `runtime_profiles.irodori.pronunciation_check_host` を
+`"205"` または `"207"` に設定する。数字ではなく文字列。未指定／`null` では既存のCORE設定を保持する。
+
+- `"205"`: CORE（207）から `http://192.168.1.205:7892` の発音チェックToolへ。
+- `"207"`: COREと同居する `http://127.0.0.1:7892` の発音チェックToolへ。
+
+```console
+python scripts/validate_ecosystem.py ecosystem.yaml
+python scripts/render_irodori_pronunciation_config.py ecosystem.yaml --core-host 207 --source <protected-input-core.json> --output <protected-new-core-candidate.json>
+```
+
+現行CORE設定と同じJSON形式（拡張子が `.yaml` でも内容がJSONなら可）を入力する。
+保護されたディレクトリで候補を生成し、認証情報を含み得るため共有・コミットしない。
+候補の `tts.pronunciation_check.tool_base_url` 一箇所のみを変更し、他の設定は保持する。
+通常の読み上げ先（7870）、発音チェックの有効・無効、実行時刻、GPU条件、Shiro/Workerを変更しない。
+候補の生成だけでは本番は変わらない。適用前に当該ホストの専用Toolの待受と正規CORE設定を確認し、
+既存の構成適用手順で受け入れる。無断で自動探索やフォールバックはしない。

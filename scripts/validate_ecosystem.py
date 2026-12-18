@@ -1036,6 +1036,15 @@ def _validate_user_systemd_deployment(
         _validate_scalar(contract_location, expect["equals"])
 
 
+def irodori_pronunciation_host(profile: dict[str, Any]) -> str | None:
+    node = profile.get("pronunciation_check_host")
+    if node is not None and (not isinstance(node, str) or node not in {"205", "207"}):
+        raise ManifestError(
+            "runtime_profiles.irodori.pronunciation_check_host must be null, '205', or '207'"
+        )
+    return node
+
+
 def validate_manifest(data: dict[str, Any]) -> None:
     """Validate structure, uniqueness, release state, and safe metadata."""
     _reject_secret_keys(data)
@@ -1164,6 +1173,11 @@ def validate_manifest(data: dict[str, Any]) -> None:
             raise ManifestError(f"invalid runtime profile id: {profile_id}")
         if not isinstance(profile, dict):
             raise ManifestError(f"{location} must be an object")
+
+        if profile_id == "irodori":
+            irodori_pronunciation_host(profile)
+        elif "pronunciation_check_host" in profile:
+            raise ManifestError(f"{location}.pronunciation_check_host is only valid for irodori")
 
         missing_fields = REQUIRED_RUNTIME_PROFILE_FIELDS - profile.keys()
         if missing_fields:
