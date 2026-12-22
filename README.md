@@ -1,5 +1,7 @@
 # RenCrow EcoSystem
 
+**通信障害・ポート変更の入口:** [ポート台帳と障害時の照合手順](docs/endpoint-registry.md) / [機械可読の正本](config/endpoints.json)。
+
 RenCrow EcoSystem は、独立した RenCrow 各リポジトリを一つの製品として
 理解・導入・検証・リリースするための公式入口です。
 

@@ -6,6 +6,7 @@ check: check-manifest test
 
 check-manifest:
 	$(PYTHON) scripts/validate_ecosystem.py ecosystem.yaml
+	$(PYTHON) scripts/validate_endpoints.py
 
 check-pins:
 	$(PYTHON) scripts/sync_workspace_pins.py ecosystem.yaml --json

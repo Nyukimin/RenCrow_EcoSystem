@@ -1,0 +1,1382 @@
+{
+  "version": 1,
+  "components": {
+    "core": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "portal": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "assistant": "Client of CORE; CLI/iOS application. No confirmed resident backend listener.",
+    "cmd": "Client of CORE; no service listener required by this CLI.",
+    "board": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "llm": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness. Development benchmarks may use direct process execution with no stable listening port; do not allocate from examples.",
+    "stt": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "tts": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "vision": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "games": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "trade": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "tools": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "bench": "No stable listener identified; private/optional deployment unverified.",
+    "roblox": "Client of CORE; Studio MCP transport is environment-specific, not an assigned network port.",
+    "switch_core": "CLI/supervisor; no verified fixed incoming port.",
+    "image": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "music": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "movie": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "harness": "Planned; no confirmed fixed port.",
+    "world": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
+    "storyplayer": "Planned integration; no confirmed fixed port.",
+    "workspace": "Private deployment overlay/CLI; do not commit local addresses or credentials."
+  },
+  "profiles": {
+    "gpt120b": "gpt120b-proxy, gpt120b-backend",
+    "qwen36-27b": "qwen36-proxy, qwen36-profile-model. The catalog key is not a checkpoint identity: confirm model against the provider and the actual deployment.",
+    "mellum21-12b": "mellum",
+    "qwen35-9b": "qwen35-small",
+    "k2-horizon-7b": "k2",
+    "granite42-8b": "granite",
+    "gemma4": "gemma4; historical 18084 is not an active allocation",
+    "whisper": "stt-gateway, stt-backend",
+    "irodori": "tts-gateway, irodori, voice-audition",
+    "qwen38-flash-strata": "strata",
+    "kat-coder25-35b-a3b": "No confirmed stable port; resolve private deployment before enabling.",
+    "qwen35-35b-a3b": "qwen35-big",
+    "muse-glimmer-30b": "muse-glimmer"
+  },
+  "endpoints": [
+    {
+      "id": "core",
+      "component": "core",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow",
+      "source": "ecosystem.yaml:components/core",
+      "status": "active",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18790,
+      "health": {
+        "path": "/health/ready",
+        "codes": [
+          200
+        ],
+        "readiness": true
+      },
+      "service": "com.rencrow.core"
+    },
+    {
+      "id": "portal",
+      "component": "portal",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow-portal",
+      "source": "ecosystem.yaml:components/portal",
+      "status": "active",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18791,
+      "health": {
+        "path": "/health/ready",
+        "codes": [
+          200
+        ],
+        "readiness": true
+      },
+      "depends": [
+        "core"
+      ],
+      "service": "com.rencrow.portal"
+    },
+    {
+      "id": "board-comm",
+      "component": "board",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "board-main",
+      "source": "RenCrow_BOARD/docs/board207-network-design.md",
+      "status": "active",
+      "tls": false,
+      "auth": "required",
+      "port": 18792,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "service": "com.rencrow.board-communication"
+    },
+    {
+      "id": "board-studio",
+      "component": "board",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "board-studio",
+      "source": "ecosystem.yaml:components/board",
+      "status": "active",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18808,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "depends": [
+        "board-comm"
+      ],
+      "service": "com.rencrow.board-studio-primary",
+      "paths": [
+        "/"
+      ]
+    },
+    {
+      "id": "board-lan",
+      "component": "board",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "lan",
+      "owner": "board-gateway",
+      "source": "RenCrow_BOARD/docs/board207-network-design.md",
+      "status": "active",
+      "tls": true,
+      "auth": "required",
+      "port": 18793,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "forwards_to": "board-comm",
+      "service": "com.rencrow.board-gateway.lan",
+      "paths": [
+        "/mcp"
+      ]
+    },
+    {
+      "id": "board-public-gateway",
+      "component": "board",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "board-gateway",
+      "source": "RenCrow_BOARD/docs/board207-network-design.md",
+      "status": "active",
+      "tls": false,
+      "auth": "required",
+      "port": 18794,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "forwards_to": "board-comm",
+      "service": "com.rencrow.board-gateway.public"
+    },
+    {
+      "id": "board-funnel",
+      "component": "board",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "tailnet",
+      "owner": "tailscale",
+      "source": "RenCrow_BOARD/docs/board207-network-design.md; existing Funnel mapping (internet-facing ingress, not tailnet-only auth)",
+      "status": "active",
+      "tls": true,
+      "auth": "required",
+      "port": 443,
+      "forwards_to": "board-public-gateway"
+    },
+    {
+      "id": "board-ui",
+      "component": "board",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "tailnet",
+      "owner": "tailscale",
+      "source": "deployment: observed Serve mapping to Studio; author UI",
+      "status": "active",
+      "tls": true,
+      "auth": "transport",
+      "port": 8443,
+      "health": {
+        "path": "/",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "forwards_to": "board-studio",
+      "paths": [
+        "/"
+      ]
+    },
+    {
+      "id": "board-ui-alt",
+      "component": "board",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "tailnet",
+      "owner": "tailscale",
+      "source": "deployment: observed Serve alias to Studio (not the communication API)",
+      "status": "active",
+      "tls": true,
+      "auth": "transport",
+      "port": 8446,
+      "health": {
+        "path": "/",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "forwards_to": "board-studio",
+      "paths": [
+        "/"
+      ]
+    },
+    {
+      "id": "board-projection",
+      "component": "core",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow-board-studio",
+      "source": "ecosystem.yaml:components/core/deployment/go_binaries",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18804,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      }
+    },
+    {
+      "id": "board-studio-lan",
+      "component": "board",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "lan",
+      "owner": "board-studio-lan",
+      "source": "ecosystem.yaml:components/board/deployment/go_binaries",
+      "status": "conditional",
+      "tls": true,
+      "auth": "unknown",
+      "port": 18807,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "forwards_to": "board-studio",
+      "service": "com.rencrow.board-studio-lan"
+    },
+    {
+      "id": "kit-tunnel-health",
+      "component": "board",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "tunnel-client",
+      "source": "existing private launchd definition; only its local health listener is represented",
+      "status": "active",
+      "tls": false,
+      "auth": "none",
+      "port": 55363,
+      "health": {
+        "path": "/health",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "depends": [
+        "board-comm"
+      ],
+      "service": "com.rencrow.board-openai-mcp-tunnel"
+    },
+    {
+      "id": "lumina-tunnel-health",
+      "component": "board",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "tunnel-client",
+      "source": "existing private launchd definition only; client adoption unconfirmed; do not start from this entry",
+      "status": "reserved",
+      "tls": false,
+      "auth": "unknown",
+      "port": 55369,
+      "health": {
+        "path": "/health",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "depends": [
+        "board-comm"
+      ],
+      "service": "com.rencrow.board-lumina-mcp"
+    },
+    {
+      "id": "llm-gateway",
+      "component": "llm",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow-llm",
+      "source": "ecosystem.yaml:components/llm",
+      "status": "active",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8090,
+      "health": {
+        "path": "/health/ready",
+        "codes": [
+          200
+        ],
+        "readiness": true
+      },
+      "service": "com.rencrow.llm-gateway"
+    },
+    {
+      "id": "llm-node-primary",
+      "component": "llm",
+      "host": "compute-primary",
+      "transport": "tcp",
+      "scope": "lan",
+      "owner": "rencrow-llm-node",
+      "source": "ecosystem.yaml:components/llm/deployment/go_binaries (distinct runtime placements)",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8091,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "service": "com.rencrow.llm-node"
+    },
+    {
+      "id": "llm-node-secondary",
+      "component": "llm",
+      "host": "compute-secondary",
+      "transport": "tcp",
+      "scope": "lan",
+      "owner": "rencrow-llm-node",
+      "source": "ecosystem.yaml:components/llm/deployment/go_binaries (distinct runtime placements)",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8091,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "service": "com.rencrow.llm-node"
+    },
+    {
+      "id": "kuro-resident",
+      "component": "llm",
+      "host": "control",
+      "transport": "unix",
+      "scope": "unix",
+      "owner": "codex",
+      "source": "existing Kuro launchd service and scoped CLI wrapper: normal exec uses UNIX WebSocket; BOARD app-server route is separate",
+      "status": "active",
+      "tls": null,
+      "auth": "transport",
+      "socket": "resident.sock",
+      "service": "com.rencrow.kuro-codex"
+    },
+    {
+      "id": "gemma4",
+      "component": "llm",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "llama-server",
+      "source": "Nyukimin/RenCrow_Gemma4_26B_A4B_M5Mac/README.md and deployed launchd import (alias alone is not model identity)",
+      "status": "active",
+      "tls": false,
+      "auth": "none",
+      "port": 18085,
+      "health": {
+        "path": "/health",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "service": "com.rencrow.mio-gemma4"
+    },
+    {
+      "id": "qwen36",
+      "component": "llm",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "llama-server",
+      "source": "deployed llama-server process model flag and launchd owner; do not infer checkpoint from a catalog profile name",
+      "status": "active",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18084,
+      "health": {
+        "path": "/health",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      },
+      "service": "com.rencrow.qwen36-wild"
+    },
+    {
+      "id": "world",
+      "component": "world",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow-world",
+      "source": "ecosystem.yaml:components/world; deployed service currently withheld pending database backup",
+      "status": "reserved",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18806,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      }
+    },
+    {
+      "id": "stt-gateway",
+      "component": "stt",
+      "host": "speech-edge",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow-stt",
+      "source": "ecosystem.yaml:components/stt/deployment",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8766,
+      "health": {
+        "path": "/health/ready",
+        "codes": [
+          200
+        ],
+        "readiness": true
+      }
+    },
+    {
+      "id": "tts-gateway",
+      "component": "tts",
+      "host": "speech-edge",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow-tts",
+      "source": "ecosystem.yaml:components/tts/deployment",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 7870,
+      "health": {
+        "path": "/health/ready",
+        "codes": [
+          200
+        ],
+        "readiness": true
+      }
+    },
+    {
+      "id": "vision-gateway",
+      "component": "vision",
+      "host": "vision-edge",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow-vision",
+      "source": "ecosystem.yaml:components/vision/deployment",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8770,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      }
+    },
+    {
+      "id": "games-observer",
+      "component": "games",
+      "host": "games-runtime",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "observer",
+      "source": "ecosystem.yaml:components/games/deployment",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18796,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      }
+    },
+    {
+      "id": "trade",
+      "component": "trade",
+      "host": "trade-runtime",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow-trade",
+      "source": "ecosystem.yaml:components/trade/deployment",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8767,
+      "health": {
+        "path": "/ready",
+        "codes": [
+          200
+        ],
+        "readiness": true
+      }
+    },
+    {
+      "id": "eiga-catalog",
+      "component": "tools",
+      "host": "catalog-host",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "eiga-catalog-gateway",
+      "source": "ecosystem.yaml:components/tools/deployment",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8790,
+      "health": {
+        "path": "/health",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      }
+    },
+    {
+      "id": "person-catalog",
+      "component": "tools",
+      "host": "catalog-host",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "person-related-catalog-provider",
+      "source": "ecosystem.yaml:components/tools/deployment",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18087,
+      "health": {
+        "path": "/ready",
+        "codes": [
+          200
+        ],
+        "readiness": true
+      }
+    },
+    {
+      "id": "image-gateway",
+      "component": "image",
+      "host": "image-runtime",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow-image",
+      "source": "ecosystem.yaml:components/image/deployment",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8780,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      }
+    },
+    {
+      "id": "music",
+      "component": "music",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow-music",
+      "source": "ecosystem.yaml:components/music/deployment",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18860,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      }
+    },
+    {
+      "id": "movie",
+      "component": "movie",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "rencrow-movie",
+      "source": "ecosystem.yaml:components/movie/deployment",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18870,
+      "health": {
+        "path": "/health/live",
+        "codes": [
+          200
+        ],
+        "readiness": false
+      }
+    },
+    {
+      "id": "stt-backend",
+      "component": "stt",
+      "host": "speech-compute",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "whisper",
+      "source": "RenCrow_STT/README.md; Whisper README model endpoint",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8770
+    },
+    {
+      "id": "irodori",
+      "component": "tts",
+      "host": "voice-compute",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "irodori",
+      "source": "RenCrow_TTS/docs/external-target.md: internal listener reference; deployment-specific network binding in private overlay",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 7880,
+      "health": {
+        "path": "/health/ready",
+        "codes": [
+          200
+        ],
+        "readiness": true
+      }
+    },
+    {
+      "id": "voice-audition",
+      "component": "tts",
+      "host": "voice-compute",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "seed-audition",
+      "source": "Irodori runtime optional seed audition: ops/seed_audition/start.ps1",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 7891
+    },
+    {
+      "id": "vision-wild",
+      "component": "vision",
+      "host": "vision-compute",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "wild",
+      "source": "RenCrow_VISION/internal/vision/config.go: upstream client target; verify bind on actual compute host",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8084
+    },
+    {
+      "id": "forge",
+      "component": "image",
+      "host": "forge-runtime",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "forge",
+      "source": "RenCrow_IMAGE/config/forge_zimage_4060.yaml: client destination; confirm deployed listener scope",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 7860
+    },
+    {
+      "id": "comfy-image",
+      "component": "image",
+      "host": "image-compute",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "comfyui",
+      "source": "RenCrow_IMAGE/config/image_gateway.profiles.example.json",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8188
+    },
+    {
+      "id": "comfy-forward",
+      "component": "image",
+      "host": "image-runtime",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "ssh",
+      "source": "RenCrow_IMAGE/docs/Deploy_ComfyUI_Profiles_204.md: optional image profile",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8188,
+      "forwards_to": "comfy-image"
+    },
+    {
+      "id": "video-comfy",
+      "component": "image",
+      "host": "video-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "video-comfy",
+      "source": "RenCrow_IMAGE/docs/Video_Generation_API_Spec.md: example; do not deploy solely from this allocation",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8189
+    },
+    {
+      "id": "video-api",
+      "component": "image",
+      "host": "video-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "video-api",
+      "source": "RenCrow_IMAGE/docs/Video_Generation_API_Spec.md: example; do not deploy solely from this allocation",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8000
+    },
+    {
+      "id": "nethack",
+      "component": "games",
+      "host": "dev-nethack",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "nethack",
+      "source": "RenCrow_GAMES/cmd/nethack/main.go: isolated developer example; co-location needs topology audit",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18791
+    },
+    {
+      "id": "survivalgarden",
+      "component": "games",
+      "host": "dev-survivalgarden",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "survivalgarden",
+      "source": "RenCrow_GAMES/cmd/survivalgarden/main.go: isolated developer example; co-location needs topology audit",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18791
+    },
+    {
+      "id": "herzogzwei",
+      "component": "games",
+      "host": "dev-herzogzwei",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "herzogzwei",
+      "source": "RenCrow_GAMES/cmd/herzogzwei/main.go: isolated developer example; co-location needs topology audit",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18793
+    },
+    {
+      "id": "territorycommander",
+      "component": "games",
+      "host": "dev-territorycommander",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "territorycommander",
+      "source": "RenCrow_GAMES/cmd/territorycommander/main.go: isolated developer example; co-location needs topology audit",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18792
+    },
+    {
+      "id": "gpt120b-backend",
+      "component": "llm",
+      "host": "gpt-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "gpt120b-backend",
+      "source": "RenCrow_GPT120B/README.md: selected backend only; do not co-locate identical listeners",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18092
+    },
+    {
+      "id": "mellum",
+      "component": "llm",
+      "host": "mellum-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "mellum",
+      "source": "RenCrow_Mellum21_12B/README.md: selected backend only; do not co-locate identical listeners",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18085
+    },
+    {
+      "id": "qwen35-small",
+      "component": "llm",
+      "host": "qwen-small-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "qwen35-small",
+      "source": "RenCrow_Qwen35_9B/README.md: selected backend only; do not co-locate identical listeners",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18086
+    },
+    {
+      "id": "k2",
+      "component": "llm",
+      "host": "k2-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "k2",
+      "source": "RenCrow_K2_Horizon_7B/README.md: selected backend only; do not co-locate identical listeners",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18087
+    },
+    {
+      "id": "granite",
+      "component": "llm",
+      "host": "granite-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "granite",
+      "source": "RenCrow_Granite42_8B/README.md: selected backend only; do not co-locate identical listeners",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18088
+    },
+    {
+      "id": "strata",
+      "component": "llm",
+      "host": "strata-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "strata",
+      "source": "RenCrow_Qwen38_Strata/README.md: selected backend only; do not co-locate identical listeners",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8080
+    },
+    {
+      "id": "qwen35-big",
+      "component": "llm",
+      "host": "qwen-big-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "qwen35-big",
+      "source": "RenCrow_Qwen35_35B_A3B/README.md: selected backend only; do not co-locate identical listeners",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18087
+    },
+    {
+      "id": "muse-glimmer",
+      "component": "llm",
+      "host": "muse-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "muse-glimmer",
+      "source": "RenCrow_MuseGlimmer_30B/README.md: selected backend only; do not co-locate identical listeners",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18087
+    },
+    {
+      "id": "gpt120b-proxy",
+      "component": "llm",
+      "host": "gpt-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "gpt120b-proxy",
+      "source": "RenCrow_GPT120B/README.md",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8082,
+      "forwards_to": "gpt120b-backend"
+    },
+    {
+      "id": "qwen36-proxy",
+      "component": "llm",
+      "host": "qwen-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "qwen36-proxy",
+      "source": "RenCrow_Qwen36_35B_A3B_M5Mac/README.md: optional vendor profile; target differs from verified live model variant",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 8084,
+      "forwards_to": "qwen36-profile-model"
+    },
+    {
+      "id": "qwen36-profile-model",
+      "component": "llm",
+      "host": "qwen-profile",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "llama-server",
+      "source": "RenCrow_Qwen36_35B_A3B_M5Mac/README.md: repository profile; not proof of installed model",
+      "status": "conditional",
+      "tls": false,
+      "auth": "unknown",
+      "port": 18084
+    },
+    {
+      "id": "vision-observed",
+      "component": "vision",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 18770,
+      "owner": "rencrow-vision",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Placement exception: compare with vision-gateway 8770 before adoption.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "person-catalog-observed",
+      "component": "tools",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 18797,
+      "owner": "person-related-catalog-provider",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Placement exception: compare with person-catalog 18087 before adoption.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "embedding",
+      "component": "llm",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 8091,
+      "owner": "embedding-service",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Distinct from interface-bound node on same port.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "llm-node-control",
+      "component": "llm",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "lan",
+      "port": 8091,
+      "owner": "rencrow-llm-node",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Same machine as embedding; distinct binding.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "llm-compat",
+      "component": "llm",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "lan",
+      "port": 8084,
+      "owner": "rencrow-llm-node",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Compatibility ingress of existing node.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "llm-relay-a",
+      "component": "llm",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 28091,
+      "owner": "ssh",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Existing service-managed SSH listener, remote alias privately resolved.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "llm-relay-b",
+      "component": "llm",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 38091,
+      "owner": "ssh",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Existing service-managed SSH listener, remote alias privately resolved.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "musetalk",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 8000,
+      "owner": "musetalk",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Auxiliary inference dependencies; not the alternative video profile.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "redis",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 6379,
+      "owner": "redis",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Transport only, no application probes.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "vector-http",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 6333,
+      "owner": "qdrant",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Transport only, no application probes.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "vector-grpc",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 6334,
+      "owner": "qdrant",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Transport only, no application probes.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "mwmbl-search",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 18953,
+      "owner": "search-mwmbl",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Search adapter.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "searx-search",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 18951,
+      "owner": "search-searxng",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Search adapter.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "yacy-search",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 18952,
+      "owner": "search-yacy",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Search adapter.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "searxng",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 8080,
+      "owner": "searxng",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Search service; different role from Strata.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "git-http",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "wildcard",
+      "port": 3001,
+      "owner": "gitea",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Observed exposure, not recommended default.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "git-ssh",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "wildcard",
+      "port": 2222,
+      "owner": "gitea",
+      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Observed exposure, not recommended default.",
+      "status": "active",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "view-backend-b",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 18891,
+      "owner": "unattributed-target",
+      "source": "Existing Serve mapping identifies a destination, not a running listener or confirmed owner.",
+      "status": "reserved",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "tailnet-view-b",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "tailnet",
+      "port": 8444,
+      "owner": "tailscale",
+      "source": "Observed Serve entry. HTTP tests apply only to explicitly routed paths.",
+      "status": "active",
+      "tls": true,
+      "auth": "transport",
+      "forwards_to": "view-backend-b"
+    },
+    {
+      "id": "view-backend-a",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "port": 18890,
+      "owner": "unattributed-target",
+      "source": "Existing Serve mapping identifies a destination, not a running listener or confirmed owner.",
+      "status": "reserved",
+      "tls": null,
+      "auth": "unknown"
+    },
+    {
+      "id": "tailnet-view-a",
+      "component": "external-infra",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "tailnet",
+      "port": 8445,
+      "owner": "tailscale",
+      "source": "Observed Serve entry. HTTP tests apply only to explicitly routed paths.",
+      "status": "active",
+      "tls": true,
+      "auth": "transport",
+      "forwards_to": "view-backend-a"
+    },
+    {
+      "id": "tailnet-portal",
+      "component": "portal",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "tailnet",
+      "port": 8447,
+      "owner": "tailscale",
+      "source": "Observed Serve entry. HTTP tests apply only to explicitly routed paths.",
+      "status": "active",
+      "tls": true,
+      "auth": "transport",
+      "forwards_to": "portal",
+      "paths": [
+        "/"
+      ]
+    }
+  ],
+  "client_routes": [
+    {
+      "client": "cmd",
+      "target": "core",
+      "source": "RenCrow_CMD/README.md"
+    },
+    {
+      "client": "roblox",
+      "target": "core",
+      "source": "RenCrow_Roblox/README.md"
+    },
+    {
+      "client": "assistant",
+      "target": "core",
+      "source": "RenCrow_ASSISTANT/README.md"
+    },
+    {
+      "client": "portal",
+      "target": "core",
+      "source": "ecosystem.yaml:components/portal"
+    },
+    {
+      "client": "core",
+      "target": "llm-gateway",
+      "source": "RenCrow_EcoSystem/docs/runtime-layers.md"
+    },
+    {
+      "client": "llm",
+      "target": "gemma4",
+      "source": "approved deployment: direct model health"
+    },
+    {
+      "client": "llm",
+      "target": "qwen36",
+      "source": "approved deployment: direct model health"
+    },
+    {
+      "client": "llm",
+      "target": "kuro-resident",
+      "source": "normal Kuro CLI only; BOARD uses app-server adapter"
+    },
+    {
+      "client": "stt",
+      "target": "stt-backend",
+      "source": "RenCrow_STT/README.md"
+    },
+    {
+      "client": "tts",
+      "target": "irodori",
+      "source": "RenCrow_TTS/docs/external-target.md"
+    },
+    {
+      "client": "vision",
+      "target": "vision-wild",
+      "source": "RenCrow_VISION/internal/vision/config.go"
+    },
+    {
+      "client": "image",
+      "target": "comfy-forward",
+      "source": "RenCrow_IMAGE/docs/Deploy_ComfyUI_Profiles_204.md"
+    }
+  ],
+  "catalog_bindings": {
+    "/components/core/deployment/go_binaries/0/runtime_identity/url": "core",
+    "/components/core/deployment/go_binaries/3/runtime_identity/url": "board-projection",
+    "/components/core/deployment/user_systemd/0/url": "core",
+    "/components/portal/deployment/go_binaries/0/runtime_identity/url": "portal",
+    "/components/portal/deployment/user_systemd/0/url": "portal",
+    "/components/board/deployment/go_binaries/0/runtime_identity/endpoints/0/url": "board-lan",
+    "/components/board/deployment/go_binaries/0/runtime_identity/endpoints/1/url": "board-public-gateway",
+    "/components/board/deployment/go_binaries/1/runtime_identity/urls/0": "board-comm",
+    "/components/board/deployment/go_binaries/1/runtime_identity/urls/1": "board-studio",
+    "/components/board/deployment/go_binaries/2/runtime_identity/url": "board-studio-lan",
+    "/components/llm/deployment/go_binaries/0/runtime_identity/url": "llm-gateway",
+    "/components/llm/deployment/go_binaries/2/runtime_identity/urls/0": "llm-node-primary",
+    "/components/llm/deployment/go_binaries/2/runtime_identity/urls/1": "llm-node-secondary",
+    "/components/llm/deployment/user_systemd/0/url": "llm-gateway",
+    "/components/stt/deployment/user_systemd/0/url": "stt-gateway",
+    "/components/tts/deployment/user_systemd/0/url": "tts-gateway",
+    "/components/vision/deployment/go_binaries/0/runtime_identity/url": "vision-gateway",
+    "/components/vision/deployment/user_systemd/0/url": "vision-gateway",
+    "/components/games/deployment/go_binaries/0/runtime_identity/url": "games-observer",
+    "/components/games/deployment/user_systemd/0/url": "games-observer",
+    "/components/trade/deployment/go_binaries/0/runtime_identity/url": "trade",
+    "/components/trade/deployment/user_systemd/0/url": "trade",
+    "/components/tools/deployment/user_systemd/1/url": "eiga-catalog",
+    "/components/tools/deployment/user_systemd/2/url": "person-catalog",
+    "/components/image/deployment/go_binaries/0/runtime_identity/url": "image-gateway",
+    "/components/image/deployment/user_systemd/0/url": "image-gateway",
+    "/components/music/deployment/go_binaries/0/runtime_identity/url": "music",
+    "/components/movie/deployment/go_binaries/0/runtime_identity/url": "movie",
+    "/components/world/deployment/go_binaries/0/runtime_identity/urls/0": "world"
+  }
+}

@@ -1,5 +1,7 @@
 # RenCrow EcoSystem documentation
 
+**障害時は最初に:** [サービス・ポート台帳と切り分け](endpoint-registry.md)。
+
 この directory は ecosystem 全体にだけ適用される現行文書を置きます。
 module 固有の API、設定、実装、テスト仕様は各 module repo が正本です。
 

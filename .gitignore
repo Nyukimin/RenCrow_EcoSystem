@@ -41,3 +41,7 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# Local-only deployment/endpoint evidence; never track it
+*.endpoints.private.json
+*.snapshot.private.json
