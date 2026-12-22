@@ -76,7 +76,10 @@ if ($LASTEXITCODE -eq 0) {
 
 - 配備前の静的検査：`python scripts/validate_endpoints.py --topology <private-allocation.json>`。形式は `{"hosts":{"k2-profile":"compute-a","muse-profile":"compute-a"},"exclude_endpoints":["muse-glimmer"]}`。同居する役割には同じ仮名を使い、除外は実際に使用しないconditionalだけ。
 - 実機採取：`python scripts/collect_endpoint_snapshot.py --host control --topology <private-observation.json>`。こちらは**別形式**で、`addresses` に実機のアドレス→lan/tailnet、`owners` に確認済み実行名→台帳owner、`sockets` にID→現地の絶対パスを任意指定。いずれのファイルもリポジトリ外に置く。
-- 配備資料と観測の違いを隠さない。controlでのVisionはカタログ8770と観測18770、人物カタログは18087と観測18797。PORTALの契約URLはループバックだが、現地観測の待受はwildcard。URLだけでbindは確定しない。LLMの8091はループバックの埋め込みと別インターフェイスのノードに分かれる。これらは**要裁定**で、広い公開範囲や例外を自動承認するものではない。
+- **Vision・人物カタログ:** Visionの既定8770に対し、control配備は選択された設定ファイルで18770に上書き。人物カタログは既定18087に対し、起動サービスが18797を明示。両者とも設定と実待受が一致する。既定を実機へ書き戻さない。
+- **PORTAL:** home-dual-accessプロファイルでは、宅内LANから18791の /living に直接入る経路と、Tailscale Serveの8447から同じアプリケーションの /living に転送する経路を維持する。access_routesのentryは利用者の入口、applicationは実体である。二つのプロセスや新規トンネルを用意するものではない。ローカルhealth URLと既定のloopback配備は残し、確定した実機bindは非公開の配備情報として照合する。宅外公開を許可する契約ではない。
+- 正本の既定のbindは変更しない。現地で確認し承認した値をリポジトリ外のファイルに {"profile":"home-dual-access","bind_scopes":{"portal":"<現地で確認したscope>"}} の形で記録し、静的検査・スナップショット診断の両方に --site-profile で渡せる。検査対象の選択だけで、ポート開放や設定変更は行わない。差を消すために未承認の値を採用しない。
+- 経路障害時は両経路をそれぞれ許可された端末から確認する。同じ画面の200でも他方を確認したことにはならない。LLMの8091はループバックの埋め込みと異なるインターフェイスのノードに分かれる。
 
 ## 変更契約
 

@@ -54,6 +54,38 @@ class EndpointCatalogTests(unittest.TestCase):
                                              "listeners": [sample, exposed]})
         self.assertIn(("core", "LISTENER_DRIFT"), {(r["endpoint_id"], r["status"]) for r in report})
 
+    def test_two_distinct_portal_ingresses_terminate_on_one_listener(self):
+        routes = {r["id"]: r for r in self.reg["access_routes"]}
+        local, remote = routes["portal-home-direct"], routes["portal-tailnet-serve"]
+        self.assertEqual((local["client_scope"], remote["client_scope"]), ("lan", "tailnet"))
+        self.assertEqual((local["entry"], remote["entry"]), ("portal", "tailnet-portal"))
+        self.assertEqual((local["application"], remote["application"]), ("portal", "portal"))
+        self.assertEqual((local["path"], remote["path"]), ("/living", "/living"))
+        self.assertEqual(self.byid[remote["entry"]]["forwards_to"], "portal")
+
+    def test_unrelated_or_unregistered_access_path_is_rejected(self):
+        reg = copy.deepcopy(self.reg)
+        reg["access_routes"][1]["application"] = "board-studio"
+        self.assertTrue(any("forwarded route" in e for e in static.validate(reg, self.eco)))
+        reg = copy.deepcopy(self.reg)
+        reg["access_routes"][0]["path"] = "/not-registered"
+        self.assertTrue(any("undeclared access" in e for e in static.validate(reg, self.eco)))
+
+    def test_private_bind_expectation_applies_only_to_declared_direct_route(self):
+        from endpoint_site_profile import effective_registry
+        site = {"profile": "home-dual-access", "bind_scopes": {"portal": "lan"}}
+        selected = effective_registry(self.reg, site)
+        self.assertEqual(next(e["scope"] for e in selected["endpoints"] if e["id"] == "portal"), "lan")
+        self.assertEqual(self.byid["portal"]["scope"], "loopback")
+        self.assertEqual(static.validate(selected, self.eco), [])
+        snap = {"host": "control", "complete": False, "listeners": [
+                {"owner": self.byid["portal"]["owner"], "transport": "tcp", "scope": "lan",
+                 "port": self.byid["portal"]["port"], "endpoint_id": "portal"}]}
+        self.assertIn(("portal", "LISTENER_CONFIRMED"),
+                      {(r["endpoint_id"], r["status"]) for r in runtime.diagnose(selected, snap)})
+        with self.assertRaises(ValueError):
+            effective_registry(self.reg, {"profile": "home-dual-access", "bind_scopes": {"core": "lan"}})
+
     def test_profile_colocation_requires_explicit_choice(self):
         alloc = {"hosts": {"k2-profile": "box", "muse-profile": "box"}}
         self.assertTrue(any("binding collision" in e and "muse-glimmer" in e

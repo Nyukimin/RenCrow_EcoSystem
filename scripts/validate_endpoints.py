@@ -225,6 +225,40 @@ def validate(registry, ecosystem, topology=None):
                 errors.append("duplicate client route at index " + str(idx))
             duplicates.add(key)
 
+    # Access routes name client paths into an existing listener. They do not
+    # allocate another socket, broaden a bind, or authorize a new publication.
+    access = registry.get("access_routes", [])
+    if not isinstance(access, list):
+        errors.append("access_routes must be an array")
+    else:
+        seen_access = set()
+        for route in access:
+            fields = {"id", "profile", "client_scope", "entry", "application", "kind", "path"}
+            if not isinstance(route, dict) or set(route) != fields or not all(
+                isinstance(route[k], str) for k in fields):
+                errors.append("invalid access route"); continue
+            key, scope = route["id"], route["client_scope"]
+            if (not SYMBOL.fullmatch(key) or not SYMBOL.fullmatch(route["profile"]) or
+                key in seen_access or scope not in ("loopback", "lan", "tailnet")):
+                errors.append("invalid or duplicate scoped access route"); continue
+            seen_access.add(key)
+            entry, app = by_id.get(route["entry"]), by_id.get(route["application"])
+            if not entry or not app or entry["transport"] != "tcp" or app["transport"] != "tcp":
+                errors.append("unknown or non-TCP access route endpoint: " + key); continue
+            if any(route["path"] not in ep.get("paths", []) for ep in (entry, app)):
+                errors.append("undeclared access route path: " + key)
+            if route["kind"] == "direct":
+                if entry is not app or entry.get("forwards_to"):
+                    errors.append("direct route must use the application listener: " + key)
+            elif route["kind"] == "forwarded":
+                cur, visited = entry, set()
+                while cur and cur["id"] not in visited and cur is not app:
+                    visited.add(cur["id"]); cur = by_id.get(cur.get("forwards_to"))
+                if entry is app or cur is not app or scope != entry["scope"]:
+                    errors.append("forwarded route does not resolve to the specified application/scope: " + key)
+            else:
+                errors.append("invalid access route kind: " + key)
+
     # Optional private installation topology maps multiple logical roles to the
     # same symbolic physical host. Only explicitly conditional endpoints may
     # be excluded, for mutually exclusive development/profile allocations.
@@ -291,9 +325,16 @@ def main(argv=None):
     ap.add_argument("--registry", type=Path, default=ROOT / "config" / "endpoints.json")
     ap.add_argument("--ecosystem", type=Path, default=ROOT / "ecosystem.yaml")
     ap.add_argument("--topology", type=Path, help="Private symbolic physical-host mapping; exclude_endpoints allows opt-out of conditional listeners only")
+    ap.add_argument("--site-profile", type=Path, help="private confirmed bind expectations for a registered site access route")
     args = ap.parse_args(argv)
     try:
-        errors = validate(read_json(args.registry), read_json(args.ecosystem), read_json(args.topology) if args.topology else None)
+        reg = read_json(args.registry)
+        eco = read_json(args.ecosystem)
+        topo = read_json(args.topology) if args.topology else None
+        errors = validate(reg, eco, topo)
+        if args.site_profile and not errors:
+            from endpoint_site_profile import effective_registry
+            errors = validate(effective_registry(reg, read_json(args.site_profile)), eco, topo)
     except (OSError, ValueError, TypeError, KeyError, RecursionError) as exc:
         print("INVALID registry or ecosystem: " + type(exc).__name__, file=sys.stderr)
         return 1

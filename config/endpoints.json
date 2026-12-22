@@ -68,7 +68,7 @@
       "transport": "tcp",
       "scope": "loopback",
       "owner": "rencrow-portal",
-      "source": "ecosystem.yaml:components/portal",
+      "source": "ecosystem.yaml and docs/host-207-transition.md: base loopback probe/bind; see access_routes for site opt-in direct LAN. Never derive effective bind from a health URL.",
       "status": "active",
       "tls": false,
       "auth": "unknown",
@@ -83,7 +83,10 @@
       "depends": [
         "core"
       ],
-      "service": "com.rencrow.portal"
+      "service": "com.rencrow.portal",
+      "paths": [
+        "/living"
+      ]
     },
     {
       "id": "board-comm",
@@ -1001,7 +1004,7 @@
       "scope": "loopback",
       "port": 18770,
       "owner": "rencrow-vision",
-      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Placement exception: compare with vision-gateway 8770 before adoption.",
+      "source": "Control-role deployment: the selected vision.yaml explicitly overrides the upstream default 8770. Its configured listener port and local process ownership match.",
       "status": "active",
       "tls": null,
       "auth": "unknown"
@@ -1014,7 +1017,7 @@
       "scope": "loopback",
       "port": 18797,
       "owner": "person-related-catalog-provider",
-      "source": "Existing deployment: local supervisor process + socket ownership observed; not a grant to expose, change bind, or restart. Placement exception: compare with person-catalog 18087 before adoption.",
+      "source": "Control-role deployment: explicit service-level provider address override. Effective listener port and process ownership match; upstream fallback remains 18087.",
       "status": "active",
       "tls": null,
       "auth": "unknown"
@@ -1282,7 +1285,8 @@
       "auth": "transport",
       "forwards_to": "portal",
       "paths": [
-        "/"
+        "/",
+        "/living"
       ]
     }
   ],
@@ -1378,5 +1382,25 @@
     "/components/music/deployment/go_binaries/0/runtime_identity/url": "music",
     "/components/movie/deployment/go_binaries/0/runtime_identity/url": "movie",
     "/components/world/deployment/go_binaries/0/runtime_identity/urls/0": "world"
-  }
+  },
+  "access_routes": [
+    {
+      "id": "portal-home-direct",
+      "client_scope": "lan",
+      "entry": "portal",
+      "application": "portal",
+      "path": "/living",
+      "kind": "direct",
+      "profile": "home-dual-access"
+    },
+    {
+      "id": "portal-tailnet-serve",
+      "client_scope": "tailnet",
+      "entry": "tailnet-portal",
+      "application": "portal",
+      "path": "/living",
+      "kind": "forwarded",
+      "profile": "home-dual-access"
+    }
+  ]
 }

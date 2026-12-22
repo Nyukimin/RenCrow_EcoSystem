@@ -194,10 +194,14 @@ def main(argv=None):
     parser.add_argument("--registry", type=Path, default=ROOT / "config" / "endpoints.json")
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--site-profile", type=Path, help="private confirmed bind expectations for this deployment")
     args = parser.parse_args(argv)
     try:
-        report = diagnose(json.loads(args.registry.read_text(encoding="utf-8-sig")),
-                          json.loads(args.snapshot.read_text(encoding="utf-8-sig")))
+        reg = json.loads(args.registry.read_text(encoding="utf-8-sig"))
+        if args.site_profile:
+            from endpoint_site_profile import effective_registry
+            reg = effective_registry(reg, json.loads(args.site_profile.read_text(encoding="utf-8-sig")))
+        report = diagnose(reg, json.loads(args.snapshot.read_text(encoding="utf-8-sig")))
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         print("Invalid registry/snapshot; no probes executed.", file=sys.stderr)
         return 2

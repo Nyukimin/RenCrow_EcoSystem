@@ -1,5 +1,8 @@
 # Host 207 transition — 2026-10-25
 
+> この文書は移行時点の構成記録。現在のPORTAL配備で利用する宅内直結とTailscale経由の区別は[通信台帳](endpoint-registry.md)の home-dual-access を参照。
+
+
 利用者の指示により、COREとPORTALのメインhostをUbuntu host 206からmacOSのM5 Mac
 host 207へ移設した。本文は配置と観測結果の記録であり、各ownerの製品契約やMigration
 Artifactの受入を置き換えない。host固有の設定、認証情報、DB、復旧image、runtime logはGit外に保持する。
