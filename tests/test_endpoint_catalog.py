@@ -22,6 +22,20 @@ class EndpointCatalogTests(unittest.TestCase):
         self.assertEqual(set(self.reg["components"]), set(self.eco["components"]))
         self.assertEqual(set(self.reg["profiles"]), set(self.eco["runtime_profiles"]))
 
+    def test_missing_lumina_listener_flags_active_route_not_reserved_port(self):
+        ep = self.byid["lumina-tunnel-health"]
+        self.assertEqual((ep["scope"], ep["depends"]), ("loopback", ["board-comm"]))
+        kit = self.byid["kit-tunnel-health"]
+        listener = {key: kit[key] for key in ("transport", "scope", "port", "owner")}
+        report = runtime.diagnose(self.reg, {
+            "host": ep["host"], "complete": True,
+            "listeners": [dict(listener, endpoint_id=kit["id"])],
+            "receipts": [{"endpoint_id": kit["id"], "path": kit["health"]["path"], "status_code": 200}],
+        })
+        statuses = {(r["endpoint_id"], r["status"]) for r in report}
+        self.assertIn((kit["id"], "HEALTH_CONFIRMED"), statuses)
+        self.assertIn((ep["id"], "MISSING_LISTENER"), statuses)
+
     def test_loopback_ui_aliases_do_not_replace_bot_ingress(self):
         for alias in ("board-ui", "board-ui-alt"):
             self.assertEqual(self.byid[alias]["forwards_to"], "board-studio")
