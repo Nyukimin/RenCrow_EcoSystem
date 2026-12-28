@@ -58,3 +58,5 @@ Codexコンテキスト整理・要約・引き継ぎ仕様（v0.2草稿はrepo�
 [WORLD R08–R10 未決事項とルミナ決定案](world-r08-r10-open-decisions.md) — CORE projection契約、復元epoch、R09/R10生活行動、canonical route、geometry PoCの決定案と実装順序。
 
 - [共通・module固有ルールの配置](rule-layout.md): 指示の正本、適用条件、配布と検証。
+
+- [全モジュール・リエンジニアリング仕様書 v1.0](RenCrow_Reengineering_Spec_v1.md) — 設計案。全モジュールの棚卸し、責務・処理経路の再設計、再利用判断、AI実装の再発防止と段階移行。
