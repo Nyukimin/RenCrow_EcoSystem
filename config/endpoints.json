@@ -22,7 +22,8 @@
     "harness": "Planned; no confirmed fixed port.",
     "world": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
     "storyplayer": "Planned integration; no confirmed fixed port.",
-    "workspace": "Private deployment overlay/CLI; do not commit local addresses or credentials."
+    "workspace": "Private deployment overlay/CLI; do not commit local addresses or credentials.",
+    "communication": "Reserved BD1 relay; disabled pending exact private scopes and same-generation acceptance."
   },
   "profiles": {
     "gpt120b": "gpt120b-proxy, gpt120b-backend",
@@ -1288,6 +1289,34 @@
         "/",
         "/living"
       ]
+    },
+    {
+      "id": "bd1-relay",
+      "component": "communication",
+      "host": "control",
+      "transport": "tcp",
+      "scope": "loopback",
+      "owner": "communication-bd1",
+      "source": "RenCrow_Communication/docs/BD1-verification.md (reserved conditional candidate; not deployed)",
+      "status": "reserved",
+      "tls": false,
+      "auth": "required",
+      "port": 18795,
+      "health": {
+        "path": "/health/ready",
+        "codes": [
+          200
+        ],
+        "readiness": true
+      },
+      "depends": [
+        "board-comm"
+      ],
+      "service": "com.rencrow.communication-bd1",
+      "paths": [
+        "/v1/documents/pending",
+        "/v1/documents/changes"
+      ]
     }
   ],
   "client_routes": [
@@ -1350,6 +1379,16 @@
       "client": "image",
       "target": "comfy-forward",
       "source": "RenCrow_IMAGE/docs/Deploy_ComfyUI_Profiles_204.md"
+    },
+    {
+      "client": "core",
+      "target": "bd1-relay",
+      "source": "RenCrow_Communication BD1 scoped relay contract (conditional)"
+    },
+    {
+      "client": "communication",
+      "target": "board-comm",
+      "source": "RenCrow_Communication BD1 scoped relay contract (conditional)"
     }
   ],
   "catalog_bindings": {
@@ -1381,7 +1420,8 @@
     "/components/image/deployment/user_systemd/0/url": "image-gateway",
     "/components/music/deployment/go_binaries/0/runtime_identity/url": "music",
     "/components/movie/deployment/go_binaries/0/runtime_identity/url": "movie",
-    "/components/world/deployment/go_binaries/0/runtime_identity/urls/0": "world"
+    "/components/world/deployment/go_binaries/0/runtime_identity/urls/0": "world",
+    "/components/communication/deployment/go_binaries/0/runtime_identity/url": "bd1-relay"
   },
   "access_routes": [
     {
