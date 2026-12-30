@@ -580,7 +580,7 @@
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-            "version": "2ed6860b2d9eb0c88afdc3b767d9c1f56f706e18",
+            "version": "0bac19da04a6dc00d1d8c2fcd0fa9207472e6078",
             "runtime_identity": {
               "kind": "http_json",
               "urls": [
@@ -595,10 +595,10 @@
                   "schema_version": 1,
                   "module": "github.com/Nyukimin/RenCrow_BOARD",
                   "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-                  "source_revision": "2ed6860b2d9eb0c88afdc3b767d9c1f56f706e18",
+                  "source_revision": "0bac19da04a6dc00d1d8c2fcd0fa9207472e6078",
                   "source_modified": false,
-                  "build_id": "local:board:2ed6860b2d9e:3D56E121-CA45-43CF-A7AF-EB31BFFC57C7",
-                  "built_at": "2026-12-30T01:35:23Z",
+                  "build_id": "local:board:0bac19da04a6:902E3940-42E3-40FC-9A3E-5BD30CD7ED4A",
+                  "built_at": "2026-12-30T03:11:21Z",
                   "goos": "darwin",
                   "goarch": "arm64",
                   "component": "board",
@@ -606,8 +606,8 @@
                   "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
                   "artifact": {
                     "name": "rencrow-board",
-                    "size": 17258226,
-                    "sha256": "b32a80825ba1e976e6b637d620d4b0947dc2b09bb5bd4232ca458537b0c8e3e7"
+                    "size": 17274738,
+                    "sha256": "d0bc4056ef0981a81c5a2e235646b111f69e66d565649c8a28cd59c5c6f11ca5"
                   },
                   "ci": {
                     "run_id": null,
@@ -615,8 +615,8 @@
                     "url": null
                   }
                 },
-                "adopted_at": "2026-12-30T01:41:25Z",
-                "acceptance_ref": "Owner-directed BOARD 207 communication/Studio adoption, 2026-12-30 JST; isolated Go/race/vet/browser tests and live owner desktop/mobile SSE readback passed; only the two declared resident endpoints"
+                "adopted_at": "2026-12-30T03:12:59Z",
+                "acceptance_ref": "Owner-requested Studio external task view 2026-12-30 JST; isolated unit/race/vet/browser and live owner desktop/mobile exact shared source passed; only two existing BOARD resident endpoints"
               }
             }
           },
