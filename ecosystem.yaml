@@ -580,7 +580,7 @@
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-            "version": "84a8d5c66919c748719a6b8ad38bda7e01f917b2",
+            "version": "0bac19da04a6dc00d1d8c2fcd0fa9207472e6078",
             "runtime_identity": {
               "kind": "http_json",
               "urls": [
@@ -592,31 +592,31 @@
             "adopted_builds": {
               "darwin-arm64": {
                 "candidate": {
+                  "schema_version": 1,
+                  "module": "github.com/Nyukimin/RenCrow_BOARD",
+                  "main_package": "github.com/Nyukimin/RenCrow_BOARD",
+                  "source_revision": "0bac19da04a6dc00d1d8c2fcd0fa9207472e6078",
+                  "source_modified": false,
+                  "build_id": "local:board:0bac19da04a6:902E3940-42E3-40FC-9A3E-5BD30CD7ED4A",
+                  "built_at": "2026-12-30T03:11:21Z",
+                  "goos": "darwin",
+                  "goarch": "arm64",
+                  "component": "board",
+                  "repository": "Nyukimin/RenCrow_BOARD",
+                  "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
                   "artifact": {
                     "name": "rencrow-board",
-                    "sha256": "c6242f7b34451519706ff6335813589c324acb83de0bb31eed5c7be879710a10",
-                    "size": 14854802
+                    "size": 17274738,
+                    "sha256": "d0bc4056ef0981a81c5a2e235646b111f69e66d565649c8a28cd59c5c6f11ca5"
                   },
-                  "build_id": "gha:Nyukimin/RenCrow_BOARD:47591682306:1:darwin/arm64:github.com/Nyukimin/RenCrow_BOARD",
-                  "built_at": "2026-12-06T01:10:49Z",
                   "ci": {
-                    "run_attempt": 1,
-                    "run_id": "47591682306",
-                    "url": "https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47591682306"
-                  },
-                  "component": "board",
-                  "goarch": "arm64",
-                  "goos": "darwin",
-                  "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
-                  "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-                  "module": "github.com/Nyukimin/RenCrow_BOARD",
-                  "repository": "Nyukimin/RenCrow_BOARD",
-                  "schema_version": 1,
-                  "source_modified": false,
-                  "source_revision": "84a8d5c66919c748719a6b8ad38bda7e01f917b2"
+                    "run_id": null,
+                    "run_attempt": null,
+                    "url": null
+                  }
                 },
-                "adopted_at": "2026-12-06T01:16:43Z",
-                "acceptance_ref": "Local focused Go tests and vet passed; full CI tests explicitly skipped by build-only dispatch: https://github.com/Nyukimin/RenCrow_BOARD/actions/runs/47591682306"
+                "adopted_at": "2026-12-30T03:12:59Z",
+                "acceptance_ref": "Owner-requested Studio external task view 2026-12-30 JST; isolated unit/race/vet/browser and live owner desktop/mobile exact shared source passed; only two existing BOARD resident endpoints"
               }
             }
           },
