@@ -580,7 +580,7 @@
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-            "version": "d400422022a27ddf275c58ac9f96bff7907680ee",
+            "version": "a0c2a66b4ac6f80315aac1c91a06cac020f488a7",
             "runtime_identity": {
               "kind": "http_json",
               "urls": [
@@ -592,31 +592,31 @@
             "adopted_builds": {
               "darwin-arm64": {
                 "candidate": {
-                  "schema_version": 1,
-                  "module": "github.com/Nyukimin/RenCrow_BOARD",
-                  "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-                  "source_revision": "d400422022a27ddf275c58ac9f96bff7907680ee",
-                  "source_modified": false,
-                  "build_id": "local:board:d400422022a2:F7BB0036-86D8-4E17-B278-4AD4BD3B5614",
-                  "built_at": "2026-12-30T03:34:35Z",
-                  "goos": "darwin",
-                  "goarch": "arm64",
-                  "component": "board",
-                  "repository": "Nyukimin/RenCrow_BOARD",
-                  "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
                   "artifact": {
                     "name": "rencrow-board",
-                    "size": 17274898,
-                    "sha256": "6b3ffd5215132ae03bbabce3bdf7171071c90cb7f52d4de3972c0cc32852378f"
+                    "sha256": "cdd7183a5b7839fa3a08ae14342d9007e8a5ca53d1dcd31671bc90822fcf3dec",
+                    "size": 17648162
                   },
+                  "build_id": "local:024101432be842a78fad63ec584be48d",
+                  "built_at": "2026-12-30T04:00:10Z",
                   "ci": {
-                    "run_id": null,
                     "run_attempt": null,
+                    "run_id": null,
                     "url": null
-                  }
+                  },
+                  "component": "board",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_BOARD",
+                  "module": "github.com/Nyukimin/RenCrow_BOARD",
+                  "repository": "Nyukimin/RenCrow_BOARD",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "a0c2a66b4ac6f80315aac1c91a06cac020f488a7"
                 },
-                "adopted_at": "2026-12-30T03:36:35Z",
-                "acceptance_ref": "Owner-requested unified agent cards and task inventory 2026-12-30 JST; isolated 17-actor desktop/mobile and live owner 17-card shared inventory exact readback; existing 2 endpoints only"
+                "adopted_at": "2026-12-30T04:04:06Z",
+                "acceptance_ref": "2026-12-30 JST: canonical and Studio verified source/build identity after initial dedicated-key recovery; existing Studio feature preserved; new scope, old credential rejection and owner/anonymous access checks passed"
               }
             }
           },
@@ -2290,10 +2290,10 @@
     "communication": {
       "repository": "Nyukimin/RenCrow_Communication",
       "workspace_path": "./RenCrow_Communication",
-      "version": "e5f337dd9f5c8a39a16c45ade83b8bb81ec70867",
+      "version": "008cde4fedda0cd23d125a22e1e9697609cee855",
       "required": false,
       "distribution": "binary",
-      "role": "Conditional private loopback relay for committed BD1 document references only; no production authorization or deployment implied by reservation.",
+      "role": "Private loopback relay for committed BD1 reference metadata only; installed user background KeepAlive validated; producer migration and root monitor admission remain separate.",
       "runtime": {
         "primary": {
           "implementation": "go",
@@ -2308,11 +2308,41 @@
             "module": "github.com/Nyukimin/RenCrow_Communication",
             "main_package": "github.com/Nyukimin/RenCrow_Communication/cmd/rencrow-communication",
             "installed_path": "%h/.local/bin/rencrow-communication",
-            "version": "e5f337dd9f5c8a39a16c45ade83b8bb81ec70867",
+            "version": "008cde4fedda0cd23d125a22e1e9697609cee855",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18795/health/live?include_build=1",
               "build_path": "build"
+            },
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "artifact": {
+                    "name": "rencrow-communication",
+                    "sha256": "9adee79054a2151a5bc9bdf09988ad825c361a5688ba57e2f6903c32955ddd21",
+                    "size": 15583586
+                  },
+                  "build_id": "local:d6f624e1827145b780296650969d7606",
+                  "built_at": "2026-12-30T03:50:33Z",
+                  "ci": {
+                    "run_attempt": null,
+                    "run_id": null,
+                    "url": null
+                  },
+                  "component": "communication",
+                  "goarch": "arm64",
+                  "goos": "darwin",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Communication/internal/buildinfo",
+                  "main_package": "github.com/Nyukimin/RenCrow_Communication/cmd/rencrow-communication",
+                  "module": "github.com/Nyukimin/RenCrow_Communication",
+                  "repository": "Nyukimin/RenCrow_Communication",
+                  "schema_version": 1,
+                  "source_modified": false,
+                  "source_revision": "008cde4fedda0cd23d125a22e1e9697609cee855"
+                },
+                "adopted_at": "2026-12-30T04:04:06Z",
+                "acceptance_ref": "2026-12-30 JST: actual isolated-to-loopback service start/restart; live/ready 200, authenticated empty pending and change hint, anonymous 401; no document delivery or producer switch asserted"
+              }
             }
           }
         ]

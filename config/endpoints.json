@@ -23,7 +23,7 @@
     "world": "Registered; see named listeners and client routes. A documented contract is not proof of current readiness.",
     "storyplayer": "Planned integration; no confirmed fixed port.",
     "workspace": "Private deployment overlay/CLI; do not commit local addresses or credentials.",
-    "communication": "Reserved BD1 relay; disabled pending exact private scopes and same-generation acceptance."
+    "communication": "Loopback-only BD1 relay installed; authenticated reference metadata and Ready validated. Producer cutover and root stack-monitor registration remain separate."
   },
   "profiles": {
     "gpt120b": "gpt120b-proxy, gpt120b-backend",
@@ -1297,8 +1297,8 @@
       "transport": "tcp",
       "scope": "loopback",
       "owner": "communication-bd1",
-      "source": "RenCrow_Communication/docs/BD1-verification.md (reserved conditional candidate; not deployed)",
-      "status": "reserved",
+      "source": "RenCrow_Communication/docs/BD1-verification.md (actual loopback KeepAlive and Ready verified; root monitor and producer cutover separate)",
+      "status": "active",
       "tls": false,
       "auth": "required",
       "port": 18795,
@@ -1383,12 +1383,12 @@
     {
       "client": "core",
       "target": "bd1-relay",
-      "source": "RenCrow_Communication BD1 scoped relay contract (conditional)"
+      "source": "RenCrow_Communication BD1 scoped relay contract; CORE source switch pending"
     },
     {
       "client": "communication",
       "target": "board-comm",
-      "source": "RenCrow_Communication BD1 scoped relay contract (conditional)"
+      "source": "RenCrow_Communication BD1 scoped relay contract; actual pinned upstream Ready verified"
     }
   ],
   "catalog_bindings": {
