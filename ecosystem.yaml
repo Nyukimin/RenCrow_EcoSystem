@@ -241,7 +241,7 @@
     "portal": {
       "repository": "Nyukimin/RenCrow_PORTAL",
       "workspace_path": "./RenCrow_PORTAL",
-      "version": "a249e01db50ac576446805a84ee40ec78c4b4a7f",
+      "version": "74b9fa2144f46eb858c94b0affad9364995573e2",
       "required": false,
       "distribution": "binary",
       "role": "Web interaction profile for Chat and IdleChat through the allowlisted CORE Public API",
@@ -251,7 +251,7 @@
             "module": "github.com/Nyukimin/RenCrow_PORTAL",
             "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
             "installed_path": "%h/.local/bin/rencrow-portal",
-            "version": "d6ca9be8ec967a402abb29dcaea0dc651a4b864d",
+            "version": "74b9fa2144f46eb858c94b0affad9364995573e2",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18791/health/live?include_build=1",
@@ -260,31 +260,31 @@
             "adopted_builds": {
               "darwin-arm64": {
                 "candidate": {
+                  "schema_version": 1,
+                  "module": "github.com/Nyukimin/RenCrow_PORTAL",
+                  "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
+                  "source_revision": "74b9fa2144f46eb858c94b0affad9364995573e2",
+                  "source_modified": false,
+                  "build_id": "house-relay-74b9fa2-private",
+                  "built_at": "2026-12-30T03:58:59Z",
+                  "goos": "darwin",
+                  "goarch": "arm64",
+                  "component": "portal",
+                  "repository": "Nyukimin/RenCrow_PORTAL",
+                  "identity_package": "github.com/Nyukimin/RenCrow_PORTAL/internal/buildinfo",
                   "artifact": {
                     "name": "rencrow-portal-darwin-arm64",
-                    "sha256": "95bcb4f8013d95c057117419a73e7e0f0a795600b7f4ea2000d217f22a9a708a",
-                    "size": 96868962
+                    "sha256": "b69eb9ac120a4247348f35cfa41bf90054c07feb90f2c5301b0424a1cf86b43f",
+                    "size": 107753842
                   },
-                  "build_id": "local:9797783c1a304460b4d53c8ba3e1e60f",
-                  "built_at": "2026-12-06T03:17:13Z",
                   "ci": {
-                    "run_attempt": null,
                     "run_id": null,
+                    "run_attempt": null,
                     "url": null
-                  },
-                  "component": "portal",
-                  "goarch": "arm64",
-                  "goos": "darwin",
-                  "identity_package": "github.com/Nyukimin/RenCrow_PORTAL/internal/buildinfo",
-                  "main_package": "github.com/Nyukimin/RenCrow_PORTAL/cmd/rencrow-portal",
-                  "module": "github.com/Nyukimin/RenCrow_PORTAL",
-                  "repository": "Nyukimin/RenCrow_PORTAL",
-                  "schema_version": 1,
-                  "source_modified": false,
-                  "source_revision": "d6ca9be8ec967a402abb29dcaea0dc651a4b864d"
+                  }
                 },
-                "adopted_at": "2026-12-06T03:17:16Z",
-                "acceptance_ref": "LIVING last observed meeting seats and heartbeat refresh recovery verified on Darwin arm64. Source https://github.com/Nyukimin/RenCrow_PORTAL/commit/d6ca9be8ec967a402abb29dcaea0dc651a4b864d"
+                "adopted_at": "2026-12-30T04:08:00Z",
+                "acceptance_ref": "PORTAL 74b9fa2: optional HOUSE pack locally verified; combined bounded relay; regression and production readiness, exact asset digests and existing service identities verified; no private assets published. Historical correction backend acceptance separate."
               }
             }
           },
