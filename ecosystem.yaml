@@ -580,43 +580,84 @@
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-            "version": "a0c2a66b4ac6f80315aac1c91a06cac020f488a7",
+            "version": "2dfb7e252eebea5fa6479fb5bbcb1fdf6aabb607",
             "runtime_identity": {
               "kind": "http_json",
-              "urls": [
-                "http://127.0.0.1:18792/health/live?include_build=1",
-                "http://127.0.0.1:18808/health/live?include_build=1"
-              ],
+              "url": "http://127.0.0.1:18792/health/live?include_build=1",
               "build_path": "build"
             },
+            "deployment_instance": "canonical",
+            "observed_path": "%h/.rencrow/board-communication/releases/board-main-397c49a25e286f89",
             "adopted_builds": {
               "darwin-arm64": {
                 "candidate": {
+                  "schema_version": 1,
+                  "module": "github.com/Nyukimin/RenCrow_BOARD",
+                  "main_package": "github.com/Nyukimin/RenCrow_BOARD",
+                  "source_revision": "2dfb7e252eebea5fa6479fb5bbcb1fdf6aabb607",
+                  "source_modified": false,
+                  "build_id": "local:89667d310fcec1b07238dd3af81a903a",
+                  "built_at": "2026-12-31T02:25:31Z",
+                  "goos": "darwin",
+                  "goarch": "arm64",
+                  "component": "board",
+                  "repository": "Nyukimin/RenCrow_BOARD",
+                  "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
                   "artifact": {
                     "name": "rencrow-board",
-                    "sha256": "cdd7183a5b7839fa3a08ae14342d9007e8a5ca53d1dcd31671bc90822fcf3dec",
-                    "size": 17648162
+                    "sha256": "cd72bf564d5005c7933f959d9c6c1caabad0dfc1d2df0dc249d2fb2379d01ee5",
+                    "size": 18054658
                   },
-                  "build_id": "local:024101432be842a78fad63ec584be48d",
-                  "built_at": "2026-12-30T04:00:10Z",
                   "ci": {
-                    "run_attempt": null,
                     "run_id": null,
+                    "run_attempt": null,
                     "url": null
-                  },
-                  "component": "board",
-                  "goarch": "arm64",
-                  "goos": "darwin",
-                  "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
-                  "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-                  "module": "github.com/Nyukimin/RenCrow_BOARD",
-                  "repository": "Nyukimin/RenCrow_BOARD",
-                  "schema_version": 1,
-                  "source_modified": false,
-                  "source_revision": "a0c2a66b4ac6f80315aac1c91a06cac020f488a7"
+                  }
                 },
-                "adopted_at": "2026-12-30T04:04:06Z",
-                "acceptance_ref": "2026-12-30 JST: canonical and Studio verified source/build identity after initial dedicated-key recovery; existing Studio feature preserved; new scope, old credential rejection and owner/anonymous access checks passed"
+                "adopted_at": "2026-12-31T02:31:58Z",
+                "acceptance_ref": "2026-12-31 JST actual resident BOARD build; default-disabled source change, exact installed identity and existing auth, journal and service checks. Delivery transition and external effect acceptance separate."
+              }
+            }
+          },
+          {
+            "module": "github.com/Nyukimin/RenCrow_BOARD",
+            "main_package": "github.com/Nyukimin/RenCrow_BOARD",
+            "version": "059a21f763be075d420151978d72f587121fce6e",
+            "runtime_identity": {
+              "kind": "http_json",
+              "url": "http://127.0.0.1:18808/health/live?include_build=1",
+              "build_path": "build"
+            },
+            "deployment_instance": "studio",
+            "observed_path": "%h/.rencrow/board-studio-live/main-397c49a25e286f89/board-studio-397c49a25e286f89",
+            "adopted_builds": {
+              "darwin-arm64": {
+                "candidate": {
+                  "schema_version": 1,
+                  "module": "github.com/Nyukimin/RenCrow_BOARD",
+                  "main_package": "github.com/Nyukimin/RenCrow_BOARD",
+                  "source_revision": "059a21f763be075d420151978d72f587121fce6e",
+                  "source_modified": false,
+                  "build_id": "local:a10b0e50e5461fce2370edcff6e2f39e",
+                  "built_at": "2026-12-31T02:25:34Z",
+                  "goos": "darwin",
+                  "goarch": "arm64",
+                  "component": "board",
+                  "repository": "Nyukimin/RenCrow_BOARD",
+                  "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
+                  "artifact": {
+                    "name": "rencrow-board",
+                    "sha256": "35243fcf5366dc3f5014506b1df9930cb36987ce41f8e02d4e1017cfe2e1786d",
+                    "size": 17918066
+                  },
+                  "ci": {
+                    "run_id": null,
+                    "run_attempt": null,
+                    "url": null
+                  }
+                },
+                "adopted_at": "2026-12-31T02:31:58Z",
+                "acceptance_ref": "2026-12-31 JST actual resident BOARD build; default-disabled source change, exact installed identity and existing auth, journal and service checks. Delivery transition and external effect acceptance separate."
               }
             }
           },
