@@ -252,32 +252,47 @@ def match_component(module: str, components: dict[str, dict[str, Any]]) -> str |
     return best[1] if best else None
 
 
-def go_binary_pin(component: dict[str, Any], module: str, main_package: str) -> str:
-    """Return an artifact pin when declared, otherwise the component source pin."""
+def _go_binary_declaration(
+    component: dict[str, Any], module: str, main_package: str,
+    binary_path: str | None, workspace: Path | None,
+) -> tuple[dict[str, Any] | None, bool]:
+    """Resolve a declared package without guessing among observed instances."""
     deployment = component.get("deployment")
     declarations = deployment.get("go_binaries", []) if isinstance(deployment, dict) else []
-    for declaration in declarations:
-        if not isinstance(declaration, dict):
-            continue
-        if declaration.get("module") == module and declaration.get("main_package") == main_package:
-            return str(declaration.get("version", ""))
-    return str(component.get("version", ""))
+    matches = [item for item in declarations if isinstance(item, dict)
+               and item.get("module") == module and item.get("main_package") == main_package]
+    if not matches:
+        return None, False
+    if len(matches) == 1 and "deployment_instance" not in matches[0]:
+        return matches[0], True
+    if binary_path is not None and workspace is not None:
+        exact = [item for item in matches if "observed_path" in item
+                 and str(_installed_file_path(item["observed_path"], workspace)) == binary_path]
+        if len(exact) == 1:
+            return exact[0], True
+    return None, True
+
+
+def go_binary_pin(
+    component: dict[str, Any], module: str, main_package: str,
+    *, binary_path: str | None = None, workspace: Path | None = None,
+) -> str:
+    """Return exact artifact pin; never fall back across ambiguous deployments."""
+    declaration, declared = _go_binary_declaration(component, module, main_package, binary_path, workspace)
+    if declaration is not None:
+        return str(declaration.get("version", ""))
+    return "" if declared else str(component.get("version", ""))
 
 
 def has_managed_install_path(
-    component: dict[str, Any], module: str, main_package: str
+    component: dict[str, Any], module: str, main_package: str,
+    *, binary_path: str | None = None, workspace: Path | None = None,
 ) -> bool | None:
-    """Whether this declared binary has an installed-file owner in the catalog."""
-    deployment = component.get("deployment")
-    declarations = deployment.get("go_binaries", []) if isinstance(deployment, dict) else []
-    for declaration in declarations:
-        if (
-            isinstance(declaration, dict)
-            and declaration.get("module") == module
-            and declaration.get("main_package") == main_package
-        ):
-            return "installed_path" in declaration
-    return None
+    """Observed paths alone do not authorize deployment."""
+    declaration, declared = _go_binary_declaration(component, module, main_package, binary_path, workspace)
+    if declaration is not None:
+        return "installed_path" in declaration
+    return False if declared else None
 
 
 def commits_between(module_dir: Path, old: str, new: str) -> int | None:
@@ -401,12 +416,18 @@ def collect(
             continue
 
         row["component"] = comp_id
-        row["pin"] = go_binary_pin(components[comp_id], info["module"], info["main_package"])
+        row["pin"] = go_binary_pin(components[comp_id], info["module"], info["main_package"], binary_path=binary, workspace=workspace)
         managed_path_declared = has_managed_install_path(
-            components[comp_id], info["module"], info["main_package"]
+            components[comp_id], info["module"], info["main_package"], binary_path=binary, workspace=workspace
         )
         if managed_path_declared is not None:
             row["managed_path_declared"] = managed_path_declared
+
+        if not row["pin"] and managed_path_declared is False:
+            row["status"] = MISMATCH
+            row["note"] = "declared package, unknown deployment instance; redeployment prohibited"
+            rows.append(row)
+            continue
 
         if not info["revision"]:
             row["status"] = UNSTAMPED

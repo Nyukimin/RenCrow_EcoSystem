@@ -171,6 +171,22 @@ class RuntimeBuildCheckTest(unittest.TestCase):
             item for item in board["deployment"]["go_binaries"]
             if item["main_package"] == "github.com/Nyukimin/RenCrow_BOARD"
         )
+        # Test the original shared-build, multiple-endpoint contract independently
+        # of whether the production catalog now has separate explicit pins.
+        binary = copy.deepcopy(binary)
+        binary.pop("deployment_instance", None)
+        binary.pop("observed_path", None)
+        binary.pop("installed_path", None)
+        binary["runtime_identity"] = {
+            "kind": "http_json", "urls": [
+                "http://127.0.0.1:19303/health",
+                "http://127.0.0.1:19304/health",
+            ], "build_path": "build",
+        }
+        binaries = board["deployment"]["go_binaries"]
+        index = next(i for i, item in enumerate(binaries) if item["main_package"] == binary["main_package"])
+        binaries[:] = [item for item in binaries if item["main_package"] != binary["main_package"]]
+        binaries.insert(index, binary)
         candidate = copy.deepcopy(self.candidate)
         candidate.update(
             component="board",

@@ -7,6 +7,10 @@ on:
         description: Catalog component ID
         required: true
         type: string
+      deployment_instance:
+        description: Exact resident deployment instance (only for explicit instance pins)
+        required: false
+        type: string
       source_repository:
         description: Exact owner/repository that produced the candidate
         required: true
@@ -55,6 +59,7 @@ jobs:
         id: base
         env:
           COMPONENT: ${{ inputs.component }}
+          DEPLOYMENT_INSTANCE: ${{ inputs.deployment_instance }}
           SOURCE_REPOSITORY: ${{ inputs.source_repository }}
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           SOURCE_RUN_ATTEMPT: ${{ inputs.source_run_attempt }}
@@ -72,13 +77,15 @@ jobs:
           from pathlib import Path
 
           values = {key: os.environ[key] for key in (
-              "COMPONENT", "SOURCE_REPOSITORY", "SOURCE_RUN_ID", "SOURCE_RUN_ATTEMPT",
+              "COMPONENT", "DEPLOYMENT_INSTANCE", "SOURCE_REPOSITORY", "SOURCE_RUN_ID", "SOURCE_RUN_ATTEMPT",
               "ARTIFACT_NAME", "EXPECTED_CATALOG_SHA256", "ACCEPTANCE_REF", "TARGET_BRANCH",
           )}
           if values["TARGET_BRANCH"] != "main":
               raise SystemExit("adoption is restricted to the current main branch")
           if not re.fullmatch(r"[a-z][a-z0-9_-]*", values["COMPONENT"]):
               raise SystemExit("component input is invalid")
+          if values["DEPLOYMENT_INSTANCE"] and not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", values["DEPLOYMENT_INSTANCE"]):
+              raise SystemExit("deployment instance input is invalid")
           if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", values["SOURCE_REPOSITORY"]):
               raise SystemExit("source repository input is invalid")
           if len(values["SOURCE_RUN_ID"]) > 20 or not values["SOURCE_RUN_ID"].isdigit() or int(values["SOURCE_RUN_ID"]) <= 0:
@@ -211,10 +218,12 @@ jobs:
           ADOPTED_AT: ${{ steps.candidate.outputs.adopted_at }}
           EXPECTED_CATALOG_SHA256: ${{ inputs.expected_catalog_sha256 }}
           ACCEPTANCE_REF: ${{ inputs.acceptance_ref }}
+          DEPLOYMENT_INSTANCE: ${{ inputs.deployment_instance }}
         run: >-
           python3 scripts/register_build.py
           --manifest ecosystem.yaml
           --candidate "$CANDIDATE_PATH"
+          --deployment-instance "$DEPLOYMENT_INSTANCE"
           --expected-catalog-sha256 "$EXPECTED_CATALOG_SHA256"
           --adopted-at "$ADOPTED_AT"
           --acceptance-ref "$ACCEPTANCE_REF"

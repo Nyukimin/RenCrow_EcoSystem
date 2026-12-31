@@ -351,11 +351,14 @@ def check_manifest(
     component_filter: str | None = None,
     fetcher: Fetcher = _fetch_json,
     main_package_filter: str | None = None,
+    deployment_instance_filter: str | None = None,
 ) -> list[dict[str, Any]]:
     validator.validate_manifest(manifest)
     components = manifest["components"]
     if component_filter is not None and component_filter not in components:
         raise validator.ManifestError(f"unknown component: {component_filter}")
+    if deployment_instance_filter is not None and (component_filter is None or main_package_filter is None):
+        raise validator.ManifestError("--deployment-instance requires --component and --main-package")
     if main_package_filter is not None:
         matches = []
         for component_id, component in components.items():
@@ -367,10 +370,11 @@ def check_manifest(
                 (component_id, binary)
                 for binary in binaries
                 if binary.get("main_package") == main_package_filter
+                and (deployment_instance_filter is None or binary.get("deployment_instance") == deployment_instance_filter)
             )
         if len(matches) != 1:
             raise validator.ManifestError(
-                "--main-package must match exactly one declared binary in the selected scope"
+                "--main-package and optional --deployment-instance must match exactly one declared binary in the selected scope"
             )
         component_filter = matches[0][0]
     selected = (
@@ -387,6 +391,7 @@ def check_manifest(
             binary for binary in binaries
             if isinstance(binary, dict)
             and (main_package_filter is None or binary["main_package"] == main_package_filter)
+            and (deployment_instance_filter is None or binary.get("deployment_instance") == deployment_instance_filter)
         ]
         if not targets:
             not_applicable = _component_n_a(component_id, component)
@@ -419,6 +424,8 @@ def check_manifest(
                 "expected_builds": _expected_builds(binary),
                 "instances": [],
             }
+            if "deployment_instance" in binary:
+                row["deployment_instance"] = binary["deployment_instance"]
             if isinstance(identity, dict) and identity.get("kind") == "cli":
                 row.update(
                     status="N/A",
@@ -471,6 +478,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--component", help="check one declared component")
     parser.add_argument("--main-package", help="check one exact declared Go main import path")
+    parser.add_argument("--deployment-instance", help="exact deployment instance within component and main package")
     parser.add_argument(
         "--workspace",
         required=True,
@@ -491,6 +499,7 @@ def main(argv: list[str] | None = None) -> int:
             identity_api,
             args.component,
             main_package_filter=args.main_package,
+            deployment_instance_filter=args.deployment_instance,
         )
     except (OSError, ValueError, validator.ManifestError) as exc:
         print(json.dumps({"status": "ERROR", "error": str(exc)}, ensure_ascii=False), file=sys.stderr)

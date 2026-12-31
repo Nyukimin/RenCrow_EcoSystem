@@ -286,8 +286,11 @@ class EcosystemManifestTest(unittest.TestCase):
             declarations = self.manifest["components"][component_id]["deployment"]["go_binaries"]
             for main_package in main_packages:
                 matches = [item for item in declarations if item["main_package"] == main_package]
-                self.assertEqual(len(matches), 1, (component_id, main_package))
-                self.assertNotIn("installed_path", matches[0], (component_id, main_package))
+                self.assertTrue(matches, (component_id, main_package))
+                if len(matches) > 1:
+                    self.assertTrue(all("deployment_instance" in item for item in matches))
+                for item in matches:
+                    self.assertNotIn("installed_path", item, (component_id, main_package))
 
     def _remote_gateway_candidate(self) -> tuple[dict, dict]:
         candidate = copy.deepcopy(self.manifest)

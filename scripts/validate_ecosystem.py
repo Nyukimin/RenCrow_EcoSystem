@@ -923,13 +923,15 @@ def _validate_user_systemd_deployment(
     go_binaries = deployment.get("go_binaries", [])
     if not isinstance(go_binaries, list):
         raise ManifestError(f"{location}.go_binaries must be an array")
-    seen_main_packages: set[str] = set()
-    seen_binary_paths: set[str] = set()
+    package_members: dict[str, list[dict[str, Any]]] = {}
+    seen_deployment_instances: set[str] = set()
+    installed_by_path: dict[str, dict[str, Any]] = {}
+    seen_observed_paths: set[str] = set()
     repository_root = f"github.com/{component['repository']}"
     for index, binary in enumerate(go_binaries):
         binary_location = f"{location}.go_binaries[{index}]"
         required = {"module", "main_package", "version"}
-        optional = {"installed_path", "adopted_builds", "runtime_identity"}
+        optional = {"installed_path", "adopted_builds", "runtime_identity", "deployment_instance", "observed_path"}
         if (
             not isinstance(binary, dict)
             or not required <= set(binary)
@@ -950,13 +952,34 @@ def _validate_user_systemd_deployment(
                 raise ManifestError(f"{binary_location}.installed_path must start with %h/ or %workspace%/")
         if not isinstance(binary["version"], str) or not COMMIT_VERSION_PATTERN.fullmatch(binary["version"]):
             raise ManifestError(f"{binary_location}.version must be a full Git commit SHA")
-        if main_package in seen_main_packages or (
-            "installed_path" in binary and binary["installed_path"] in seen_binary_paths
-        ):
+        instance = binary.get("deployment_instance")
+        observed = binary.get("observed_path")
+        if "deployment_instance" in binary or "observed_path" in binary:
+            if not isinstance(instance, str) or not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", instance):
+                raise ManifestError(f"{binary_location}.deployment_instance must be an explicit slug")
+            if instance in seen_deployment_instances:
+                raise ManifestError(f"{binary_location} duplicates a deployment_instance")
+            seen_deployment_instances.add(instance)
+            if (
+                not isinstance(observed, str)
+                or not observed.startswith(("%h/", "%workspace%/"))
+                or "\\" in observed
+                or any(part in {"", ".", ".."} for part in observed.split("/"))
+                or any(ord(char) < 32 for char in observed)
+            ):
+                raise ManifestError(f"{binary_location}.observed_path must be an exact catalog executable path")
+            if observed in seen_observed_paths:
+                raise ManifestError(f"{binary_location} duplicates an observed_path")
+            seen_observed_paths.add(observed)
+            if "installed_path" in binary and binary["installed_path"] != observed:
+                raise ManifestError(f"{binary_location}.installed_path must match observed_path")
+            if not isinstance(binary.get("runtime_identity"), dict) or binary["runtime_identity"].get("kind") != "http_json":
+                raise ManifestError(f"{binary_location}.deployment_instance requires HTTP runtime identity")
+        if "installed_path" in binary and binary["installed_path"] in installed_by_path:
             raise ManifestError(f"{binary_location} duplicates a Go binary identity")
-        seen_main_packages.add(main_package)
+        package_members.setdefault(main_package, []).append(binary)
         if "installed_path" in binary:
-            seen_binary_paths.add(binary["installed_path"])
+            installed_by_path[binary["installed_path"]] = binary
         if "runtime_identity" in binary:
             _validate_runtime_identity_declaration(binary_location, binary["runtime_identity"])
         if "adopted_builds" in binary:
@@ -967,6 +990,22 @@ def _validate_user_systemd_deployment(
                 binary,
                 set() if global_build_ids is None else global_build_ids,
             )
+
+    for main_package, members in package_members.items():
+        if len(members) == 1:
+            continue
+        if any("deployment_instance" not in binary for binary in members):
+            raise ManifestError(f"{location} duplicates a Go binary identity without explicit instances")
+        urls: set[str] = set()
+        for binary in members:
+            current = {endpoint["url"] for endpoint in runtime_identity_endpoints(binary["runtime_identity"])}
+            if urls & current:
+                raise ManifestError(f"{location} duplicates a resident identity endpoint")
+            urls.update(current)
+    for observed in seen_observed_paths:
+        installed_owner = installed_by_path.get(observed)
+        if installed_owner is not None and installed_owner.get("observed_path") != observed:
+            raise ManifestError(f"{location} observed_path conflicts with a managed binary")
 
     files = deployment.get("files", [])
     if not isinstance(files, list):

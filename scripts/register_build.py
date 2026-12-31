@@ -76,7 +76,7 @@ def _read_candidate(path: Path) -> dict[str, Any]:
 
 
 def _find_binary(
-    manifest: dict[str, Any], candidate: dict[str, Any]
+    manifest: dict[str, Any], candidate: dict[str, Any], deployment_instance: str | None = None
 ) -> tuple[str, dict[str, Any]]:
     component_id = candidate.get("component")
     repository = candidate.get("repository")
@@ -98,16 +98,17 @@ def _find_binary(
         if isinstance(binary, dict)
         and binary.get("module") == candidate.get("module")
         and binary.get("main_package") == candidate.get("main_package")
+        and binary.get("deployment_instance") == deployment_instance
     ]
     if len(matches) != 1:
-        raise AdoptionError("candidate must match exactly one declared module/main_package")
+        raise AdoptionError("candidate and optional deployment_instance must match exactly one declared module/main_package")
     return component_id, matches[0]
 
 
 def _existing_build_ids(
     manifest: dict[str, Any]
-) -> dict[str, tuple[tuple[str, str, str], dict[str, Any]]]:
-    existing: dict[str, tuple[tuple[str, str, str], dict[str, Any]]] = {}
+) -> dict[str, tuple[tuple[str, str, str, str], dict[str, Any]]]:
+    existing: dict[str, tuple[tuple[str, str, str, str], dict[str, Any]]] = {}
     for component_id, component in manifest.get("components", {}).items():
         deployment = component.get("deployment", {}) if isinstance(component, dict) else {}
         binaries = deployment.get("go_binaries", []) if isinstance(deployment, dict) else []
@@ -122,17 +123,18 @@ def _existing_build_ids(
                 build_id = candidate.get("build_id") if isinstance(candidate, dict) else None
                 if not isinstance(build_id, str):
                     continue
-                key = (component_id, binary.get("main_package", ""), platform)
+                key = (component_id, binary.get("main_package", ""), binary.get("deployment_instance", ""), platform)
                 if build_id in existing:
                     raise AdoptionError(f"manifest already duplicates build_id: {build_id}")
                 existing[build_id] = (key, candidate)
     return existing
 
 
-def _candidate_target(candidate: dict[str, Any]) -> tuple[str, str, str]:
+def _candidate_target(candidate: dict[str, Any], deployment_instance: str | None) -> tuple[str, str, str, str]:
     return (
         str(candidate.get("component", "")),
         str(candidate.get("main_package", "")),
+        deployment_instance or "",
         f"{candidate.get('goos', '')}-{candidate.get('goarch', '')}",
     )
 
@@ -142,9 +144,10 @@ def _prepare_adoption(
     candidate: dict[str, Any],
     adopted_at: str,
     acceptance_ref: str,
+    deployment_instance: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    candidate_component, binary = _find_binary(manifest, candidate)
-    target_key = _candidate_target(candidate)
+    candidate_component, binary = _find_binary(manifest, candidate, deployment_instance)
+    target_key = _candidate_target(candidate, deployment_instance)
     existing = _existing_build_ids(manifest)
     old = existing.get(candidate.get("build_id"))
     if old is not None:
@@ -167,7 +170,7 @@ def _prepare_adoption(
     if current_pin != source_revision:
         adopted = {}
         binary["version"] = source_revision
-    platform = target_key[2]
+    platform = target_key[3]
     current = adopted.get(platform)
     adoption_record = {
         "candidate": candidate,
@@ -185,6 +188,7 @@ def _prepare_adoption(
                 "action": "already_adopted",
                 "component": candidate_component,
                 "main_package": candidate["main_package"],
+                **({"deployment_instance": deployment_instance} if deployment_instance else {}),
                 "platform": platform,
                 "invalidated_platforms": [],
                 "adopted_at": current["adopted_at"],
@@ -196,6 +200,7 @@ def _prepare_adoption(
         "action": "adopted",
         "component": candidate_component,
         "main_package": candidate["main_package"],
+        **({"deployment_instance": deployment_instance} if deployment_instance else {}),
         "platform": platform,
         "source_revision": source_revision,
         "previous_binary_version": current_pin,
@@ -241,6 +246,7 @@ def register_build(
     adopted_at: str,
     acceptance_ref: str,
     apply: bool,
+    deployment_instance: str | None = None,
 ) -> dict[str, Any]:
     if not SHA256_PATTERN.fullmatch(expected_catalog_sha256):
         raise AdoptionError("expected catalog SHA-256 must be 64 lowercase hex characters")
@@ -259,7 +265,7 @@ def register_build(
             )
         validator.validate_manifest(manifest)
         updated, detail = _prepare_adoption(
-            json.loads(json.dumps(manifest)), candidate, adopted_at, acceptance_ref
+            json.loads(json.dumps(manifest)), candidate, adopted_at, acceptance_ref, deployment_instance
         )
         validator.validate_manifest(updated)
         return updated, detail, observed_sha
@@ -289,6 +295,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--candidate", required=True, type=Path)
+    parser.add_argument("--deployment-instance", help="exact declared instance for split package")
     parser.add_argument("--expected-catalog-sha256", required=True)
     parser.add_argument("--adopted-at", required=True)
     parser.add_argument("--acceptance-ref", required=True)
@@ -306,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
             args.adopted_at,
             args.acceptance_ref,
             args.apply,
+            args.deployment_instance or None,
         )
     except (AdoptionError, validator.ManifestError) as exc:
         print(json.dumps({"status": "rejected", "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
