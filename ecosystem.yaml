@@ -2486,11 +2486,11 @@
       "owner_component": "llm",
       "repository": "Nyukimin/RenCrow_Qwen38_Strata",
       "workspace_path": "./RenCrow_Qwen38_Strata",
-      "version": "b1bc4a76249c898ee9a1d33afcc06e72f9ef4209",
+      "version": "86836f84fae7b8e55d4101b13b66ed00efc36ced",
       "required": false,
       "kind": "external-compute",
       "status": "development",
-      "role": "Host-specific Strata recovery profile for Qwen3.8-Flash-Next-Uncensored IQ4_XS; retained for rollback and disabled after the Basalt cutover, not the active Backend"
+      "role": "Host-specific Strata A1 parallel-2 launch and health profile for Qwen3.8-Flash-Next-Uncensored IQ4_XS behind RenCrow LLM Runtime on host 205; previous profiles retained for explicit rollback"
     },
     "kat-coder25-35b-a3b": {
       "owner_component": "llm",
