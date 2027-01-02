@@ -580,7 +580,7 @@
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-            "version": "2dfb7e252eebea5fa6479fb5bbcb1fdf6aabb607",
+            "version": "422b9c160b5495e6f3862c0b8e8eedacd8181436",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18792/health/live?include_build=1",
@@ -594,10 +594,10 @@
                   "schema_version": 1,
                   "module": "github.com/Nyukimin/RenCrow_BOARD",
                   "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-                  "source_revision": "2dfb7e252eebea5fa6479fb5bbcb1fdf6aabb607",
+                  "source_revision": "422b9c160b5495e6f3862c0b8e8eedacd8181436",
                   "source_modified": false,
-                  "build_id": "local:89667d310fcec1b07238dd3af81a903a",
-                  "built_at": "2026-12-31T02:25:31Z",
+                  "build_id": "local:bd1:canonical:422b9c160b54:bca8ee92-b491-4657-b0eb-235a05290335",
+                  "built_at": "2027-01-02T16:02:16Z",
                   "goos": "darwin",
                   "goarch": "arm64",
                   "component": "board",
@@ -605,8 +605,8 @@
                   "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
                   "artifact": {
                     "name": "rencrow-board",
-                    "sha256": "cd72bf564d5005c7933f959d9c6c1caabad0dfc1d2df0dc249d2fb2379d01ee5",
-                    "size": 18054658
+                    "sha256": "87c1b4583f5fd84c7caf87900bde5f56cca415965a21cef13d84199f6dfa862b",
+                    "size": 18293234
                   },
                   "ci": {
                     "run_id": null,
@@ -614,15 +614,15 @@
                     "url": null
                   }
                 },
-                "adopted_at": "2026-12-31T02:31:58Z",
-                "acceptance_ref": "2026-12-31 JST actual resident BOARD build; default-disabled source change, exact installed identity and existing auth, journal and service checks. Delivery transition and external effect acceptance separate."
+                "adopted_at": "2027-01-02T16:04:10Z",
+                "acceptance_ref": "2027-01-03 01:04:10 JST; actual same-source BD1 code-only KeepAlive adoption and formal 34 monitor healthy; existing source/authorization/LP1/journal kept; delivery generation not switched."
               }
             }
           },
           {
             "module": "github.com/Nyukimin/RenCrow_BOARD",
             "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-            "version": "059a21f763be075d420151978d72f587121fce6e",
+            "version": "aca6ddc4148944e3b99f040ebdf0b2faca712166",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18808/health/live?include_build=1",
@@ -636,10 +636,10 @@
                   "schema_version": 1,
                   "module": "github.com/Nyukimin/RenCrow_BOARD",
                   "main_package": "github.com/Nyukimin/RenCrow_BOARD",
-                  "source_revision": "059a21f763be075d420151978d72f587121fce6e",
+                  "source_revision": "aca6ddc4148944e3b99f040ebdf0b2faca712166",
                   "source_modified": false,
-                  "build_id": "local:a10b0e50e5461fce2370edcff6e2f39e",
-                  "built_at": "2026-12-31T02:25:34Z",
+                  "build_id": "local:bd1:studio:aca6ddc41489:ab30b019-320a-4960-b975-43ef06aed8f6",
+                  "built_at": "2027-01-02T16:02:19Z",
                   "goos": "darwin",
                   "goarch": "arm64",
                   "component": "board",
@@ -647,8 +647,8 @@
                   "identity_package": "github.com/Nyukimin/RenCrow_BOARD/internal/buildinfo",
                   "artifact": {
                     "name": "rencrow-board",
-                    "sha256": "35243fcf5366dc3f5014506b1df9930cb36987ce41f8e02d4e1017cfe2e1786d",
-                    "size": 17918066
+                    "sha256": "32ef084286ce7e446d7146cb505bc6a74765d2e02c38d7a894a365f2577071f4",
+                    "size": 17968802
                   },
                   "ci": {
                     "run_id": null,
@@ -656,8 +656,8 @@
                     "url": null
                   }
                 },
-                "adopted_at": "2026-12-31T02:31:58Z",
-                "acceptance_ref": "2026-12-31 JST actual resident BOARD build; default-disabled source change, exact installed identity and existing auth, journal and service checks. Delivery transition and external effect acceptance separate."
+                "adopted_at": "2027-01-02T16:04:10Z",
+                "acceptance_ref": "2027-01-03 01:04:10 JST; actual same-source BD1 code-only KeepAlive adoption and formal 34 monitor healthy; existing source/authorization/LP1/journal kept; delivery generation not switched."
               }
             }
           },
@@ -2331,7 +2331,7 @@
     "communication": {
       "repository": "Nyukimin/RenCrow_Communication",
       "workspace_path": "./RenCrow_Communication",
-      "version": "008cde4fedda0cd23d125a22e1e9697609cee855",
+      "version": "4755f0a3b76df1884d5767ca47328d59838cb853",
       "required": false,
       "distribution": "binary",
       "role": "Private loopback relay for committed BD1 reference metadata only; installed user background KeepAlive validated; producer migration and root monitor admission remain separate.",
@@ -2349,7 +2349,7 @@
             "module": "github.com/Nyukimin/RenCrow_Communication",
             "main_package": "github.com/Nyukimin/RenCrow_Communication/cmd/rencrow-communication",
             "installed_path": "%h/.local/bin/rencrow-communication",
-            "version": "008cde4fedda0cd23d125a22e1e9697609cee855",
+            "version": "4755f0a3b76df1884d5767ca47328d59838cb853",
             "runtime_identity": {
               "kind": "http_json",
               "url": "http://127.0.0.1:18795/health/live?include_build=1",
@@ -2358,31 +2358,31 @@
             "adopted_builds": {
               "darwin-arm64": {
                 "candidate": {
+                  "schema_version": 1,
+                  "module": "github.com/Nyukimin/RenCrow_Communication",
+                  "main_package": "github.com/Nyukimin/RenCrow_Communication/cmd/rencrow-communication",
+                  "source_revision": "4755f0a3b76df1884d5767ca47328d59838cb853",
+                  "source_modified": false,
+                  "build_id": "local:bd1:relay:4755f0a3b76d:e8e5991c-7fe7-4d45-aa5d-ffeeaac4c24c",
+                  "built_at": "2027-01-02T16:02:21Z",
+                  "goos": "darwin",
+                  "goarch": "arm64",
+                  "component": "communication",
+                  "repository": "Nyukimin/RenCrow_Communication",
+                  "identity_package": "github.com/Nyukimin/RenCrow_Communication/internal/buildinfo",
                   "artifact": {
                     "name": "rencrow-communication",
-                    "sha256": "9adee79054a2151a5bc9bdf09988ad825c361a5688ba57e2f6903c32955ddd21",
+                    "sha256": "5854a3908150c6268ee168aabcd15b46ed89ebb91bd4aa83e0933fcf3655f319",
                     "size": 15583586
                   },
-                  "build_id": "local:d6f624e1827145b780296650969d7606",
-                  "built_at": "2026-12-30T03:50:33Z",
                   "ci": {
-                    "run_attempt": null,
                     "run_id": null,
+                    "run_attempt": null,
                     "url": null
-                  },
-                  "component": "communication",
-                  "goarch": "arm64",
-                  "goos": "darwin",
-                  "identity_package": "github.com/Nyukimin/RenCrow_Communication/internal/buildinfo",
-                  "main_package": "github.com/Nyukimin/RenCrow_Communication/cmd/rencrow-communication",
-                  "module": "github.com/Nyukimin/RenCrow_Communication",
-                  "repository": "Nyukimin/RenCrow_Communication",
-                  "schema_version": 1,
-                  "source_modified": false,
-                  "source_revision": "008cde4fedda0cd23d125a22e1e9697609cee855"
+                  }
                 },
-                "adopted_at": "2026-12-30T04:04:06Z",
-                "acceptance_ref": "2026-12-30 JST: actual isolated-to-loopback service start/restart; live/ready 200, authenticated empty pending and change hint, anonymous 401; no document delivery or producer switch asserted"
+                "adopted_at": "2027-01-02T16:04:10Z",
+                "acceptance_ref": "2027-01-03 01:04:10 JST; actual same-source BD1 code-only KeepAlive adoption and formal 34 monitor healthy; existing source/authorization/LP1/journal kept; delivery generation not switched."
               }
             }
           }
